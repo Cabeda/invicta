@@ -5,9 +5,17 @@ import xml.etree.ElementTree as ET
 from trial_evidence import sha256
 
 
-def audit_scenario(folder, reference, requests, passenger_requests, walking_requests, baseline=None, compiled=None):
+def audit_scenario(folder, reference, requests, passenger_requests, walking_requests, baseline=None, compiled=None,
+                   *, operating_buses=None):
     routes = ET.parse(folder / 'routes.rou.xml').getroot()
     buses = {trip['id']: trip for direction in reference['directions'].values() for trip in direction['trips']}
+    published_count = len(buses)
+    if operating_buses is not None:
+        supplied = {trip['id']: trip for trip in operating_buses}
+        if (len(supplied) != len(operating_buses) or not buses.keys() <= supplied.keys()
+                or any(supplied[ident] != bus for ident, bus in buses.items())):
+            raise ValueError('Additional supply replaces or changes the published timetable')
+        buses = supplied
     vehicles = routes.findall('vehicle')
     actual = {vehicle.get('id'): vehicle for vehicle in vehicles}
     expected = buses.keys() | {request['id'] for request in requests}
@@ -43,7 +51,8 @@ def audit_scenario(folder, reference, requests, passenger_requests, walking_requ
                     raise ValueError('Compiled proposal changes pedestrian permissions')
                 permissions.append((lane.getID(), allowed))
         permission_signature = sha256(json.dumps(sorted(permissions)).encode())
-    return {'schema': 'invicta.scenario-audit.v1', 'scheduled_trips': len(buses),
+    return {'schema': 'invicta.scenario-audit.v1', 'scheduled_trips': published_count,
+            'supplementary_workings': len(buses) - published_count,
             'ordinary_requests': len(requests), 'passenger_requests': passenger_requests,
             'walking_requests': walking_requests, 'pedestrian_permissions_sha256': permission_signature,
             'physical_requests_sha256': sha256(json.dumps(requests, sort_keys=True).encode()),

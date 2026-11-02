@@ -34,6 +34,14 @@ def archive_study(work, destination, models, *, local_cases=None):
         names = ['baseline.net.xml', 'routes.json', 'model.json']
         if (folder / 'signal-programs.add.xml').exists():
             names.append('signal-programs.add.xml')
+        if metadata.get('route_source_correction'):
+            correction = metadata['route_source_correction']
+            name = correction['file']
+            reference = json.loads((folder / 'routes.json').read_text())
+            if (Path(name).name != name or hashlib.sha256((folder / name).read_bytes()).hexdigest()
+                    != correction['sha256'] or reference.get('route_source_correction_sha256') != correction['sha256']):
+                raise ValueError('Source-route correction does not bind its archived model')
+            names.append(name)
         if (folder / 'geometry-recipe.json').exists():
             names.append('geometry-recipe.json')
             reference = json.loads((folder / 'routes.json').read_text())

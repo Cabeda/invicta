@@ -24,6 +24,7 @@ from traffic_workload import select_traffic
 from paired_workload import reuse_workload
 from native_input_cache import intern_network
 from controller_options import priority_options
+from service_supply import operating_services, supply_resources
 
 
 class ExistingTrialError(FileExistsError):
@@ -57,8 +58,14 @@ def make_inputs(model, folder, config):
                 changes.append({'edge': edge.get('id'), 'lane': lane.getID(), 'metres': lane.getLength()})
     root.write(folder / 'network.net.xml', encoding='utf-8', xml_declaration=True)
     net = sumolib.net.readNet(str(folder / 'network.net.xml'), maxcache=0)
-    buses = [t for d in reference['directions'].values() for t in d['trips']]
-    last = max(t['depart'] for t in buses)
+    published = [t for d in reference['directions'].values() for t in d['trips']]
+    buses = operating_services(reference, config)
+    if any(bus['depart'] - 30 < BEGIN for bus in buses):
+        raise ValueError('Bus supply starts before the declared simulation window')
+    write_json(folder / 'service-supply.json', {'scheduled': [b['id'] for b in published],
+        'supplementary': [b for b in buses if b.get('service_role') == 'supplementary'],
+        'scope': 'official_reference_unchanged'})
+    last = max(t['depart'] for t in published)
     od = json.loads((DATA / 'od-pools.json').read_text())['pools']
     requests = [] if config['traffic'] == 'none' else demand(config['traffic'], config['seed'], od, last)
     requests, workload = select_traffic(requests, config.get('demand_fraction', 1))
@@ -124,9 +131,9 @@ def make_inputs(model, folder, config):
     for direction in reference['directions'].values():
         for stop in direction['stops']:
             ET.SubElement(additional, 'busStop', id=stop['native_stop_id'], lane=stop['lane'],
-                startPos=str(max(0, stop['pos'] - 15)), endPos=str(stop['pos']),
-                friendlyPos='true', name=stop['stop_name'])
-    shock = min((t for t in buses if t['direction'] == '1' and t['depart'] >= 17*3600),
+                startPos=str(stop.get('start_pos', max(0, stop['pos'] - 15))), endPos=str(stop['pos']),
+                friendlyPos='false' if stop.get('placement') else 'true', name=stop['stop_name'])
+    shock = min((t for t in published if t['direction'] == '1' and t['depart'] >= 17*3600),
                 key=lambda t:t['depart'])['id'] if config['traffic'] == 'late' else None
     for bus in buses:
         first = bus['stops'][0]
@@ -151,7 +158,7 @@ def make_inputs(model, folder, config):
     # alighting and finite capacity. OD requests are never deleted by optimisation.
     rng = random.Random(config['seed'] + 701)
     passengers = 0
-    for direction in reference['directions'].values():
+    for direction_id, direction in reference['directions'].items():
         for index, stop in enumerate(direction['stops'][:-1]):
             departures = [t['stops'][0]['scheduled'] if index == 0 else
                 next((s['scheduled'] for s in t['stops'] if s['stop_id'] == stop['stop_id']), None)
@@ -166,7 +173,7 @@ def make_inputs(model, folder, config):
                     break
                 destination = rng.choice(direction['stops'][index + 1:])
                 # Short workings must not strand a passenger at a wrong terminus.
-                eligible = [t['id'] for t in direction['trips']
+                eligible = [t['id'] for t in buses if t['direction'] == direction_id
                     if any(s['stop_id'] == stop['stop_id'] for s in t['stops'])
                     and any(s['stop_id'] == destination['stop_id'] for s in t['stops'])]
                 person = ET.Element('person', id=f'passenger_{passengers}', depart=str(current),
@@ -214,7 +221,8 @@ def make_inputs(model, folder, config):
         routes.append(element)
     ET.ElementTree(routes).write(folder / 'routes.rou.xml', encoding='utf-8', xml_declaration=True)
     ET.ElementTree(additional).write(folder / 'additional.add.xml', encoding='utf-8', xml_declaration=True)
-    audit = audit_scenario(folder, reference, requests, passengers, pedestrian_requests, baseline, net)
+    audit = audit_scenario(folder, reference, requests, passengers, pedestrian_requests, baseline, net,
+                           operating_buses=buses)
     write_json(folder / 'compiled-audit.json', audit)
     return reference, buses, requests, passengers, unroutable, changes, shock, pedestrian_requests
 
@@ -249,6 +257,13 @@ def _execute_trial(model, folder, config, readiness):
     (folder / 'reference.json').write_bytes((model / 'routes.json').read_bytes())
     (folder / 'model.json').write_bytes((model / 'model.json').read_bytes())
     source_hashes = {name: digest(model / name) for name in ['baseline.net.xml', 'routes.json', 'model.json']}
+    source_correction = json.loads((model / 'model.json').read_text()).get('route_source_correction')
+    if source_correction:
+        name = source_correction['file']
+        if Path(name).name != name or digest(model / name) != source_correction['sha256']:
+            raise ValueError('Source-route correction does not bind the prepared model')
+        (folder / name).write_bytes((model / name).read_bytes())
+        source_hashes[name] = digest(folder / name)
     review = config.get('readiness', {}).get('geometry_review')
     if review:
         (folder / 'model-review.json').write_bytes(Path(review).read_bytes())
@@ -259,6 +274,8 @@ def _execute_trial(model, folder, config, readiness):
     reference, buses, requests, passengers, unroutable, changes, shock, pedestrian_requests = make_inputs(model, folder, config)
     intern_network(folder / 'network.net.xml')
     native_hashes = {name: digest(folder / name) for name in ['network.net.xml', 'routes.rou.xml', 'additional.add.xml', 'endpoint-mapping.json', 'crossing-requests.json', 'compiled-audit.json', 'traffic-workload.json']}
+    if (folder / 'service-supply.json').exists():
+        native_hashes['service-supply.json'] = digest(folder / 'service-supply.json')
     if review:
         native_hashes['model-review.json'] = digest(folder / 'model-review.json')
     if config.get('paired_workload'):
@@ -266,6 +283,8 @@ def _execute_trial(model, folder, config, readiness):
     native_hashes.update(implementations)
     native_hashes['reference.json'] = digest(folder / 'reference.json')
     native_hashes['model.json'] = digest(folder / 'model.json')
+    if source_correction:
+        native_hashes[source_correction['file']] = source_hashes[source_correction['file']]
     preparation_seconds = time.monotonic() - started
     end = max(s['scheduled'] for t in buses for s in t['stops']) + 7200
     command = [str(Path(sumo.SUMO_HOME) / 'bin/sumo'), '--net-file', str(folder / 'network.net.xml'),
@@ -291,10 +310,11 @@ def _execute_trial(model, folder, config, readiness):
     trips = list(ET.parse(folder / 'trips.xml').getroot())
     completed = {t.get('id') for t in trips if t.tag == 'tripinfo' and float(t.get('arrival', -1)) >= 0}
     calls = [c.attrib for c in ET.parse(folder / 'stops.xml').getroot()]
-    completed_buses = completed & {b['id'] for b in buses}
-    metrics = assess_trial(buses, calls, completed_buses)
+    published = [b for b in buses if b.get('service_role') != 'supplementary']
+    completed_buses = completed & {b['id'] for b in published}
+    metrics = assess_trial(published, calls, completed_buses)
     criteria = acceptance_criteria(config.get('operational_lateness_seconds', 0))
-    operational = assess_trial(buses, calls, completed_buses,
+    operational = assess_trial(published, calls, completed_buses,
                                 lateness_tolerance_seconds=criteria['lateness_tolerance_seconds'])
     person_results = [p for p in trips if p.tag == 'personinfo' and p.get('id').startswith('passenger_')]
     arrived_people = sum(len(p) > 0 and all(float(stage.get('arrival', -1)) >= 0
@@ -329,6 +349,7 @@ def _execute_trial(model, folder, config, readiness):
                               and len(p) > 0 and all(float(stage.get('arrival', -1)) >= 0 for stage in p)
                               for p in trips),
         'vehicle_requests': len(requests), 'completed_ordinary_vehicles': served_vehicles,
+        'supplementary_services': supply_resources(buses, trips),
         'unroutable_requests': len(unroutable), 'unserved_vehicle_requests': len(requests) - served_vehicles,
         'collision_records': collisions, 'lane_changes': changes, 'signal_priority': priority,
         'shock_vehicle': shock, 'standby_resources': 1 if shock and config.get('standby') else 0,

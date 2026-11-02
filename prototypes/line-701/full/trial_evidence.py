@@ -52,6 +52,25 @@ class TrialEvidence:
     def buses(self):
         return [trip for direction in self.reference['directions'].values() for trip in direction['trips']]
 
+    @property
+    def operating_buses(self):
+        if self.available('service-supply.json'):
+            supplied = json.loads(self.payload('service-supply.json'))
+            published = self.buses
+            if (supplied.get('scope') != 'official_reference_unchanged'
+                    or supplied.get('scheduled') != [bus['id'] for bus in published]
+                    or not isinstance(supplied.get('supplementary'), list)):
+                raise ValueError('Frozen service supply disagrees with the official reference')
+            extra = supplied['supplementary']
+            all_ids = [bus['id'] for bus in [*published, *extra]]
+            if (len(all_ids) != len(set(all_ids))
+                    or any(bus.get('service_role') != 'supplementary' for bus in extra)):
+                raise ValueError('Frozen extra service replaces or duplicates a published working')
+            return [*published, *extra]
+        if self.result['config'].get('supplemental_services'):
+            raise ValueError('Declared supplementary services require their frozen supply manifest')
+        return self.buses
+
     def calls(self):
         return [dict(row.attrib) for row in ET.fromstring(self.payload('stops.xml'))]
 

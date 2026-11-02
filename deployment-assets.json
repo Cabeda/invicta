@@ -209,6 +209,16 @@
       "sha256": "f19b26d0e1cf9d1f7bc96aedddf5f7af20774642a072f4163cc90e6949236135"
     },
     {
+      "repository_path": "prototypes/costa-cabral/proposal/701-proposal/replays/candidate/vendor/three.core.js",
+      "bytes": 1458113,
+      "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+    },
+    {
+      "repository_path": "prototypes/costa-cabral/proposal/701-proposal/replays/starting/vendor/three.core.js",
+      "bytes": 1458113,
+      "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+    },
+    {
       "repository_path": "prototypes/costa-cabral/proposal/costa-cabral-en.mp4",
       "bytes": 7773104,
       "sha256": "baebbcb7ece531e10867192745ae0b8fb73ad8ae7848c5b8fd48af33ec6908dd"

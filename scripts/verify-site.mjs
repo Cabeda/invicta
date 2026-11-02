@@ -2,6 +2,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {validateRegistry} from '../web/line-registry.mjs';
 import {evaluateStudy} from '../web/study-reliability.mjs';
+import {validateUrbanistReport} from '../web/urbanist-report.mjs';
 const site='prototypes/costa-cabral/proposal';
 for(const name of ['index.html','viewer.mjs','replay.json.gz','manifest.json','capture-index.json','signal-audit.json','signal-audit-index.json']){
  if(!(await readFile('prototypes/line-701/focused-replay/'+name)).equals(await readFile(site+'/701-inspection/'+name)))throw Error('Focused replay source differs: '+name);
@@ -34,5 +35,20 @@ for(const line of registry.lines){
  }
 }
 const deployment=JSON.parse(await readFile('deployment-assets.json','utf8'));
+const proposal=site+'/701-proposal';
+for(const name of ['index.html','page.css','page.mjs','report.json','report-index.json','report.md'])if(!(await readFile('prototypes/line-701/urbanist/'+name)).equals(await readFile(proposal+'/'+name)))throw Error('Urbanist source differs: '+name);
+if(!(await readFile('web/urbanist-report.mjs')).equals(await readFile(proposal+'/urbanist-report.mjs')))throw Error('Urbanist renderer differs');
+const reportBytes=await readFile(proposal+'/report.json'),reportIndex=JSON.parse(await readFile(proposal+'/report-index.json','utf8'));
+if(createHash('sha256').update(reportBytes).digest('hex')!==reportIndex.report_sha256)throw Error('Urbanist report hash mismatch');
+const report=validateUrbanistReport(JSON.parse(reportBytes));
+for(const [role,summary]of [['starting',report.baseline],['candidate',report.candidate]]){
+ const replay=report.replays[role];if(!replay||replay.parent_execution_sha256!==summary.source.execution_sha256)throw Error('Urbanist replay does not bind its numerical case');
+ const base=proposal+'/'+replay.path,manifest=JSON.parse(await readFile(base+'view-manifest.json','utf8'));
+ if(createHash('sha256').update(await readFile(base+'view-manifest.json')).digest('hex')!==replay.view_manifest_sha256)throw Error('Urbanist presentation manifest mismatch');
+ if(manifest.parent_execution_sha256!==summary.source.execution_sha256||manifest.source_case_sha256!==replay.case_sha256||manifest.role!=='verified_service_window')throw Error('Wrong urbanist replay execution');
+ for(const [name,key]of [['case.json','source_case_sha256'],['scene.json','scene_sha256'],['frames.json.gz','frames_sha256'],['viewer.mjs','view_implementation_sha256']])if(createHash('sha256').update(await readFile(base+name)).digest('hex')!==manifest[key])throw Error('Urbanist replay hash mismatch: '+role+'/'+name);
+ const nativeCase=JSON.parse(await readFile(base+'case.json','utf8'));
+ if(nativeCase.parent_execution_sha256!==manifest.parent_execution_sha256||nativeCase.output_hashes['frames.json.gz']!==manifest.frames_sha256||nativeCase.prefix_stop_events_equal!==true)throw Error('Urbanist replay differs from verified native case');
+}
 for(const file of deployment.files){const bytes=await readFile(file.repository_path);if(bytes.length!==file.bytes||createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw Error('Prepare deployment manifest again: '+file.repository_path)}
 console.log('Public source parity, line registry, replay hashes and deployment assets verified.');

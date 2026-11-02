@@ -38,7 +38,13 @@ def workload_context(evidence):
     timetable = [(bus['id'], bus['direction'], [(stop['native_stop_id'], stop['scheduled'],
                  stop['designated_timing_point']) for stop in bus['stops']]) for bus in evidence.buses]
     routes = ET.fromstring(evidence.payload('routes.rou.xml'))
-    people = [ET.tostring(person, encoding='unicode') for person in routes.findall('person')]
+    people = []
+    for person in routes.findall('person'):
+        # A relief bus changes the transport offer, not a person's requested
+        # departure, origin or destination. Retain every other physical field.
+        for ride in person.findall('ride'):
+            ride.attrib.pop('lines', None)
+        people.append(ET.tostring(person, encoding='unicode'))
     workload = (sha256(evidence.payload('traffic-workload.json')) if evidence.available('traffic-workload.json')
                 else evidence.verified_identity()['execution_sha256'])
     return sha256(json.dumps({'settings':settings, 'timetable':timetable, 'people':people,
@@ -116,7 +122,7 @@ def build_casebook(source, output, *, trial_id=None, model=None, line_id):
             for row in rows:
                 row['trace_observations'] = sorted(row['trace_observations'],
                     key=lambda sample: -sample['waiting_seconds'])[:32]
-    buses = {bus['id'] for bus in evidence.buses}
+    buses = {bus['id'] for bus in evidence.operating_buses}
     ordinary_stalls = []
     for vehicle in ET.fromstring(evidence.payload('trips.xml')):
         if (vehicle.tag == 'tripinfo' and vehicle.get('id') not in buses

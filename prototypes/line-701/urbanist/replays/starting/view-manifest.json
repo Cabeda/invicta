@@ -1,0 +1,44 @@
+{
+  "schema": "invicta.case-view.v1",
+  "title": {
+    "pt": "Pacote inicial \u00b7 Combatentes",
+    "en": "Starting package \u00b7 Combatentes"
+  },
+  "qualified": false,
+  "source_case_sha256": "5cf88a9c9dd081fe5e7f0123cb8c6bb00efe1b82d8eae5ad58cd7db3e87417f6",
+  "requested_actors": [
+    "background_6_14",
+    "background_7_627",
+    "background_7_887",
+    "d0_bus_4",
+    "d1_bus_3",
+    "motorcycle_7_55",
+    "person:passenger_2689",
+    "person:passenger_2690",
+    "person:passenger_2759",
+    "person:passenger_2760",
+    "person:passenger_2761",
+    "person:passenger_3407",
+    "person:passenger_3517",
+    "person:passenger_3518",
+    "resident_6_34",
+    "through_6_182",
+    "through_6_230",
+    "through_6_246",
+    "through_6_384",
+    "through_7_308",
+    "through_7_309",
+    "through_7_733"
+  ],
+  "scene_sha256": "3aa2ad0744ee3053d7574f796c362bcd8fe4243042c70439e592d950ab4da9cb",
+  "frames_sha256": "860119dfd9ce5f8fcae40ccff62ae8735f6a4857e908b406a2f646fb1b59f609",
+  "view_implementation_sha256": "56d99c54048ff7cebadc3fafa38de22bec5aee3d7f87a31ae510a48b0c8c8521",
+  "focus_actor": "d1_bus_3",
+  "focus_point": [
+    1328.0,
+    1385.0
+  ],
+  "parent_execution_sha256": "0a9fc58170a8adb223e25938250244f08982b869f4c0668cde00b5a69f7cce55",
+  "role": "verified_service_window",
+  "collision_events": []
+}

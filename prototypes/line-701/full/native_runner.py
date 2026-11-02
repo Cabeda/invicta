@@ -25,7 +25,9 @@ def implementation_sources():
              'priority_demand.py', 'prepare.py', 'experiment.py', 'prefix_reproduction.py', 'scenario_audit.py',
              'state_probe.py', 'model_review.py', 'traffic_workload.py', 'paired_workload.py', 'native_input_cache.py',
              'unused_signal_stages.py', 'areosa_detection.py', 'signal_program_model.py', 'controller_options.py',
-             'protected_turn.py', 'areosa_compound.py', 'junction_scope.py']]
+             'protected_turn.py', 'areosa_compound.py', 'junction_scope.py',
+             'stop_placement.py', 'route_source_correction.py', 'service_supply.py',
+             'combatentes_bus_release.py']]
     paths += [here.parents[2] / 'requirements-simulation.txt',
               here.parents[1] / 'costa-cabral/requirements.txt']
     return paths

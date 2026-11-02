@@ -79,6 +79,50 @@ def explain(evidence, trip_id=None, *, lateness_tolerance_seconds=None):
                        'Simulation compliance does not establish field validation.']}
 
 
+def execution_acceptance(evidence, *, lateness_tolerance_seconds=60):
+    """One verified case gate for the study loop and public proposal reports."""
+    import xml.etree.ElementTree as ET
+    for name in {**evidence.result['input_hashes'], **evidence.result['output_hashes']}:
+        evidence.payload(name)
+    diagnosis = explain(evidence, lateness_tolerance_seconds=lateness_tolerance_seconds)
+    routes = ET.fromstring(evidence.payload('routes.rou.xml'))
+    requested_vehicles = {row.get('id') for row in routes.findall('vehicle')}
+    requested_people = {row.get('id') for row in routes.findall('person')}
+    raw_trips = ET.fromstring(evidence.payload('trips.xml'))
+    completed_vehicles = {row.get('id') for row in raw_trips
+                          if row.tag == 'tripinfo' and float(row.get('arrival', -1)) >= 0}
+    completed_people = {row.get('id') for row in raw_trips if row.tag == 'personinfo' and len(row)
+                        and all(float(stage.get('arrival', -1)) >= 0 for stage in row)}
+    collisions = len(ET.fromstring(evidence.payload('collisions.xml')))
+    from collections import Counter
+    services = evidence.operating_buses
+    service_ids = {trip['id'] for trip in services}
+    planned_calls = Counter((trip['id'], stop['native_stop_id'])
+                            for trip in services for stop in trip['stops'])
+    # SUMO emits stopinfo for skipped on-demand stops too; no absence is inferred
+    # from the timetable alone. Duplicate visits retain their multiplicity.
+    recorded_calls = Counter((row['id'], row['busStop']) for row in evidence.calls()
+                             if row['id'] in service_ids and float(row.get('ended', -1)) >= 0)
+    command = evidence.result.get('command', [])
+    signals_off = ('--tls.all-off' in command and command[command.index('--tls.all-off') + 1] == 'true')
+    gates = {'full_reference_day': diagnosis['coverage']['full_service_day'],
+        'operational_timetable': diagnosis['operational_metrics']['passes'],
+        'all_served_calls': planned_calls == recorded_calls,
+        'all_vehicle_requests': requested_vehicles == completed_vehicles,
+        'all_people_requests': requested_people == completed_people,
+        'no_collisions': collisions == 0,
+        'normal_signal_control': not evidence.result['config'].get('diagnostic_all_green', False) and not signals_off,
+        'no_unroutable_requests': evidence.result.get('unroutable_requests') == 0}
+    return {'schema': 'invicta.execution-acceptance.v1', 'diagnosis': diagnosis, 'gates': gates,
+        'case_passes': all(gates.values()),
+        'counts': {'requested_vehicles': len(requested_vehicles), 'completed_vehicles': len(completed_vehicles),
+                   'requested_people': len(requested_people), 'completed_people': len(completed_people),
+                   'planned_served_calls': sum(planned_calls.values()), 'recorded_served_calls': sum(recorded_calls.values()),
+                   'collision_records': collisions},
+        'qualified': False, 'field_validated': False,
+        'role': 'simulation_case_acceptance_not_field_qualification'}
+
+
 def diagnose_trial(source, trial_id=None, model=None, trip_id=None, *, lateness_tolerance_seconds=None):
     return explain(load_trial(source, trial_id, model), trip_id,
                    lateness_tolerance_seconds=lateness_tolerance_seconds)

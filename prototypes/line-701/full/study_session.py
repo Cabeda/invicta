@@ -209,6 +209,13 @@ def run_service_step(workspace, proposal):
                        for p in implementation_sources()})
     for filename in ['od-pools.json', 'access-screen.json']:
         signatures['demand/' + filename] = sha256((DATA / filename).read_bytes())
+    if json.loads((model / 'model.json').read_text()).get('route_source_correction'):
+        from prepare import PILOT
+        for label, path in [
+                ('osm', DATA / 'network.osm.xml.gz'),
+                ('official_stops', PILOT / 'data/official-outbound/outbound_stops.json'),
+                ('official_shape', PILOT / 'data/official-outbound/outbound_shape.json')]:
+            signatures['source/' + label] = sha256(path.read_bytes())
     review = config.get('readiness', {}).get('geometry_review')
     if review:
         signatures['geometry_review'] = sha256(Path(review).read_bytes())
@@ -264,23 +271,10 @@ def _analyse_service(workspace, state, name, signature, trial, cached, config, h
     evidence = load_trial(workspace / trial)
     for filename in {**evidence.result['input_hashes'], **evidence.result['output_hashes']}:
         evidence.payload(filename)
-    from run_diagnostics import explain
-    diagnosis = explain(evidence, lateness_tolerance_seconds=60)
-    routes = ET.fromstring(evidence.payload('routes.rou.xml'))
-    requested_vehicles = {v.get('id') for v in routes.findall('vehicle')}
-    requested_people = {v.get('id') for v in routes.findall('person')}
-    raw_trips = ET.fromstring(evidence.payload('trips.xml'))
-    complete_vehicles = {v.get('id') for v in raw_trips if v.tag == 'tripinfo' and float(v.get('arrival', -1)) >= 0}
-    complete_people = {v.get('id') for v in raw_trips if v.tag == 'personinfo' and len(v)
-                       and all(float(stage.get('arrival', -1)) >= 0 for stage in v)}
-    collisions = len(ET.fromstring(evidence.payload('collisions.xml')))
-    gates = {'full_reference_day': diagnosis['coverage']['full_service_day'],
-        'operational_timetable': diagnosis['operational_metrics']['passes'],
-        'all_vehicle_requests': requested_vehicles == complete_vehicles,
-        'all_people_requests': requested_people == complete_people,
-        'no_collisions': collisions == 0,
-        'normal_signal_control': not config.get('diagnostic_all_green', False),
-        'no_unroutable_requests': evidence.result.get('unroutable_requests') == 0}
+    from run_diagnostics import execution_acceptance
+    acceptance = execution_acceptance(evidence)
+    diagnosis, gates = acceptance['diagnosis'], acceptance['gates']
+    counts = acceptance['counts']
     analysis = sha256(b''.join(Path(__file__).with_name(filename).read_bytes() for filename in
         ['investigation_loop.py', 'run_diagnostics.py', 'timetable.py', 'trial_evidence.py']))
     same_analysis = cached and cached.get('analysis_sha256') == analysis
@@ -313,9 +307,9 @@ def _analyse_service(workspace, state, name, signature, trial, cached, config, h
         'signature': signature, 'trial': trial, 'casebook': casebook, 'status': 'recorded',
         'result_sha256': evidence.verified_identity()['execution_sha256'], 'reused': bool(cached),
         'analysis_sha256':analysis, 'casebook_sha256':sha256((workspace / casebook / 'casebook.json').read_bytes()),
-        'hypothesis': hypothesis, 'requested_vehicles': len(requested_vehicles),
-        'completed_vehicles': len(complete_vehicles), 'requested_people': len(requested_people),
-        'completed_people': len(complete_people), 'collisions': collisions,
+        'hypothesis': hypothesis, 'requested_vehicles': counts['requested_vehicles'],
+        'completed_vehicles': counts['completed_vehicles'], 'requested_people': counts['requested_people'],
+        'completed_people': counts['completed_people'], 'collisions': counts['collision_records'],
         'full_reference_day': gates['full_reference_day'], 'gates': gates,
         'strict_metrics': diagnosis['metrics'], 'operational_metrics': diagnosis['operational_metrics'],
         'study_case_passes': all(gates.values()), 'qualified': False, 'next_case': book['next_case'],

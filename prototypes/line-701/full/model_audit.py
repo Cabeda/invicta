@@ -9,6 +9,7 @@ from run_diagnostics import diagnose_trial, execution_coverage
 from trial_evidence import sha256, load_trial
 from timetable import acceptance_criteria
 from model_review import stop_reviews
+from stop_placement import reviewed_stop_footprint
 
 
 class ModelNotReadyError(ValueError):
@@ -27,6 +28,7 @@ def is_empty_diagnostic(config):
             and config.get('dwell') == 0 and config.get('passengers_per_minute', 0) == 0
             and config.get('crossing_persons_per_minute', 0) == 0
             and config.get('request_stops') is True and config.get('holding_bays') is True
+            and not config.get('supplemental_services')
             and not config.get('lanes') and not config.get('signal_priority'))
 
 
@@ -87,7 +89,7 @@ def audit_model(model, diagnostic_source=None, diagnostic_trial=None, *, bus_len
                         issue('bus_connection', 'No permitted bus connector joins consecutive roads.',
                               direction=key, edge=edge.getID(), to_edge=edges[index + 1].getID())
                     parts.extend(internal or [])
-            snaps = []
+            snaps, continuous = [], {}
             for stop in direction['stops']:
                 try:
                     lane = net.getLane(stop['lane'])
@@ -97,7 +99,13 @@ def audit_model(model, diagnostic_source=None, diagnostic_trial=None, *, bus_len
                 if not correct:
                     issue('stop_lane', 'Stop lane does not match its ordered road.', stop=stop['native_stop_id'])
                     continue
-                if not lane.allows('bus') or not (bus_length <= min(15, stop['pos']) and stop['pos'] <= lane.getLength()):
+                if stop.get('placement'):
+                    try:
+                        continuous[stop['native_stop_id']] = reviewed_stop_footprint(
+                            folder, description, reference, net, direction, stop, bus_length)
+                    except (ValueError, KeyError, OSError, TypeError) as error:
+                        issue('stop_footprint', str(error), stop=stop['native_stop_id'])
+                elif not lane.allows('bus') or not (bus_length <= min(15, stop['pos']) and stop['pos'] <= lane.getLength()):
                     issue('stop_footprint', 'The study bus does not fit this stop footprint.', stop=stop['native_stop_id'])
                 offset = min(stop['pos'], lane.getLength())
                 point = sumolib.geomhelper.positionAtShapeOffset(lane.getShape(), offset)
@@ -122,6 +130,7 @@ def audit_model(model, diagnostic_source=None, diagnostic_trial=None, *, bus_len
                 issue('route_match_review', 'Sampled native path departs from the operator shape; inspect geometry.',
                       'review', direction=key, continuous_screen_bound_metres=round(bound, 3))
             geometry[key] = {'stops': len(direction['stops']), 'trips': len(direction['trips']),
+                             'continuous_stop_footprints': continuous,
                              'max_stop_distance_metres': round(max(snaps, default=0), 3),
                              'route_screen_bound_metres': round(bound, 3)}
             for trip in direction['trips']:

@@ -7,7 +7,7 @@ from prepare import digest, write_json
 from trial_evidence import load_trial
 
 CONTROLLER_FIELDS = {'signal_priority', 'early_green', 'shorten_served_pedestrian_green',
-                     'extension_limit', 'priority_tls', 'priority_min_green'}
+                     'extension_limit', 'priority_tls', 'priority_min_green', 'priority_detection_distance'}
 METADATA_FIELDS = {'id', 'hypothesis', 'readiness', 'paired_workload'}
 INPUTS = ['network.net.xml', 'routes.rou.xml', 'additional.add.xml',
           'endpoint-mapping.json', 'crossing-requests.json', 'compiled-audit.json', 'traffic-workload.json']
@@ -25,7 +25,9 @@ def reuse_workload(model, folder, config):
         raise ValueError('Controller-only reuse requires the unchanged source model and lane permissions')
     for name in INPUTS:
         (folder / name).write_bytes(source.payload(name))
-    buses = source.buses
+    if source.available('service-supply.json'):
+        (folder / 'service-supply.json').write_bytes(source.payload('service-supply.json'))
+    buses = source.operating_buses
     bus_ids = {bus['id'] for bus in buses}
     vehicles = ET.parse(folder / 'routes.rou.xml').getroot().findall('vehicle')
     ordinary = [row.attrib for row in vehicles if row.get('id') not in bus_ids]

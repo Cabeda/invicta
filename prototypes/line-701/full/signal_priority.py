@@ -1,7 +1,8 @@
 """Bounded green extension; retain generated phase order and all clearance phases.
 
 This controller is an experiment, not a deployable roadside safety controller.
-It never sets a signal colour or skips a phase. Each green can gain at most 10s.
+It never sets a signal colour or skips a phase. The default 120 m detection
+profile permits 10 s extension; explicit advance detection permits at most 30 s.
 """
 import json
 import math
@@ -13,9 +14,13 @@ import libsumo as simulation
 
 def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_green=False,
                            shorten_served_pedestrian_green=False, enabled=True, observer=None, tls_filter=None,
-                           minimum_conflicting_green=15):
-    if isinstance(extension_limit, bool) or not math.isfinite(extension_limit) or not 0 <= extension_limit <= 10:
-        raise ValueError('Green extension limit must be between 0 and 10 seconds')
+                           minimum_conflicting_green=15, detection_distance=120):
+    if (isinstance(detection_distance, bool) or not isinstance(detection_distance, (int, float))
+            or not math.isfinite(detection_distance) or not 20 <= detection_distance <= 500):
+        raise ValueError('Bus detection distance must be between 20 and 500 metres')
+    extension_ceiling = 30 if detection_distance > 120 else 10
+    if isinstance(extension_limit, bool) or not math.isfinite(extension_limit) or not 0 <= extension_limit <= extension_ceiling:
+        raise ValueError('Green extension exceeds the declared local/advance detection profile bound')
     if isinstance(minimum_conflicting_green, bool) or not math.isfinite(minimum_conflicting_green) or not 10 <= minimum_conflicting_green <= 15:
         raise ValueError('Conflicting-green floor must be between 10 and 15 seconds; phase minima still apply')
     events = []
@@ -68,7 +73,7 @@ def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_g
                 if selected_tls is not None and tls not in selected_tls:
                     continue
                 speed = simulation.vehicle.getSpeed(bus)
-                if distance > 120:
+                if distance > detection_distance:
                     continue
                 if colour in 'rR' and early_green:
                     red_requests.add(tls)
@@ -139,5 +144,7 @@ def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_g
         'early_green_requests': sum(e['kind'] == 'end_conflicting_green' for e in events),
         'changed_signals': sorted({e['tls'] for e in events}),
         'extension_limit_seconds': extension_limit, 'phase_order_preserved': True,
+        'detection_distance_metres': detection_distance,
+        'controller_profile': 'advance_detection' if detection_distance > 120 else 'local_detection',
         'minimum_conflicting_green_seconds': minimum_conflicting_green,
         'clearance_phases_preserved': True}

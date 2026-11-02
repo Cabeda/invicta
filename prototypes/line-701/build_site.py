@@ -151,6 +151,9 @@ def build():
     shutil.copytree(ROOT/'investigation',SITE/'701-investigation',dirs_exist_ok=True,
         ignore=shutil.ignore_patterns('network.net.xml','routes.rou.xml','additional.add.xml',
                                      'implementation-native_case.py','collisions.xml'))
+    if (ROOT/'urbanist/report.json').exists():
+        shutil.copytree(ROOT/'urbanist',SITE/'701-proposal',dirs_exist_ok=True)
+        shutil.copy2(ROOT.parent.parent/'web/urbanist-report.mjs',SITE/'701-proposal/urbanist-report.mjs')
     # Earlier local builds included the complete native inputs. They remain in
     # the repository; the public view needs only its verified recording/scene.
     for path in (SITE/'701-investigation').rglob('*'):

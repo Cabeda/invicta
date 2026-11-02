@@ -1,0 +1,44 @@
+{
+  "schema": "invicta.case-view.v1",
+  "title": {
+    "pt": "Proposta \u00b7 Combatentes",
+    "en": "Candidate \u00b7 Combatentes"
+  },
+  "qualified": false,
+  "source_case_sha256": "0482b96eba595924fcb045374fe3d6001909cac6920ab71e7b3f483134fd6a7e",
+  "requested_actors": [
+    "background_6_14",
+    "background_7_627",
+    "background_7_887",
+    "d0_bus_4",
+    "d1_bus_3",
+    "motorcycle_7_55",
+    "person:passenger_2689",
+    "person:passenger_2690",
+    "person:passenger_2759",
+    "person:passenger_2760",
+    "person:passenger_2761",
+    "person:passenger_3407",
+    "person:passenger_3517",
+    "person:passenger_3518",
+    "resident_6_34",
+    "through_6_182",
+    "through_6_230",
+    "through_6_246",
+    "through_6_384",
+    "through_7_308",
+    "through_7_309",
+    "through_7_733"
+  ],
+  "scene_sha256": "3aa2ad0744ee3053d7574f796c362bcd8fe4243042c70439e592d950ab4da9cb",
+  "frames_sha256": "b87ea97973bda5e5db9f9b66fbb66e2fb102f4fdb3679b303d21f17f8df6c23b",
+  "view_implementation_sha256": "56d99c54048ff7cebadc3fafa38de22bec5aee3d7f87a31ae510a48b0c8c8521",
+  "focus_actor": "d1_bus_3",
+  "focus_point": [
+    1328.0,
+    1385.0
+  ],
+  "parent_execution_sha256": "3cd3fca27a78db3ae2b30bd569d51240d9c661889dd53b3619733843a2486ffb",
+  "role": "verified_service_window",
+  "collision_events": []
+}

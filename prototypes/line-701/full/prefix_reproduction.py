@@ -123,7 +123,7 @@ def reproduce_prefix(source, output, trial_id=None, model=None, trip_id=None, st
         set_option(command, '--save-state.transportables', 'true')
         preparation_seconds = time.monotonic() - started
         options = priority_options(evidence.result['config'])
-        execution = run_native(command, evidence.buses, output, options,
+        execution = run_native(command, evidence.operating_buses, output, options,
                                {'sample_seconds': 60 if until_blockage else 1,
                                 'focus_trip': None if until_blockage else trip_id,
                                 'max_wall_seconds': wall_budget,

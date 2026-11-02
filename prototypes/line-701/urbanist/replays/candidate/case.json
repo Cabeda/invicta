@@ -1,0 +1,68 @@
+{
+  "schema": "invicta.service-window.v1",
+  "role": "verified_service_prefix",
+  "qualified": false,
+  "field_validated": false,
+  "parent_execution_sha256": "3cd3fca27a78db3ae2b30bd569d51240d9c661889dd53b3619733843a2486ffb",
+  "recorded_actors": [
+    "background_6_14",
+    "background_7_627",
+    "background_7_887",
+    "d0_bus_4",
+    "d1_bus_3",
+    "motorcycle_7_55",
+    "person:passenger_2689",
+    "person:passenger_2690",
+    "person:passenger_2759",
+    "person:passenger_2760",
+    "person:passenger_2761",
+    "person:passenger_3407",
+    "person:passenger_3517",
+    "person:passenger_3518",
+    "resident_6_34",
+    "through_6_182",
+    "through_6_230",
+    "through_6_246",
+    "through_6_384",
+    "through_7_308",
+    "through_7_309",
+    "through_7_733"
+  ],
+  "focus_actor": "d1_bus_3",
+  "capture": {
+    "start": 24600,
+    "end": 25800,
+    "bounds": [
+      953.0,
+      1010.0,
+      1703.0,
+      1760.0
+    ],
+    "initialised_at": 18000.0
+  },
+  "prefix_stop_events_equal": true,
+  "matched_complete_stop_events": 546,
+  "collision_records": 0,
+  "input_hashes": {
+    "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+    "routes.rou.xml": "42005a02c3172f837f8014b88487f6a4db7779432f2b87b382319a1df440c54b",
+    "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4",
+    "implementation-signal_priority.py": "ae7e3852c1ebe172bdb1d1769763b6bc3782e75595f99bef463a5205c094fbe9",
+    "reference.json": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+    "service-supply.json": "341a0ee257b1f9757ddb8d2cb6382c4f94192d61c86e9f4ea3f3efce6839f85d",
+    "implementation-service_replay.py": "1ce073938f23fef8a24849abbf4a199b3d032cd088f3a51563bb7452a740c9c1",
+    "implementation-controller_options.py": "df1057668320dabd11076eac5ec57524cca0d7a80512ec9e8ac46524f18ef308"
+  },
+  "output_hashes": {
+    "frames.json.gz": "b87ea97973bda5e5db9f9b66fbb66e2fb102f4fdb3679b303d21f17f8df6c23b",
+    "stops.xml": "cf2f5b0ae3348df38ae7c963ed90902daf1c68ea4c8232ee3e817d069cc78bfe",
+    "trips.xml": "2a1a9db98daaafa5a5380a661c021c04ed3a5e25ad9f5f04e6e01ac316d5a1d8",
+    "collisions.xml": "94ba5d62ed2eea107a0d5f07f8de338486e5ae0c08cc103599391846c66cac11",
+    "priority-events.json": "b1aea1b939e47575785f55b0c9c1f76a7b6cb521d2968d05e8a18c0f04a4cca4"
+  },
+  "limitations": [
+    "Focused replay from a verified full-service execution, not live traffic.",
+    "Frame scope is bounded; full-day acceptance is reported separately.",
+    "Native road geometry and inferred signals; markers are not surveyed lamp heads."
+  ]
+}
