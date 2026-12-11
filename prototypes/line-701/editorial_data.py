@@ -217,7 +217,29 @@ def main():
     result['observed'] = {'from': field['captured_from'], 'to': field['captured_to'], 'passages': len(passages),
                           'trips': len({row['trip_id'] for row in passages}),
                           'example': max(passages, key=lambda row: row['lateness_low'])}
+    initial = {(row['trip_id'], row['stop_id']): row for row in audit_rows if row['case'] == 'timing_points'}
+    pairs = []
+    for passage in passages:
+        row = initial[passage['trip_id'], passage['stop_id']]
+        if row['scheduled_arrival'] != passage['scheduled_seconds'] or row['simulated_departure_or_pass'] is None:
+            raise ValueError(f'No comparable simulated visit for field passage {passage}')
+        # Compare the full time the bus occupied the model stop with the GPS crossing bracket.
+        start = row['simulated_arrival'] if row['simulated_arrival'] is not None else row['simulated_departure_or_pass']
+        pairs.append(dict(trip_id=row['trip_id'], stop_id=row['stop_id'], scheduled=row['scheduled_arrival'],
+                          street_from=passage['lateness_low'], street_to=passage['lateness_high'],
+                          model_from=start - row['scheduled_arrival'],
+                          model_to=row['simulated_departure_or_pass'] - row['scheduled_arrival']))
+    result['observed']['comparison'] = pairs
+    candidate_rows = [row for row in audit_rows if row['case'] == 'candidate']
+    result['timepoint_sensitivity'] = {
+        group: {'calls': len(rows), 'failed': sum(not row['on_time'] for row in rows)}
+        for group, rows in ((key, [row for row in candidate_rows if row['gtfs_timepoint'] == key])
+                            for key in ('0', '1'))
+    }
     result['sources']['observations_sha256'] = digest(observed_bytes)
+    repeats = (STUDY / 'repeat-traffic.json').read_bytes()
+    result['repeat_runs'] = json.loads(repeats)['runs']
+    result['sources']['repeats_sha256'] = digest(repeats)
     result['holding'] = {'sites': site_waits(cases[BASELINE]),
                          'review_sites': len(cases[BASELINE]['waiting_space_review']),
                          'early_arrivals_701': cases[BASELINE]['holding_701']['early_arrivals'],

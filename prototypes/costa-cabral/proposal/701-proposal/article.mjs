@@ -1,3 +1,5 @@
+import {mountCorridor} from '../network/corridor.mjs';
+import {streetFigure, failureFigure, repeatsFigure} from './evidence-figures.mjs';
 import {storyCopy} from './story-copy.mjs';
 import {words} from './article-copy.mjs';
 import {policyCopy, references} from './policy-copy.mjs';
@@ -219,7 +221,7 @@ function article(data) {
     {dateStyle: 'full', timeZone: 'Europe/Lisbon'}).format(new Date(data.date + 'T12:00:00Z'));
   const top = ['MPL4','0BLRB','ARSM2'].reduce((sum, id) => sum + baseline.checks_by_stop[id].late, 0);
   const observed = baseline.observations.filter(row => row.direction === 'into-porto');
-  const failure = feira.failures;
+
   return `<article id="traffic-data">
     <header class="opening"><p class="route-label">${text.route}</p>
       <h1>${story.title}</h1><p class="lede">${story.lede(rate(start), rate(held), rate(bays))}</p>
@@ -229,6 +231,7 @@ function article(data) {
         <p class="source-note">${story.source} <a href="${references.stcp}">${policy.stcpDocs[0]}</a> ·
           <a href="${references.timetable}">${policy.stcpDocs[1]}</a></p></div>
       ${observedEvidence(data.observed)}
+      ${streetFigure(data, lang)}
       <div class="prose after-figure"><h3>${story.ruleTitle}</h3><p>${story.rule}</p><p>${story.design(num.format(start.calls), num.format(start.peak_calls))}</p></div>
     </section>
     <section class="story-section proposal" id="proposal" aria-labelledby="proposal-title">
@@ -244,11 +247,12 @@ function article(data) {
         <p>${story.alternativesNote}</p>${scorecard(audit, other)}</div></details>
     </section>
     <section class="story-section" aria-labelledby="verdict">
+      ${repeatsFigure(data, lang)}
       <div class="prose"><h2 id="verdict">${story.verdict}</h2>
         <p>${story.decision(rate(bays), num.format(bays.calls - bays.on_time), num.format(feira.calls - feira.on_time),
           num.format(feira.peak_calls - feira.peak_on_time))}</p>
         <p>${story.advice}</p>
-        <h3 class="after-figure">${story.gapTitle}</h3><p>${story.gap(...['late_arrival', 'early_arrival', 'no_stop', 'departure'].map(key => num.format(failure[key] || 0)))}</p>
+      </div>${failureFigure(data, lang, num)}<div class="prose after-figure">
         <p>${story.next}</p></div>
     </section>
     <section class="story-section" aria-labelledby="map-title">
@@ -262,6 +266,7 @@ function article(data) {
         <p class="source-note"><a href="traffic/areosa/sources.md#turning-counts">${text.countSource}</a></p></div></details>
       <details><summary>${story.researchDetails}</summary>${europeanResearch()}</details>
     </section>
+    <section class="story-section" id="corridor"></section>
     ${toolbox(data.spacing)}
     ${review(baseline, data.options)}
   </article>`;
@@ -294,6 +299,16 @@ async function start() {
       map.querySelector('[data-view="areosa"]').click();
     });
     mountTrafficEvidence($('review-inputs'), lang, null, {});
+    try {
+      const portfolio = await fetch('../network/portfolio.json');
+      if (!portfolio.ok) throw new Error('Network catalogue unavailable');
+      mountCorridor($('corridor'), await portfolio.json(), lang, '../network/');
+    } catch {
+      const link = document.createElement('a');
+      link.href = '../network/';
+      link.textContent = text.network;
+      $('corridor').append(link);
+    }
     if (location.hash) $(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   } catch {
     $('load-status')?.remove();

@@ -1,3 +1,4 @@
+import {mountCorridor} from './corridor.mjs';
 function byId(id) {
   const element = document.getElementById(id);
   if (!element) throw new Error(`Missing network page element ${id}`);
@@ -65,6 +66,17 @@ function renderLines(text) {
       link.href = line.report;
       study.append(link);
     }
+    if (line.shared_changes?.length) {
+      const titles = line.shared_changes.map(id => portfolio.master.changes.find(change => change.id === id).asset_reference.label);
+      study.append(node('span', titles.join(' · ')));
+    }
+    const conflicts = portfolio.master.conflicts.filter(c => c.lines.includes(line.id));
+    for (const c of conflicts) study.append(node('strong', text.collision(c.asset, ...c.changes)));
+    if (line.corridor_current !== undefined) {
+      const link = node('a', language.value === 'pt' ? 'Resultados do teste conjunto' : 'Joint test results');
+      link.href = '#corridor';
+      study.append(link);
+    }
     return row;
   }));
 }
@@ -90,10 +102,11 @@ function render() {
     screening.matches_current_plan ? master.changes.find(change => change.id === screening.change)?.asset_reference.label : text.past,
     screening.unverified_terminal_splits.join(', ')))));
   byId('changes').replaceChildren(...master.changes.map(change =>
-    node('li', `${change.asset_reference.label} · ${change.lines.join(', ')}`)));
+    node('li', `${change.asset_reference.label} · ${change.lines.join(', ')}${change.historical ? ' · ' + text.past : ''}`)));
   const labels = new Map(master.changes.map(change => [change.asset, change.asset_reference.label]));
   byId('conflicts').replaceChildren(...master.conflicts.map(({asset, changes}) =>
     node('li', text.collision(labels.get(asset), ...changes))));
+  mountCorridor(byId('corridor'), portfolio, lang, './');
   renderLines(text);
 }
 

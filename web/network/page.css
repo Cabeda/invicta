@@ -10,3 +10,19 @@ section{padding:32px 0;border-bottom:1px solid var(--line)}.intro{padding-top:52
 th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}thead{background:#e8efe7}tr:last-child td{border-bottom:0}th:nth-child(2),td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}td:first-child{width:51%}td a{font-weight:700}td span{display:block;color:#426357;font-size:.88rem}td.study{min-width:170px}
 #changes,#conflicts{padding-left:22px}#conflicts{color:#8e3809}footer{padding-block:26px;font-size:.88rem}
 @media(max-width:550px){header,main,footer{padding-inline:16px}input{display:block;margin:4px 0 0}.intro{padding-top:32px}th,td{padding:10px 8px}td.study{min-width:126px}}
+
+#corridor { padding-block: 1.4rem; }
+#corridor p { max-width: 52rem; line-height: 1.55; }
+#corridor figure { margin: 1.2rem 0; }
+#corridor button { cursor: pointer; padding: .5rem .85rem; margin-right: .4rem; border: 1px solid #456; background: white; }
+#corridor button[aria-pressed="true"] { background: #18536c; color: white; }
+#corridor .cell-label { display:none; }
+#corridor table { width:100%; min-width: 0; margin:.8rem 0; font-variant-numeric:tabular-nums; }
+#corridor small,.scorecard th small { display:block; font-weight:normal; }
+#corridor summary { cursor:pointer; padding-block:.6rem; }
+@media(max-width:700px) {
+  #corridor .scorecard thead { position:absolute; clip-path:inset(50%); height:1px; overflow:hidden; }
+  #corridor .scorecard tr,#corridor .scorecard th[scope="row"] { display:block; }
+  #corridor .scorecard td { display:flex; justify-content:space-between; }
+  #corridor .cell-label { display:inline; }
+}

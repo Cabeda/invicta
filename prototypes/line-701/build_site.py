@@ -169,7 +169,7 @@ def build():
             shutil.copy2(traffic.parent/'701-areosa-verification'/name,areosa/name)
         corridor=public_traffic/'full-transit'
         corridor.mkdir(exist_ok=True)
-        for name in ('report.md','results.json','berths.json','holding.md','early-holds.json'):
+        for name in ('report.md','results.json','berths.json','holding.md','early-holds.json','repeat-traffic.json'):
             shutil.copy2(traffic.parent/'701-full-transit'/name,corridor/name)
         shutil.copy2(ROOT/'urbanist/index.html',SITE/'701-proposal/technical.html')
         shutil.copytree(ROOT/'editorial',SITE/'701-proposal',dirs_exist_ok=True)

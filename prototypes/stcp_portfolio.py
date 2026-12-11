@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from gtfs_line import inventory
+from shared_proposals import resolve_shared, stop_users
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / 'studies/stcp'
@@ -102,12 +103,24 @@ def compile_portfolio(roster, plan, root=ROOT):
                        review=review, changes=selected, report=candidate['report'])
         rows.append(row)
 
+    shared = None
+    if 'joint_proposals' in plan:
+        shared = resolve_shared(plan, roster, bound_document(plan['stop_usage'], root))
+        for ident, change in shared['changes'].items():
+            users[ident] = sorted(set(users[ident]) | set(change['proposed_by']) | set(change['direct_lines']))
+        for row in rows:
+            row['shared_changes'] = [ident for ident, c in shared['changes'].items() if row['id'] in c['direct_lines']]
     by_asset = defaultdict(list)
     combined = []
     for ident in sorted(users):
         change = changes[ident]
-        by_asset[change['asset']].append(ident)
-        combined.append(dict(change, id=ident, lines=sorted(users[ident]), asset_reference=assets[change['asset']]))
+        historical = shared is not None and ident not in shared['changes']
+        if not historical:
+            by_asset[change['asset']].append(ident)
+        entry = dict(change, id=ident, lines=sorted(users[ident]), asset_reference=assets[change['asset']])
+        if historical:
+            entry['historical'] = True
+        combined.append(entry)
     conflicts = []
     for asset, change_ids in sorted(by_asset.items()):
         for a, b in combinations(change_ids, 2):
@@ -127,6 +140,8 @@ def compile_portfolio(roster, plan, root=ROOT):
             row['status'] != 'locally_passing' or row['review']['reference_date'] != roster['service_date']
             or row['review']['reference_trips'] != [row['scheduled_trips']])],
         'network_sha256': None, 'joint_execution': None}
+    if shared:
+        master['shared_proposal'] = shared
     master['combination_sha256'] = canonical_hash(master)
     screenings = []
     for binding in plan.get('joint_screenings', []):
@@ -145,14 +160,25 @@ def compile_portfolio(roster, plan, root=ROOT):
                            'unverified_terminal_splits': screening['unverified_terminal_splits'],
                            'change': applied['id'] if applied else None,
                            'matches_current_plan': not applied or applied['combination_sha256'] == master['combination_sha256']})
-    return {'schema': 'invicta.stcp-portfolio.v1', 'source': source, 'lines': rows, 'master': master,
+    comparison = None
+    if evidence := plan.get('corridor_evidence'):
+        comparison = bound_document(evidence, root)
+        if comparison['schema'] != 'invicta.corridor-comparison.v1' or shared is None:
+            raise ValueError('Unrecognized corridor comparison')
+        current = comparison['signature'] == shared['signature'] and not any(
+            set(c['changes']).intersection(shared['changes']) for c in conflicts)
+        comparison = dict(comparison, current=current)
+        for row in rows:
+            if row['id'] in comparison['scenarios']['package']['lines']:
+                row['corridor_current'] = current
+    return {'schema': 'invicta.stcp-portfolio.v1', 'corridor': comparison, 'source': source, 'lines': rows, 'master': master,
             'joint_screenings': screenings}
 
 
 def render_portfolio(site=PUBLIC, *, check=False):
     roster, plan = (read_json(STUDY / name) for name in ('inventory.json', 'plan.json'))
     result = compile_portfolio(roster, plan)
-    documents = {name: (ROOT / 'web/network' / name).read_bytes() for name in ('index.html', 'page.mjs', 'page.css')}
+    documents = {name: (ROOT / 'web/network' / name).read_bytes() for name in ('index.html', 'page.mjs', 'page.css', 'corridor.mjs')}
     documents.update({name: (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode() for name, data in
                       [('portfolio.json', result), ('master-study.json', result['master'])]})
     if not check:
@@ -188,6 +214,11 @@ def main():
         summary.update({key: review[key] for key in ('runs', 'passed', 'late', 'collisions', 'unserved') if key in review})
         summary.update({key: preparation[key] for key in ('mapped_trips', 'mapped_calls', 'shared_with', 'shared_road_edges')
                         if key in preparation})
+        if 'shared_changes' in line:
+            summary['shared_changes'] = line['shared_changes']
+        if 'corridor_current' in line:
+            summary['corridor_current'] = line['corridor_current']
+            summary['joint_results'] = {k: v['lines'][args.line] for k, v in portfolio['corridor']['scenarios'].items()}
         print(json.dumps(summary, ensure_ascii=False))
         return
     if args.inventory_feed:
@@ -198,6 +229,8 @@ def main():
         plan = read_json(STUDY / 'plan.json')
         result = inventory(args.inventory_feed, date.fromisoformat(plan['service_date']), 'STCP', args.source)
         (STUDY / 'inventory.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+        usage = stop_users(args.inventory_feed, result)
+        (STUDY / 'stop-users.json').write_text(json.dumps(usage, ensure_ascii=False, separators=(',', ':')) + '\n')
         print(f"Inventory refreshed: {len(result['lines'])} lines, SHA-256 {result['feed_sha256']}")
         return
     result = render_portfolio(args.site, check=args.check)

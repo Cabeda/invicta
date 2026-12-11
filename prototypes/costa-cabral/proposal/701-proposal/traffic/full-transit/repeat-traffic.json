@@ -1,0 +1,125 @@
+{
+  "sumo": "Eclipse SUMO sumo 1.28.0",
+  "runs": [
+    {
+      "case": "timing_points",
+      "seed": 29,
+      "native_source": "old-floor-traffic-s17",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "7d1d94fa8049f2a2010091d2350f21204204e9034dea480bd23634a9d9407046",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "stops_sha256": "f2e8ed6f11878b1394defdd7b35f05bc509b0b87d34560d792a1dff53fb3377c",
+      "completed_701": 127,
+      "collisions": 9,
+      "calls": 6024,
+      "on_time": 577,
+      "peak_calls": 2121,
+      "peak_on_time": 135,
+      "unobserved": 0,
+      "early_departures": 2910,
+      "early_passes": 1054
+    },
+    {
+      "case": "baseline",
+      "seed": 29,
+      "native_source": "all-floor-traffic-s17",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "2152b734acdf72b6d6f2f39855b8db9746cb13fa65a0b8497f831e4201b7f356",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "stops_sha256": "aa1182db799215dd1d131a498e0e062a5f625d1f69dec0513e263fd897674f68",
+      "completed_701": 127,
+      "collisions": 10,
+      "calls": 6024,
+      "on_time": 5022,
+      "peak_calls": 2121,
+      "peak_on_time": 1667,
+      "unobserved": 0,
+      "early_departures": 0,
+      "early_passes": 0
+    },
+    {
+      "case": "candidate",
+      "seed": 29,
+      "native_source": "all-floor-shared-feira-traffic-s17",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "bff5b2cdf1cc4298c69f13b3cae857d308de32890a9dfdc2aae12b2d5aa10e25",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "stops_sha256": "161ca030036ee1dea391cbb2b1b3d84b4402f7975842184c49f1fb4d655d6b2e",
+      "completed_701": 127,
+      "collisions": 6,
+      "calls": 6024,
+      "on_time": 5017,
+      "peak_calls": 2121,
+      "peak_on_time": 1674,
+      "unobserved": 0,
+      "early_departures": 0,
+      "early_passes": 0
+    },
+    {
+      "case": "timing_points",
+      "seed": 43,
+      "native_source": "old-floor-traffic-s17",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "7d1d94fa8049f2a2010091d2350f21204204e9034dea480bd23634a9d9407046",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "stops_sha256": "7ddcfefd6f21948b3c99bb1e9d360f1c386eb0efd09a678226f641e3ef1ecf6f",
+      "completed_701": 72,
+      "collisions": 5,
+      "calls": 6024,
+      "on_time": 431,
+      "peak_calls": 2121,
+      "peak_on_time": 115,
+      "unobserved": 986,
+      "early_departures": 2670,
+      "early_passes": 1011
+    },
+    {
+      "case": "baseline",
+      "seed": 43,
+      "native_source": "all-floor-traffic-s17",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "2152b734acdf72b6d6f2f39855b8db9746cb13fa65a0b8497f831e4201b7f356",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "stops_sha256": "9ec45c02c308e11df03175c08ae1c4af4bf76ffee093fc8cf1038afcad0efd20",
+      "completed_701": 127,
+      "collisions": 7,
+      "calls": 6024,
+      "on_time": 5022,
+      "peak_calls": 2121,
+      "peak_on_time": 1662,
+      "unobserved": 0,
+      "early_departures": 0,
+      "early_passes": 0
+    },
+    {
+      "case": "candidate",
+      "seed": 43,
+      "native_source": "all-floor-shared-feira-traffic-s17",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "bff5b2cdf1cc4298c69f13b3cae857d308de32890a9dfdc2aae12b2d5aa10e25",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "stops_sha256": "71eab73b6d0847e9f3581bb9e95918acc0616c0316b00dc4d1f97419b46cabca",
+      "completed_701": 127,
+      "collisions": 5,
+      "calls": 6024,
+      "on_time": 5031,
+      "peak_calls": 2121,
+      "peak_on_time": 1689,
+      "unobserved": 0,
+      "early_departures": 0,
+      "early_passes": 0
+    }
+  ]
+}

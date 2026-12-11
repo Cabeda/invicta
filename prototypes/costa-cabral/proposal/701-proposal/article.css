@@ -235,3 +235,19 @@ table.scorecard { width: 100%; min-width: 0; margin: .85rem 0; font-variant-nume
   .scorecard .cell-label { display: inline; text-align: left; color: var(--secondary); }
   .scorecard td small { display: inline; }
 }
+.evidence-figure { margin: 1.8rem 0; padding: clamp(1rem, 3vw, 2rem); background: #f0f5f4; }
+.evidence-figure h3, .evidence-figure p, .evidence-figure figcaption { max-width: 48rem; }
+.evidence-figure h3 + p { margin: .55rem 0 1rem; }
+.evidence-figure figcaption { margin-top: 1rem; font-size: .9rem; }
+.range-key, .failure-key { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; padding: 0; font-size: .87rem; }
+.range-key i,.failure-key i { display: inline-block; width: .9rem; height: .6rem; margin-right: .4rem; }
+.range-row { display: grid; grid-template-columns: minmax(6rem, 24%) 1fr; gap: .5rem; align-items: center; padding: .18rem 0; font-size: .78rem; }
+.range-track { position: relative; height: 1rem; background: repeating-linear-gradient(to right,#cfdddc 0 1px,transparent 1px 33.333%); border-bottom: 1px solid #d5e0df; }
+.range-track i { position: absolute; top: .18rem; height: .58rem; min-width: 3px; border-radius: 2px; }
+.model-band,.reason-2 { background: #226b66; }.street-band,.reason-0 { background: #a94731; }
+.range-axis { display: flex; justify-content: space-between; }.trip-label { font-weight: 700; font-size: .78rem; margin-top: .55rem; }
+.failure-bar { display: flex; height: 1.8rem; }.failure-bar i + i { border-left: 2px solid white; }
+.reason-1 { background: #356588; }.reason-3 { background: #765f48; }
+.evidence-figure table { margin-top: .9rem; }
+
+#corridor .scorecard th small { display: block; font-size: .75rem; font-weight: 400; }

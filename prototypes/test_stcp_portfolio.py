@@ -60,3 +60,26 @@ class PortfolioTests(unittest.TestCase):
         self.select('701', 'early', tolerance=61)
         with self.assertRaisesRegex(ValueError, '60-second timetable tolerance'):
             compile_portfolio(self.roster, self.plan, self.root)
+
+
+
+class SharedCorridorTests(unittest.TestCase):
+    def test_second_line_conflict_propagates_and_prevents_execution(self):
+        from stcp_portfolio import ROOT, STUDY, read_json
+        from shared_proposals import execution_settings
+        roster, plan = [read_json(STUDY / n) for n in ('inventory.json', 'plan.json')]
+        current = compile_portfolio(roster, plan, ROOT)
+        self.assertTrue(current['corridor']['current'])
+        for line in ('702', '703'):
+            row = next(r for r in current['lines'] if r['id'] == line)
+            self.assertIn('feira-shared-space', row['shared_changes'])
+        plan['joint_proposals']['702'] = ['feira-shared-space']
+        self.assertEqual(len(compile_portfolio(roster, plan)['master']['conflicts']), 0)
+        plan['changes']['feira-alternative'] = dict(plan['changes']['feira-shared-space'], action={'type': 'in_lane'})
+        plan['joint_proposals']['702'] = ['feira-alternative']
+        updated = compile_portfolio(roster, plan, ROOT)
+        master = updated['master']
+        self.assertFalse(updated['corridor']['current'])
+        self.assertIn('703', master['conflicts'][0]['lines'])
+        with self.assertRaisesRegex(ValueError, 'overlapping'):
+            execution_settings(master['shared_proposal'], master, plan['corridor_lines'], 0, 99300)

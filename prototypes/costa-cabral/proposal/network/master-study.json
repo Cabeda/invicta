@@ -530,7 +530,8 @@
         "label": "Coriscos · CORI1",
         "authority": "STCP",
         "kind": "stop"
-      }
+      },
+      "historical": true
     },
     {
       "asset": "stcp:stop:CRPO2",
@@ -550,7 +551,8 @@
         "label": "Crespo · CRPO2",
         "authority": "STCP",
         "kind": "stop"
-      }
+      },
+      "historical": true
     },
     {
       "asset": "stcp:line:701:boarding",
@@ -568,7 +570,8 @@
         "label": "701 · Embarque / Boarding",
         "authority": "STCP",
         "kind": "boarding"
-      }
+      },
+      "historical": true
     },
     {
       "asset": "porto:signal:177",
@@ -586,7 +589,8 @@
         "label": "Areosa · 177",
         "authority": "Câmara do Porto",
         "kind": "signal"
-      }
+      },
+      "historical": true
     },
     {
       "asset": "porto:signal:121",
@@ -607,6 +611,61 @@
         "label": "Combatentes · 121",
         "authority": "Câmara do Porto",
         "kind": "signal"
+      },
+      "historical": true
+    },
+    {
+      "asset": "stcp:stop:AFEI2",
+      "start": 0,
+      "end": 99300,
+      "action": {
+        "type": "shared_waiting_berth"
+      },
+      "id": "feira-shared-space",
+      "lines": [
+        "5M",
+        "701",
+        "702",
+        "703",
+        "704"
+      ],
+      "asset_reference": {
+        "label": "Areosa (Feira) · AFEI2",
+        "authority": "STCP",
+        "kind": "stop",
+        "stop_id": "AFEI2"
+      }
+    },
+    {
+      "asset": "stcp:corridor:departure",
+      "start": 0,
+      "end": 99300,
+      "action": {
+        "type": "wait_until_scheduled_departure"
+      },
+      "id": "wait-every-stop",
+      "lines": [
+        "203",
+        "206",
+        "300",
+        "301",
+        "303",
+        "402",
+        "5M",
+        "701",
+        "702",
+        "703",
+        "704",
+        "705",
+        "706",
+        "707",
+        "805",
+        "806"
+      ],
+      "asset_reference": {
+        "label": "Espera pelo horário · Scheduled departure",
+        "authority": "STCP",
+        "kind": "corridor_operation"
       }
     }
   ],
@@ -686,5 +745,77 @@
   ],
   "network_sha256": null,
   "joint_execution": null,
-  "combination_sha256": "162991c01408f188e1c9f58c90d7f1b29c079df2996f2ac581359890004eab65"
+  "shared_proposal": {
+    "service_date": "2026-10-28",
+    "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+    "lines": [
+      "203",
+      "206",
+      "300",
+      "301",
+      "303",
+      "402",
+      "5M",
+      "701",
+      "702",
+      "703",
+      "704",
+      "705",
+      "706",
+      "707",
+      "805",
+      "806"
+    ],
+    "changes": {
+      "feira-shared-space": {
+        "asset": "stcp:stop:AFEI2",
+        "start": 0,
+        "end": 99300,
+        "action": {
+          "type": "shared_waiting_berth"
+        },
+        "proposed_by": [
+          "701"
+        ],
+        "direct_lines": [
+          "5M",
+          "701",
+          "702",
+          "703",
+          "704"
+        ]
+      },
+      "wait-every-stop": {
+        "asset": "stcp:corridor:departure",
+        "start": 0,
+        "end": 99300,
+        "action": {
+          "type": "wait_until_scheduled_departure"
+        },
+        "proposed_by": [
+          "701"
+        ],
+        "direct_lines": [
+          "203",
+          "206",
+          "300",
+          "301",
+          "303",
+          "402",
+          "5M",
+          "701",
+          "702",
+          "703",
+          "704",
+          "705",
+          "706",
+          "707",
+          "805",
+          "806"
+        ]
+      }
+    },
+    "signature": "acf0881f088a0104ff85ea954ae048b35674b4c7123b0bc6a1582a1071d09a0d"
+  },
+  "combination_sha256": "f3cfda1562b888e77f915781f2e63f281a7a3b7bb2e2a4404f2fc2b9229fe16b"
 }

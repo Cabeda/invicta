@@ -1,0 +1,1238 @@
+{
+  "schema": "invicta.corridor-comparison.v1",
+  "signature": "acf0881f088a0104ff85ea954ae048b35674b4c7123b0bc6a1582a1071d09a0d",
+  "changes": [
+    "feira-shared-space",
+    "wait-every-stop"
+  ],
+  "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+  "service_date": "2026-10-28",
+  "seed": 17,
+  "background_sha256": "c84a6e1f9d04792dec6581da930a5e70ca8e71ea80078578445a42cbee2762a9",
+  "scenarios": {
+    "start": {
+      "lines": {
+        "701": {
+          "calls": 6024,
+          "on_time": 554,
+          "peak_calls": 2121,
+          "peak_on_time": 135,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 127,
+          "completed": 127
+        },
+        "203": {
+          "calls": 195,
+          "on_time": 80,
+          "peak_calls": 71,
+          "peak_on_time": 25,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 39,
+          "completed": 39
+        },
+        "206": {
+          "calls": 250,
+          "on_time": 94,
+          "peak_calls": 75,
+          "peak_on_time": 23,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 50,
+          "completed": 50
+        },
+        "300": {
+          "calls": 240,
+          "on_time": 49,
+          "peak_calls": 78,
+          "peak_on_time": 17,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 48,
+          "completed": 48
+        },
+        "301": {
+          "calls": 220,
+          "on_time": 53,
+          "peak_calls": 65,
+          "peak_on_time": 15,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 44,
+          "completed": 44
+        },
+        "303": {
+          "calls": 295,
+          "on_time": 101,
+          "peak_calls": 100,
+          "peak_on_time": 30,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 59,
+          "completed": 59
+        },
+        "402": {
+          "calls": 330,
+          "on_time": 144,
+          "peak_calls": 121,
+          "peak_on_time": 45,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 66,
+          "completed": 66
+        },
+        "5M": {
+          "calls": 412,
+          "on_time": 16,
+          "peak_calls": 0,
+          "peak_on_time": 0,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 11,
+          "completed": 11
+        },
+        "702": {
+          "calls": 4593,
+          "on_time": 170,
+          "peak_calls": 1736,
+          "peak_on_time": 59,
+          "unobserved": 104,
+          "scope": "whole_line",
+          "workings": 125,
+          "completed": 91
+        },
+        "703": {
+          "calls": 1663,
+          "on_time": 165,
+          "peak_calls": 560,
+          "peak_on_time": 50,
+          "unobserved": 0,
+          "scope": "separate_corridor_sections",
+          "workings": 112,
+          "completed": 112
+        },
+        "704": {
+          "calls": 4104,
+          "on_time": 116,
+          "peak_calls": 1497,
+          "peak_on_time": 40,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 108,
+          "completed": 108
+        },
+        "705": {
+          "calls": 532,
+          "on_time": 119,
+          "peak_calls": 183,
+          "peak_on_time": 37,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 56,
+          "completed": 56
+        },
+        "706": {
+          "calls": 1044,
+          "on_time": 29,
+          "peak_calls": 284,
+          "peak_on_time": 8,
+          "unobserved": 432,
+          "scope": "whole_line",
+          "workings": 24,
+          "completed": 12
+        },
+        "707": {
+          "calls": 890,
+          "on_time": 16,
+          "peak_calls": 317,
+          "peak_on_time": 5,
+          "unobserved": 357,
+          "scope": "whole_line",
+          "workings": 20,
+          "completed": 11
+        },
+        "805": {
+          "calls": 2102,
+          "on_time": 103,
+          "peak_calls": 699,
+          "peak_on_time": 31,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 64,
+          "completed": 64
+        },
+        "806": {
+          "calls": 2301,
+          "on_time": 85,
+          "peak_calls": 867,
+          "peak_on_time": 37,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 73,
+          "completed": 73
+        }
+      },
+      "collisions": 8,
+      "stop_sha256": "db0a23589832948e0008d4262c3683330d73c33553b0ab6010d2c6c75b11ff18",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "7d1d94fa8049f2a2010091d2350f21204204e9034dea480bd23634a9d9407046",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "native_sha256": "3a89696b30c29c327a0a9b09c72b4d6fb7c7542d5aa2f96e6b92dd9b2dd77eec"
+    },
+    "wait": {
+      "lines": {
+        "701": {
+          "calls": 6024,
+          "on_time": 4968,
+          "peak_calls": 2121,
+          "peak_on_time": 1631,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 127,
+          "completed": 127
+        },
+        "203": {
+          "calls": 195,
+          "on_time": 167,
+          "peak_calls": 71,
+          "peak_on_time": 60,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 39,
+          "completed": 39
+        },
+        "206": {
+          "calls": 250,
+          "on_time": 221,
+          "peak_calls": 75,
+          "peak_on_time": 64,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 50,
+          "completed": 50
+        },
+        "300": {
+          "calls": 240,
+          "on_time": 203,
+          "peak_calls": 78,
+          "peak_on_time": 59,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 48,
+          "completed": 48
+        },
+        "301": {
+          "calls": 220,
+          "on_time": 204,
+          "peak_calls": 65,
+          "peak_on_time": 58,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 44,
+          "completed": 44
+        },
+        "303": {
+          "calls": 295,
+          "on_time": 255,
+          "peak_calls": 100,
+          "peak_on_time": 81,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 59,
+          "completed": 59
+        },
+        "402": {
+          "calls": 330,
+          "on_time": 273,
+          "peak_calls": 121,
+          "peak_on_time": 100,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 66,
+          "completed": 66
+        },
+        "5M": {
+          "calls": 412,
+          "on_time": 307,
+          "peak_calls": 0,
+          "peak_on_time": 0,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 11,
+          "completed": 11
+        },
+        "702": {
+          "calls": 4593,
+          "on_time": 3666,
+          "peak_calls": 1736,
+          "peak_on_time": 1296,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 125,
+          "completed": 125
+        },
+        "703": {
+          "calls": 1663,
+          "on_time": 1250,
+          "peak_calls": 560,
+          "peak_on_time": 387,
+          "unobserved": 0,
+          "scope": "separate_corridor_sections",
+          "workings": 112,
+          "completed": 112
+        },
+        "704": {
+          "calls": 4104,
+          "on_time": 3601,
+          "peak_calls": 1497,
+          "peak_on_time": 1266,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 108,
+          "completed": 108
+        },
+        "705": {
+          "calls": 532,
+          "on_time": 516,
+          "peak_calls": 183,
+          "peak_on_time": 179,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 56,
+          "completed": 56
+        },
+        "706": {
+          "calls": 1044,
+          "on_time": 944,
+          "peak_calls": 284,
+          "peak_on_time": 257,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 24,
+          "completed": 24
+        },
+        "707": {
+          "calls": 890,
+          "on_time": 810,
+          "peak_calls": 317,
+          "peak_on_time": 287,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 20,
+          "completed": 20
+        },
+        "805": {
+          "calls": 2102,
+          "on_time": 1845,
+          "peak_calls": 699,
+          "peak_on_time": 622,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 64,
+          "completed": 64
+        },
+        "806": {
+          "calls": 2301,
+          "on_time": 2103,
+          "peak_calls": 867,
+          "peak_on_time": 801,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 73,
+          "completed": 73
+        }
+      },
+      "collisions": 6,
+      "stop_sha256": "19cb8ea420c7c3a80d5e45fd3b4f8734823d761e5a07dfa5d2ee5b47890015c0",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "2152b734acdf72b6d6f2f39855b8db9746cb13fa65a0b8497f831e4201b7f356",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "native_sha256": "478ec5c1a0e192861953700d5afbe4da16d4c34fd7ac2d0f7b6cb11e572ec566"
+    },
+    "package": {
+      "lines": {
+        "701": {
+          "calls": 6024,
+          "on_time": 5011,
+          "peak_calls": 2121,
+          "peak_on_time": 1669,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 127,
+          "completed": 127
+        },
+        "203": {
+          "calls": 195,
+          "on_time": 161,
+          "peak_calls": 71,
+          "peak_on_time": 57,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 39,
+          "completed": 39
+        },
+        "206": {
+          "calls": 250,
+          "on_time": 222,
+          "peak_calls": 75,
+          "peak_on_time": 61,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 50,
+          "completed": 50
+        },
+        "300": {
+          "calls": 240,
+          "on_time": 202,
+          "peak_calls": 78,
+          "peak_on_time": 62,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 48,
+          "completed": 48
+        },
+        "301": {
+          "calls": 220,
+          "on_time": 204,
+          "peak_calls": 65,
+          "peak_on_time": 58,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 44,
+          "completed": 44
+        },
+        "303": {
+          "calls": 295,
+          "on_time": 258,
+          "peak_calls": 100,
+          "peak_on_time": 78,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 59,
+          "completed": 59
+        },
+        "402": {
+          "calls": 330,
+          "on_time": 277,
+          "peak_calls": 121,
+          "peak_on_time": 100,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 66,
+          "completed": 66
+        },
+        "5M": {
+          "calls": 412,
+          "on_time": 302,
+          "peak_calls": 0,
+          "peak_on_time": 0,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 11,
+          "completed": 11
+        },
+        "702": {
+          "calls": 4593,
+          "on_time": 3667,
+          "peak_calls": 1736,
+          "peak_on_time": 1285,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 125,
+          "completed": 125
+        },
+        "703": {
+          "calls": 1663,
+          "on_time": 1243,
+          "peak_calls": 560,
+          "peak_on_time": 384,
+          "unobserved": 0,
+          "scope": "separate_corridor_sections",
+          "workings": 112,
+          "completed": 112
+        },
+        "704": {
+          "calls": 4104,
+          "on_time": 3608,
+          "peak_calls": 1497,
+          "peak_on_time": 1275,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 108,
+          "completed": 108
+        },
+        "705": {
+          "calls": 532,
+          "on_time": 514,
+          "peak_calls": 183,
+          "peak_on_time": 176,
+          "unobserved": 0,
+          "scope": "corridor_segment",
+          "workings": 56,
+          "completed": 56
+        },
+        "706": {
+          "calls": 1044,
+          "on_time": 942,
+          "peak_calls": 284,
+          "peak_on_time": 252,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 24,
+          "completed": 24
+        },
+        "707": {
+          "calls": 890,
+          "on_time": 805,
+          "peak_calls": 317,
+          "peak_on_time": 287,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 20,
+          "completed": 20
+        },
+        "805": {
+          "calls": 2102,
+          "on_time": 1861,
+          "peak_calls": 699,
+          "peak_on_time": 632,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 64,
+          "completed": 64
+        },
+        "806": {
+          "calls": 2301,
+          "on_time": 2078,
+          "peak_calls": 867,
+          "peak_on_time": 790,
+          "unobserved": 0,
+          "scope": "whole_line",
+          "workings": 73,
+          "completed": 73
+        }
+      },
+      "collisions": 7,
+      "stop_sha256": "0f558ea2f69bdb0481ac72826452c2f6a1dd545a4e62aee7bd2613508dfdcbf0",
+      "input_sha256": {
+        "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "routes.rou.xml": "bff5b2cdf1cc4298c69f13b3cae857d308de32890a9dfdc2aae12b2d5aa10e25",
+        "additional.add.xml": "47c0ea3fe2e05b39db146daf7620fe231ab608a8d1438fe0a6c0b2c7d8cfba4f"
+      },
+      "native_sha256": "607304f722c335bbfddb2f48544fa28e1f83d2cbdc9241aa81a9ee7d093cf341"
+    }
+  },
+  "repeats": {
+    "29": {
+      "start": {
+        "lines": {
+          "701": {
+            "calls": 6024,
+            "on_time": 577,
+            "peak_calls": 2121,
+            "peak_on_time": 135,
+            "unobserved": 0
+          },
+          "203": {
+            "calls": 195,
+            "on_time": 79,
+            "peak_calls": 71,
+            "peak_on_time": 23,
+            "unobserved": 0
+          },
+          "206": {
+            "calls": 250,
+            "on_time": 98,
+            "peak_calls": 75,
+            "peak_on_time": 24,
+            "unobserved": 0
+          },
+          "300": {
+            "calls": 240,
+            "on_time": 49,
+            "peak_calls": 78,
+            "peak_on_time": 17,
+            "unobserved": 0
+          },
+          "301": {
+            "calls": 220,
+            "on_time": 52,
+            "peak_calls": 65,
+            "peak_on_time": 15,
+            "unobserved": 0
+          },
+          "303": {
+            "calls": 295,
+            "on_time": 95,
+            "peak_calls": 100,
+            "peak_on_time": 28,
+            "unobserved": 0
+          },
+          "402": {
+            "calls": 330,
+            "on_time": 151,
+            "peak_calls": 121,
+            "peak_on_time": 47,
+            "unobserved": 0
+          },
+          "5M": {
+            "calls": 412,
+            "on_time": 16,
+            "peak_calls": 0,
+            "peak_on_time": 0,
+            "unobserved": 0
+          },
+          "702": {
+            "calls": 4593,
+            "on_time": 173,
+            "peak_calls": 1736,
+            "peak_on_time": 61,
+            "unobserved": 0
+          },
+          "703": {
+            "calls": 1663,
+            "on_time": 166,
+            "peak_calls": 560,
+            "peak_on_time": 51,
+            "unobserved": 0
+          },
+          "704": {
+            "calls": 4104,
+            "on_time": 113,
+            "peak_calls": 1497,
+            "peak_on_time": 40,
+            "unobserved": 0
+          },
+          "705": {
+            "calls": 532,
+            "on_time": 114,
+            "peak_calls": 183,
+            "peak_on_time": 36,
+            "unobserved": 0
+          },
+          "706": {
+            "calls": 1044,
+            "on_time": 28,
+            "peak_calls": 284,
+            "peak_on_time": 7,
+            "unobserved": 0
+          },
+          "707": {
+            "calls": 890,
+            "on_time": 19,
+            "peak_calls": 317,
+            "peak_on_time": 6,
+            "unobserved": 0
+          },
+          "805": {
+            "calls": 2102,
+            "on_time": 99,
+            "peak_calls": 699,
+            "peak_on_time": 33,
+            "unobserved": 0
+          },
+          "806": {
+            "calls": 2301,
+            "on_time": 82,
+            "peak_calls": 867,
+            "peak_on_time": 33,
+            "unobserved": 0
+          }
+        },
+        "stops_sha256": "f2e8ed6f11878b1394defdd7b35f05bc509b0b87d34560d792a1dff53fb3377c"
+      },
+      "wait": {
+        "lines": {
+          "701": {
+            "calls": 6024,
+            "on_time": 5022,
+            "peak_calls": 2121,
+            "peak_on_time": 1667,
+            "unobserved": 0
+          },
+          "203": {
+            "calls": 195,
+            "on_time": 166,
+            "peak_calls": 71,
+            "peak_on_time": 56,
+            "unobserved": 0
+          },
+          "206": {
+            "calls": 250,
+            "on_time": 228,
+            "peak_calls": 75,
+            "peak_on_time": 62,
+            "unobserved": 0
+          },
+          "300": {
+            "calls": 240,
+            "on_time": 203,
+            "peak_calls": 78,
+            "peak_on_time": 60,
+            "unobserved": 0
+          },
+          "301": {
+            "calls": 220,
+            "on_time": 202,
+            "peak_calls": 65,
+            "peak_on_time": 56,
+            "unobserved": 0
+          },
+          "303": {
+            "calls": 295,
+            "on_time": 257,
+            "peak_calls": 100,
+            "peak_on_time": 77,
+            "unobserved": 0
+          },
+          "402": {
+            "calls": 330,
+            "on_time": 283,
+            "peak_calls": 121,
+            "peak_on_time": 102,
+            "unobserved": 0
+          },
+          "5M": {
+            "calls": 412,
+            "on_time": 310,
+            "peak_calls": 0,
+            "peak_on_time": 0,
+            "unobserved": 0
+          },
+          "702": {
+            "calls": 4593,
+            "on_time": 3651,
+            "peak_calls": 1736,
+            "peak_on_time": 1304,
+            "unobserved": 0
+          },
+          "703": {
+            "calls": 1663,
+            "on_time": 1249,
+            "peak_calls": 560,
+            "peak_on_time": 387,
+            "unobserved": 0
+          },
+          "704": {
+            "calls": 4104,
+            "on_time": 3602,
+            "peak_calls": 1497,
+            "peak_on_time": 1266,
+            "unobserved": 0
+          },
+          "705": {
+            "calls": 532,
+            "on_time": 518,
+            "peak_calls": 183,
+            "peak_on_time": 179,
+            "unobserved": 0
+          },
+          "706": {
+            "calls": 1044,
+            "on_time": 936,
+            "peak_calls": 284,
+            "peak_on_time": 253,
+            "unobserved": 0
+          },
+          "707": {
+            "calls": 890,
+            "on_time": 801,
+            "peak_calls": 317,
+            "peak_on_time": 285,
+            "unobserved": 0
+          },
+          "805": {
+            "calls": 2102,
+            "on_time": 1854,
+            "peak_calls": 699,
+            "peak_on_time": 616,
+            "unobserved": 0
+          },
+          "806": {
+            "calls": 2301,
+            "on_time": 2091,
+            "peak_calls": 867,
+            "peak_on_time": 794,
+            "unobserved": 0
+          }
+        },
+        "stops_sha256": "aa1182db799215dd1d131a498e0e062a5f625d1f69dec0513e263fd897674f68"
+      },
+      "package": {
+        "lines": {
+          "701": {
+            "calls": 6024,
+            "on_time": 5017,
+            "peak_calls": 2121,
+            "peak_on_time": 1674,
+            "unobserved": 0
+          },
+          "203": {
+            "calls": 195,
+            "on_time": 161,
+            "peak_calls": 71,
+            "peak_on_time": 57,
+            "unobserved": 0
+          },
+          "206": {
+            "calls": 250,
+            "on_time": 228,
+            "peak_calls": 75,
+            "peak_on_time": 65,
+            "unobserved": 0
+          },
+          "300": {
+            "calls": 240,
+            "on_time": 208,
+            "peak_calls": 78,
+            "peak_on_time": 60,
+            "unobserved": 0
+          },
+          "301": {
+            "calls": 220,
+            "on_time": 205,
+            "peak_calls": 65,
+            "peak_on_time": 60,
+            "unobserved": 0
+          },
+          "303": {
+            "calls": 295,
+            "on_time": 260,
+            "peak_calls": 100,
+            "peak_on_time": 80,
+            "unobserved": 0
+          },
+          "402": {
+            "calls": 330,
+            "on_time": 286,
+            "peak_calls": 121,
+            "peak_on_time": 104,
+            "unobserved": 0
+          },
+          "5M": {
+            "calls": 412,
+            "on_time": 311,
+            "peak_calls": 0,
+            "peak_on_time": 0,
+            "unobserved": 0
+          },
+          "702": {
+            "calls": 4593,
+            "on_time": 3672,
+            "peak_calls": 1736,
+            "peak_on_time": 1298,
+            "unobserved": 0
+          },
+          "703": {
+            "calls": 1663,
+            "on_time": 1275,
+            "peak_calls": 560,
+            "peak_on_time": 394,
+            "unobserved": 0
+          },
+          "704": {
+            "calls": 4104,
+            "on_time": 3605,
+            "peak_calls": 1497,
+            "peak_on_time": 1279,
+            "unobserved": 0
+          },
+          "705": {
+            "calls": 532,
+            "on_time": 521,
+            "peak_calls": 183,
+            "peak_on_time": 181,
+            "unobserved": 0
+          },
+          "706": {
+            "calls": 1044,
+            "on_time": 695,
+            "peak_calls": 284,
+            "peak_on_time": 170,
+            "unobserved": 272
+          },
+          "707": {
+            "calls": 890,
+            "on_time": 638,
+            "peak_calls": 317,
+            "peak_on_time": 197,
+            "unobserved": 194
+          },
+          "805": {
+            "calls": 2102,
+            "on_time": 1372,
+            "peak_calls": 699,
+            "peak_on_time": 428,
+            "unobserved": 536
+          },
+          "806": {
+            "calls": 2301,
+            "on_time": 2089,
+            "peak_calls": 867,
+            "peak_on_time": 788,
+            "unobserved": 0
+          }
+        },
+        "stops_sha256": "161ca030036ee1dea391cbb2b1b3d84b4402f7975842184c49f1fb4d655d6b2e"
+      }
+    },
+    "43": {
+      "start": {
+        "lines": {
+          "701": {
+            "calls": 6024,
+            "on_time": 431,
+            "peak_calls": 2121,
+            "peak_on_time": 115,
+            "unobserved": 986
+          },
+          "203": {
+            "calls": 195,
+            "on_time": 85,
+            "peak_calls": 71,
+            "peak_on_time": 25,
+            "unobserved": 0
+          },
+          "206": {
+            "calls": 250,
+            "on_time": 99,
+            "peak_calls": 75,
+            "peak_on_time": 23,
+            "unobserved": 0
+          },
+          "300": {
+            "calls": 240,
+            "on_time": 42,
+            "peak_calls": 78,
+            "peak_on_time": 16,
+            "unobserved": 119
+          },
+          "301": {
+            "calls": 220,
+            "on_time": 49,
+            "peak_calls": 65,
+            "peak_on_time": 14,
+            "unobserved": 33
+          },
+          "303": {
+            "calls": 295,
+            "on_time": 110,
+            "peak_calls": 100,
+            "peak_on_time": 36,
+            "unobserved": 0
+          },
+          "402": {
+            "calls": 330,
+            "on_time": 154,
+            "peak_calls": 121,
+            "peak_on_time": 47,
+            "unobserved": 0
+          },
+          "5M": {
+            "calls": 412,
+            "on_time": 17,
+            "peak_calls": 0,
+            "peak_on_time": 0,
+            "unobserved": 0
+          },
+          "702": {
+            "calls": 4593,
+            "on_time": 149,
+            "peak_calls": 1736,
+            "peak_on_time": 59,
+            "unobserved": 903
+          },
+          "703": {
+            "calls": 1663,
+            "on_time": 147,
+            "peak_calls": 560,
+            "peak_on_time": 42,
+            "unobserved": 271
+          },
+          "704": {
+            "calls": 4104,
+            "on_time": 115,
+            "peak_calls": 1497,
+            "peak_on_time": 40,
+            "unobserved": 93
+          },
+          "705": {
+            "calls": 532,
+            "on_time": 116,
+            "peak_calls": 183,
+            "peak_on_time": 35,
+            "unobserved": 0
+          },
+          "706": {
+            "calls": 1044,
+            "on_time": 28,
+            "peak_calls": 284,
+            "peak_on_time": 8,
+            "unobserved": 387
+          },
+          "707": {
+            "calls": 890,
+            "on_time": 17,
+            "peak_calls": 317,
+            "peak_on_time": 6,
+            "unobserved": 354
+          },
+          "805": {
+            "calls": 2102,
+            "on_time": 95,
+            "peak_calls": 699,
+            "peak_on_time": 32,
+            "unobserved": 238
+          },
+          "806": {
+            "calls": 2301,
+            "on_time": 90,
+            "peak_calls": 867,
+            "peak_on_time": 34,
+            "unobserved": 0
+          }
+        },
+        "stops_sha256": "7ddcfefd6f21948b3c99bb1e9d360f1c386eb0efd09a678226f641e3ef1ecf6f"
+      },
+      "wait": {
+        "lines": {
+          "701": {
+            "calls": 6024,
+            "on_time": 5022,
+            "peak_calls": 2121,
+            "peak_on_time": 1662,
+            "unobserved": 0
+          },
+          "203": {
+            "calls": 195,
+            "on_time": 157,
+            "peak_calls": 71,
+            "peak_on_time": 56,
+            "unobserved": 0
+          },
+          "206": {
+            "calls": 250,
+            "on_time": 227,
+            "peak_calls": 75,
+            "peak_on_time": 65,
+            "unobserved": 0
+          },
+          "300": {
+            "calls": 240,
+            "on_time": 204,
+            "peak_calls": 78,
+            "peak_on_time": 61,
+            "unobserved": 0
+          },
+          "301": {
+            "calls": 220,
+            "on_time": 206,
+            "peak_calls": 65,
+            "peak_on_time": 57,
+            "unobserved": 0
+          },
+          "303": {
+            "calls": 295,
+            "on_time": 256,
+            "peak_calls": 100,
+            "peak_on_time": 79,
+            "unobserved": 0
+          },
+          "402": {
+            "calls": 330,
+            "on_time": 276,
+            "peak_calls": 121,
+            "peak_on_time": 104,
+            "unobserved": 0
+          },
+          "5M": {
+            "calls": 412,
+            "on_time": 314,
+            "peak_calls": 0,
+            "peak_on_time": 0,
+            "unobserved": 0
+          },
+          "702": {
+            "calls": 4593,
+            "on_time": 3654,
+            "peak_calls": 1736,
+            "peak_on_time": 1298,
+            "unobserved": 0
+          },
+          "703": {
+            "calls": 1663,
+            "on_time": 1257,
+            "peak_calls": 560,
+            "peak_on_time": 378,
+            "unobserved": 0
+          },
+          "704": {
+            "calls": 4104,
+            "on_time": 3598,
+            "peak_calls": 1497,
+            "peak_on_time": 1270,
+            "unobserved": 0
+          },
+          "705": {
+            "calls": 532,
+            "on_time": 512,
+            "peak_calls": 183,
+            "peak_on_time": 176,
+            "unobserved": 0
+          },
+          "706": {
+            "calls": 1044,
+            "on_time": 694,
+            "peak_calls": 284,
+            "peak_on_time": 166,
+            "unobserved": 272
+          },
+          "707": {
+            "calls": 890,
+            "on_time": 637,
+            "peak_calls": 317,
+            "peak_on_time": 198,
+            "unobserved": 194
+          },
+          "805": {
+            "calls": 2102,
+            "on_time": 1360,
+            "peak_calls": 699,
+            "peak_on_time": 432,
+            "unobserved": 536
+          },
+          "806": {
+            "calls": 2301,
+            "on_time": 2084,
+            "peak_calls": 867,
+            "peak_on_time": 798,
+            "unobserved": 0
+          }
+        },
+        "stops_sha256": "9ec45c02c308e11df03175c08ae1c4af4bf76ffee093fc8cf1038afcad0efd20"
+      },
+      "package": {
+        "lines": {
+          "701": {
+            "calls": 6024,
+            "on_time": 5031,
+            "peak_calls": 2121,
+            "peak_on_time": 1689,
+            "unobserved": 0
+          },
+          "203": {
+            "calls": 195,
+            "on_time": 165,
+            "peak_calls": 71,
+            "peak_on_time": 57,
+            "unobserved": 0
+          },
+          "206": {
+            "calls": 250,
+            "on_time": 221,
+            "peak_calls": 75,
+            "peak_on_time": 67,
+            "unobserved": 0
+          },
+          "300": {
+            "calls": 240,
+            "on_time": 211,
+            "peak_calls": 78,
+            "peak_on_time": 62,
+            "unobserved": 0
+          },
+          "301": {
+            "calls": 220,
+            "on_time": 209,
+            "peak_calls": 65,
+            "peak_on_time": 61,
+            "unobserved": 0
+          },
+          "303": {
+            "calls": 295,
+            "on_time": 259,
+            "peak_calls": 100,
+            "peak_on_time": 80,
+            "unobserved": 0
+          },
+          "402": {
+            "calls": 330,
+            "on_time": 279,
+            "peak_calls": 121,
+            "peak_on_time": 103,
+            "unobserved": 0
+          },
+          "5M": {
+            "calls": 412,
+            "on_time": 314,
+            "peak_calls": 0,
+            "peak_on_time": 0,
+            "unobserved": 0
+          },
+          "702": {
+            "calls": 4593,
+            "on_time": 3652,
+            "peak_calls": 1736,
+            "peak_on_time": 1299,
+            "unobserved": 0
+          },
+          "703": {
+            "calls": 1663,
+            "on_time": 1251,
+            "peak_calls": 560,
+            "peak_on_time": 389,
+            "unobserved": 0
+          },
+          "704": {
+            "calls": 4104,
+            "on_time": 3607,
+            "peak_calls": 1497,
+            "peak_on_time": 1267,
+            "unobserved": 0
+          },
+          "705": {
+            "calls": 532,
+            "on_time": 515,
+            "peak_calls": 183,
+            "peak_on_time": 178,
+            "unobserved": 0
+          },
+          "706": {
+            "calls": 1044,
+            "on_time": 696,
+            "peak_calls": 284,
+            "peak_on_time": 169,
+            "unobserved": 272
+          },
+          "707": {
+            "calls": 890,
+            "on_time": 639,
+            "peak_calls": 317,
+            "peak_on_time": 201,
+            "unobserved": 194
+          },
+          "805": {
+            "calls": 2102,
+            "on_time": 1373,
+            "peak_calls": 699,
+            "peak_on_time": 435,
+            "unobserved": 536
+          },
+          "806": {
+            "calls": 2301,
+            "on_time": 2085,
+            "peak_calls": 867,
+            "peak_on_time": 790,
+            "unobserved": 0
+          }
+        },
+        "stops_sha256": "71eab73b6d0847e9f3581bb9e95918acc0616c0316b00dc4d1f97419b46cabca"
+      }
+    }
+  }
+}

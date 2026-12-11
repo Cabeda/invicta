@@ -27,6 +27,17 @@
       "label": "Coriscos · CORI1",
       "authority": "STCP",
       "kind": "stop"
+    },
+    "stcp:corridor:departure": {
+      "label": "Espera pelo horário · Scheduled departure",
+      "authority": "STCP",
+      "kind": "corridor_operation"
+    },
+    "stcp:stop:AFEI2": {
+      "label": "Areosa (Feira) · AFEI2",
+      "authority": "STCP",
+      "kind": "stop",
+      "stop_id": "AFEI2"
     }
   },
   "changes": {
@@ -81,6 +92,22 @@
         "direction": "0",
         "seconds": 90957
       }
+    },
+    "wait-every-stop": {
+      "asset": "stcp:corridor:departure",
+      "start": 0,
+      "end": 99300,
+      "action": {
+        "type": "wait_until_scheduled_departure"
+      }
+    },
+    "feira-shared-space": {
+      "asset": "stcp:stop:AFEI2",
+      "start": 0,
+      "end": 99300,
+      "action": {
+        "type": "shared_waiting_berth"
+      }
     }
   },
   "candidates": {
@@ -104,7 +131,8 @@
           "count-capacity-targeted-single-inherited-25-s41",
           "count-capacity-targeted-single-inherited-25-s53"
         ]
-      }
+      },
+      "historical": true
     }
   },
   "preparations": {
@@ -138,5 +166,37 @@
       "file": "studies/stcp/screening-areosa.json",
       "sha256": "dbc95cac06c93fbd2479160ae1f9c3f682e6cfdb018ed4db4b530f2d22078239"
     }
-  ]
+  ],
+  "joint_proposals": {
+    "701": [
+      "wait-every-stop",
+      "feira-shared-space"
+    ]
+  },
+  "corridor_lines": [
+    "203",
+    "206",
+    "300",
+    "301",
+    "303",
+    "402",
+    "5M",
+    "701",
+    "702",
+    "703",
+    "704",
+    "705",
+    "706",
+    "707",
+    "805",
+    "806"
+  ],
+  "corridor_evidence": {
+    "file": "studies/stcp/corridor-comparison.json",
+    "sha256": "2095062974d593bc0050e4d0ffff40b7a97c6e67d08cf36be68330d5e81a413f"
+  },
+  "stop_usage": {
+    "file": "studies/stcp/stop-users.json",
+    "sha256": "4f03bf873f8666fb016284e77edc921f0ca1120ed660ffc77f24ec0664c101a2"
+  }
 }

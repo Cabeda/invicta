@@ -40,6 +40,16 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
     name: 'traffic-counts.csv', mimeType: 'text/csv', buffer: await counts.body(),
   });
   await expect(page.getByRole('button', {name: 'Download validated CSV'})).toBeEnabled();
+  await expect(page.locator('#street-comparison')).toContainText('11 of 11');
+  await expect(page.locator('#repeat-tests')).toContainText('-5 / +7');
+  const corridor = page.locator('#corridor');
+  const route = id => corridor.locator('[data-rows] tr').filter({has: page.getByRole('rowheader', {name: new RegExp('^'+id)})});
+  await expect(route('702')).toContainText('-11');
+  await expect(route('703')).toContainText('-3');
+  await corridor.getByLabel('Simulation run').selectOption('43');
+  await expect(route('703')).toContainText('+11');
+  await corridor.getByRole('button', {name: 'All day'}).click();
+  await expect(route('703')).toContainText('-6');
   expect(errors).toEqual([]);
 });
 

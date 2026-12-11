@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import sumo
 
 from stcp_portfolio import TIMETABLE_TOLERANCE_SECONDS, canonical_hash
+from shared_proposals import execution_settings
 from traffic_counts import measured_counts
 from early_holds import enforce_departure_floors, measure_holds
 
@@ -150,6 +151,8 @@ def apply_registered_change(settings, portfolio, change_id, service_date, start,
     digest = portfolio['combination_sha256']
     if digest != canonical_hash({key: value for key, value in portfolio.items() if key != 'combination_sha256'}):
         raise ValueError('The master plan changed. Regenerate it before running a shared change.')
+    if any(change_id in conflict['changes'] for conflict in portfolio['conflicts']):
+        raise ValueError(f'Resolve conflicting claims on {change_id} before applying it')
     change = next((row for row in portfolio['changes'] if row['id'] == change_id), None)
     if change is None:
         raise ValueError(f'Unregistered change {change_id}')
@@ -180,7 +183,7 @@ def apply_registered_change(settings, portfolio, change_id, service_date, start,
 
 def run(base_path, base_line, draft_paths, output, split_terminals=(), selection=None,
         hold_stops=(), background_path=None, full_calendar=False, berth_review=None, staging_stops=(),
-        timing_point_holds_only=False, waiting_berths=()):
+        timing_point_holds_only=False, waiting_berths=(), shared_master=None):
     if timing_point_holds_only and waiting_berths:
         raise ValueError('Shared waiting berths require the all-stop departure policy')
     base = load_trial(base_path)
@@ -199,6 +202,15 @@ def run(base_path, base_line, draft_paths, output, split_terminals=(), selection
                                  for pattern in draft['patterns'].values() for trip in pattern['trips']))
         for flag, value in (('--begin', start), ('--end', end), ('--save-state.times', end - 1)):
             command[command.index(flag) + 1] = str(value)
+    if shared_master is not None:
+        bundle = shared_master['shared_proposal']
+        if (shared_master['combination_sha256'] != canonical_hash({k: v for k, v in shared_master.items() if k != 'combination_sha256'})
+                or bundle['service_date'] != base.reference['reference_date']
+                or any(d['feed_sha256'] != bundle['feed_sha256'] for d in draft_data)
+                or selection or hold_stops or staging_stops or timing_point_holds_only or waiting_berths):
+            raise ValueError('Use one intact, dated master and only its registered interventions')
+        timing_point_holds_only, waiting_berths = execution_settings(
+            bundle, shared_master, [base_line, *(d['line_id'] for d in draft_data)], start, end)
     records, routes, settings, shared, changed_holds = stage(base, base_line, draft_data, start, end,
                                                              split_terminals, hold_stops, berth_review)
     waiting_calls = {} if timing_point_holds_only else enforce_departure_floors(records, routes, waiting_berths)
@@ -265,6 +277,9 @@ def run(base_path, base_line, draft_paths, output, split_terminals=(), selection
               'provisional_berths': berth_review or {},
               'line_scope': {base_line: 'whole_line', **{draft['line_id']: draft.get('assessment_scope', 'whole_line')
                                                           for draft in draft_data}}}
+    if shared_master is not None:
+        result['shared_proposal_signature'] = bundle['signature']
+        result['applied_change_ids'] = sorted(bundle['changes'])
     if background:
         completed_people = {row.get('id') for row in trip_results.findall('personinfo') if len(row) and
                             all(float(step.get('arrival', -1)) >= 0 for step in row)}
@@ -301,14 +316,21 @@ def main():
                         help='Screen entry upstream on the same road edge for a base-line origin')
     parser.add_argument('--timing-point-holds-only', action='store_true',
                         help='Reproduce older timing-point-only runs as a comparison')
+    parser.add_argument('--shared-plan', type=Path, help='Run all current shared proposals together')
     args = parser.parse_args()
     if bool(args.master) != bool(args.change):
         parser.error('Supply both the central master plan and the registered change ID')
+    if args.shared_plan:
+        from stcp_portfolio import compile_portfolio, read_json, STUDY
+        current = compile_portfolio(read_json(STUDY / 'inventory.json'), read_json(STUDY / 'plan.json'))['master']
+        if current != read_json(args.shared_plan):
+            parser.error('Shared master has changed. Regenerate the network plan before running.')
     selection = (json.loads(args.master.read_bytes()), args.change) if args.master else None
     run(args.base, args.base_line, args.drafts, args.output, args.split_terminal, selection,
         args.off_lane_hold, args.background, args.full_calendar,
         json.loads(args.berth_review.read_bytes()) if args.berth_review else None, args.staging_stop,
-        args.timing_point_holds_only, args.shared_waiting_berth)
+        args.timing_point_holds_only, args.shared_waiting_berth,
+        json.loads(args.shared_plan.read_bytes()) if args.shared_plan else None)
 
 
 if __name__ == '__main__':
