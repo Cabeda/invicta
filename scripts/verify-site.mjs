@@ -38,11 +38,16 @@ const deployment=JSON.parse(await readFile('deployment-assets.json','utf8'));
 const proposal=site+'/701-proposal';
 for(const name of ['page.css','page.mjs','report.json','report-index.json','report.md'])if(!(await readFile('prototypes/line-701/urbanist/'+name)).equals(await readFile(proposal+'/'+name)))throw Error('Urbanist source differs: '+name);
 if(!(await readFile('prototypes/line-701/urbanist/index.html')).equals(await readFile(proposal+'/technical.html')))throw Error('Technical replay entry differs');
-for(const name of ['index.html','article.css','article.mjs','article-map.mjs','article-copy.mjs','article-data.json','timetable-checks.csv'])if(!(await readFile('prototypes/line-701/editorial/'+name)).equals(await readFile(proposal+'/'+name)))throw Error('Public 701 report differs: '+name);
+for(const name of ['index.html','article.css','article.mjs','article-map.mjs','article-copy.mjs','policy-copy.mjs','article-data.json','timetable-checks.csv','stop-audit.csv','stop-spacing.csv'])if(!(await readFile('prototypes/line-701/editorial/'+name)).equals(await readFile(proposal+'/'+name)))throw Error('Public 701 report differs: '+name);
 const articleData=JSON.parse(await readFile(proposal+'/article-data.json','utf8'));
-const hashes={'traffic/full-transit/early-holds.json':articleData.sources.early_holds_sha256,'../701-line-explorer.json':articleData.sources.route_sha256,'timetable-checks.csv':articleData.sources.checks_csv_sha256};
+const hashes={'traffic/full-transit/early-holds.json':articleData.sources.early_holds_sha256,'../701-line-explorer.json':articleData.sources.route_sha256,'timetable-checks.csv':articleData.sources.checks_csv_sha256,'stop-audit.csv':articleData.sources['stop-audit_sha256'],'stop-spacing.csv':articleData.sources['stop-spacing_sha256'],'../701-observations.json':articleData.sources.observations_sha256};
 for(const [file,expected] of Object.entries(hashes))if(createHash('sha256').update(await readFile(proposal+'/'+file)).digest('hex')!==expected)throw Error('Public 701 chart source differs: '+file);
 const heldCases=JSON.parse(await readFile(proposal+'/traffic/full-transit/early-holds.json','utf8')).cases;
+for(const run of Object.values(articleData.stop_audit)){
+ const original=heldCases[run.id];
+ if(run.stops_sha256!==original.stops_sha256||run.early_departures!==original.holding_701.premature_departures)throw Error('Public 701 all-stop audit differs from the run ledger');
+}
+
 for(const selected of Object.values(articleData.cases)){
  const archive=heldCases[selected.id];
  if(selected.run_evidence_sha256!==archive.run_evidence_sha256||selected.stops_sha256!==archive.stops_sha256||selected.late!==archive.late_701||selected.peak_late!==archive.peak_failed_701)throw Error('Public 701 results differ from the run ledger');

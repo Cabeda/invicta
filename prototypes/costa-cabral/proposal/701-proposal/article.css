@@ -178,3 +178,40 @@ tbody td { font-variant-numeric: tabular-nums; }
   .story-section { break-inside: avoid; }
   .map-image { height: 30rem; }
 }
+
+.field-note {
+  max-width: 46rem; margin-top: 1.3rem; padding: 1rem 1.15rem;
+  background: var(--wash); border-left: 3px solid var(--accent);
+}
+.field-note h3, .rule-text h3 { font-size: clamp(1.3rem, 2.3vw, 1.75rem); }
+.field-note p { margin: .45rem 0 .35rem; }
+.rule-text { margin-top: 1.4rem; }
+.rule-list { grid-template-columns: repeat(3, 1fr); }
+.rule-list div { flex-direction: column; padding-block: .68rem; }
+.rule-list dt { margin: 0 0 .27rem; font-weight: 650; }
+.rule-list dd, .rule-list div:last-child dd { font: 650 .97rem/1.35 var(--sans); color: var(--ink); }
+.pair-figure { margin: 1.45rem 0; padding: 1.15rem; border: 1px solid var(--muted); }
+.pair-figure p { margin-top: .5rem; max-width: 46rem; }
+.pair-timeline { display: grid; gap: .56rem; margin: 1rem 0; }
+.pair-row { display: grid; grid-template-columns: 6rem minmax(3rem, 1fr) 12rem; gap: .5rem 1rem; align-items: center; }
+.pair-row strong, .pair-row > span { font-size: .84rem; font-variant-numeric: tabular-nums; }
+.pair-track { height: 2px; position: relative; background: #cbd9dc; }
+.pair-track span { position: absolute; top: 50%; width: 10px; height: 10px; border: 1px solid white; border-radius: 50%; transform: translate(-50%, -50%); }
+.pair-figure figcaption { color: var(--secondary); font-size: .83rem; line-height: 1.55; }
+.toolbox { margin: 1.15rem 0 .9rem; }
+.toolbox > div { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr; gap: .4rem 1.6rem; padding: .8rem 0; border-top: 1px solid var(--muted); }
+.toolbox > div:last-child { border-bottom: 1px solid var(--muted); }
+.toolbox dt { font-weight: 700; }
+.toolbox dd { margin: 0; }
+.toolbox dd strong { font-size: .79rem; color: var(--teal); }
+.toolbox dd p { margin-top: .18rem; }
+.research ul { list-style: none; padding: 0; margin-bottom: 0; }
+.research li { border-top: 1px solid var(--muted); padding: .8rem 0; line-height: 1.57; }
+
+@media (max-width: 700px) {
+  .rule-list div { padding-inline: .5rem; }
+  .rule-list dd { font-size: .83rem; }
+  .pair-row { grid-template-columns: minmax(4.5rem, auto) 1fr; }
+  .pair-row > span { grid-column: 2; }
+  .toolbox > div { grid-template-columns: 1fr; }
+}

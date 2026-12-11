@@ -219,6 +219,11 @@
       "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
     },
     {
+      "repository_path": "prototypes/costa-cabral/proposal/701-proposal/stop-audit.csv",
+      "bytes": 2048620,
+      "sha256": "884440832c03dede13f89066630ae2043b29f129cf7284e439b1316a39f42fe1"
+    },
+    {
       "repository_path": "prototypes/costa-cabral/proposal/701-proposal/traffic/full-transit/early-holds.json",
       "bytes": 1376444,
       "sha256": "66e6e9493f91bc53fcfc31c09061255b5a5f7a596932ee40b85d0389df082ad6"

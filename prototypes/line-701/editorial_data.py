@@ -11,6 +11,7 @@ from pyproj import Proj
 
 from full.timetable import assess_trial
 from full.trial_evidence import load_trial
+from stop_audit import FIELDS, SPACING_FIELDS, gtfs_schedule, spacing_screen, stop_audit
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'prototypes/line-701/editorial'
@@ -18,6 +19,7 @@ PUBLIC = ROOT / 'prototypes/costa-cabral/proposal'
 STUDY = ROOT / 'docs/research/701-full-transit'
 BASELINE = 'all-floor-traffic-s17'
 CANDIDATE = 'all-floor-shared-feira-traffic-s17'
+TIMING_POINTS = 'old-floor-traffic-s17'
 TARGET = 60
 
 
@@ -115,8 +117,9 @@ def road_context(path, expected_hash, bounds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('runs', type=Path, help='Directory containing the two archived joint runs')
-    parser.add_argument('base', type=Path, help='The exact seed-17 701 bus-only trial used by both runs')
+    parser.add_argument('runs', type=Path, help='Directory containing the three archived joint runs')
+    parser.add_argument('base', type=Path, help='The exact seed-17 701 bus-only trial used by all runs')
+    parser.add_argument('gtfs', type=Path, help='Pinned STCP GTFS ZIP for the service date')
     args = parser.parse_args()
     base = load_trial(args.base)
     ledger_bytes = (STUDY / 'early-holds.json').read_bytes()
@@ -152,6 +155,43 @@ def main():
                                      observations=case['traffic']['observations'],
                                      run_evidence_sha256=case['run_evidence_sha256'],
                                      stops_sha256=case['stops_sha256'])
+    inventory = json.loads((ROOT / 'studies/stcp/inventory.json').read_bytes())
+    if inventory['service_date'] != route['reference_date']:
+        raise ValueError('The pinned GTFS inventory must match the service date')
+    feed = read_checked(args.gtfs, inventory['feed_sha256'])
+    schedule = gtfs_schedule(feed, base.buses)
+    result['sources']['gtfs_sha256'] = digest(feed)
+    result['stop_audit'] = {}
+    audit_rows = []
+    for role, name in [('timing_points', TIMING_POINTS), ('baseline', BASELINE), ('candidate', CANDIDATE)]:
+        source_case = cases[name]
+        stops = ET.fromstring(read_checked(args.runs / name / 'stops.xml', source_case['stops_sha256']))
+        summary, rows = stop_audit(role, base.buses, schedule, [call.attrib for call in stops if call.get('type') == 'bus'])
+        if summary['early_departures'] != source_case['holding_701']['premature_departures']:
+            raise ValueError('Recorded early departures disagree with the original holding ledger')
+        result['stop_audit'][role] = dict(summary, id=name, stops_sha256=source_case['stops_sha256'])
+        audit_rows.extend(rows)
+    spacing = spacing_screen(base.buses, schedule)
+    result['spacing'] = {direction: {'total': sum(row['direction'] == direction for row in spacing),
+                                     'under_300': sum(row['direction'] == direction and row['under_300_metres']
+                                                      for row in spacing),
+                                     'examples': [row for row in spacing if row['direction'] == direction
+                                                  and row['under_300_metres']][:3]}
+                         for direction in ('0', '1')}
+    for name, fields, rows in [('stop-audit', FIELDS, audit_rows), ('stop-spacing', SPACING_FIELDS, spacing)]:
+        path = OUT / (name + '.csv')
+        with path.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(rows)
+        result['sources'][name + '_sha256'] = digest(path.read_bytes())
+    observed_bytes = (ROOT / 'prototypes/line-701/data/observations-summary.json').read_bytes()
+    field = json.loads(observed_bytes)
+    passages = [dict(passage, trip_id=trip['trip_id']) for trip in field['trips'] for passage in trip['passages']]
+    result['observed'] = {'from': field['captured_from'], 'to': field['captured_to'], 'passages': len(passages),
+                          'trips': len({row['trip_id'] for row in passages}),
+                          'example': max(passages, key=lambda row: row['lateness_low'])}
+    result['sources']['observations_sha256'] = digest(observed_bytes)
     result['holding'] = {'sites': site_waits(cases[BASELINE]),
                          'review_sites': len(cases[BASELINE]['waiting_space_review']),
                          'early_arrivals_701': cases[BASELINE]['holding_701']['early_arrivals'],

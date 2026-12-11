@@ -11,5 +11,6 @@ run(process.env.INVICTA_PYTHON||(existsSync('.venv/bin/python')?'.venv/bin/pytho
 run(process.env.INVICTA_PYTHON||(existsSync('.venv/bin/python')?'.venv/bin/python':'python3'),['-m','unittest','discover','-s','prototypes','-p','test_study_inputs.py']);
 run(process.env.INVICTA_PYTHON||(existsSync('.venv/bin/python')?'.venv/bin/python':'python3'),['-m','unittest','discover','-s','prototypes','-p','test_corridor_supply.py']);
 run('python3',['-m','unittest','discover','-s','prototypes','-p','test_early_holds.py']);
+run('python3',['-m','unittest','discover','-s','prototypes/line-701','-p','test_stop_audit.py']);
 run(process.env.INVICTA_PYTHON||(existsSync('.venv/bin/python')?'.venv/bin/python':'python3'),['-m','unittest','discover','-s','prototypes/line-701/full','-p','test_*.py']);
 run(process.execPath,['scripts/verify-site.mjs']);

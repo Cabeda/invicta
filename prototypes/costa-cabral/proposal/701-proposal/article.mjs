@@ -1,10 +1,12 @@
 import {words} from './article-copy.mjs';
+import {policyCopy, references} from './policy-copy.mjs';
 import {mountMap} from './article-map.mjs';
 import {mountTrafficEvidence} from './traffic-data.mjs';
 
 const url = new URL(location.href);
 const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'pt';
 const text = words[lang];
+const policy = policyCopy[lang];
 const num = new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : 'en-GB');
 const $ = id => document.getElementById(id);
 const archive = `technical.html?lang=${lang}&dimension=2d#replay`;
@@ -79,6 +81,7 @@ function review(baseline, options) {
   return `<section class="story-section review" id="evidence" aria-labelledby="review-title">
     <div class="prose"><h2 id="review-title">${text.reviewTitle}</h2><p>${text.reviewText}</p></div>
     <ul class="downloads">
+      <li><a href="stop-audit.csv" download>${policy.auditDownload}</a></li>
       <li><a href="timetable-checks.csv" download>${text.checks}</a></li>
       <li><a href="${evidenceRoot}early-holds.json" download>${text.raw}</a></li>
       <li><a href="article-data.json" download>${text.mapData}</a></li>
@@ -107,6 +110,98 @@ function review(baseline, options) {
   </section>`;
 }
 
+
+const duration = seconds => `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
+const clock = seconds => new Date((seconds % 86400) * 1000).toISOString().slice(11, 19);
+
+function observedEvidence(observed) {
+  const {lateness_low, lateness_high} = observed.example;
+  return `<aside class="field-note">
+    <h3>${policy.fieldTitle}</h3>
+    <p>${policy.field(duration(lateness_low), duration(lateness_high), observed.passages, observed.trips)}</p>
+    <a class="source-note" href="../701-observations.json">${policy.fieldSource}</a>
+  </aside>`;
+}
+
+function timetableRule() {
+  return `<div class="prose rule-text">
+    <h3>${policy.goalTitle}</h3><p>${policy.goal}</p>
+  </div><dl class="stats rule-list">
+    ${policy.goals.map((goal, i) => `<div><dt>${goal}</dt><dd>${policy.goalWindows[i]}</dd></div>`).join('')}
+  </dl>`;
+}
+
+function bunching(earlier, feira) {
+  const example = earlier.headways.example;
+  if (!example) return '';
+  const first = Math.min(example.first_scheduled, example.first_arrival, example.following_arrival);
+  const last = Math.max(example.following_scheduled, example.first_arrival, example.following_arrival);
+  const position = time => 5 + (time - first) / (last - first) * 90;
+  const rows = [[policy.scheduled, example.first_scheduled, example.following_scheduled],
+    [policy.simulated, example.first_arrival, example.following_arrival]];
+  return `<figure class="pair-figure">
+    <h3>${policy.bunchTitle(example.actual_gap)}</h3>
+    <p>${policy.bunch(example.planned_gap / 60, example.actual_gap)}</p>
+    <div class="pair-timeline">
+      ${rows.map(([label, a, b], i) => `<div class="pair-row">
+        <strong>${label}</strong>
+        <div class="pair-track" aria-hidden="true">
+          <span class="series-${i}" style="left:${position(a)}%"></span>
+          <span class="series-${i}" style="left:${position(b)}%"></span>
+        </div>
+        <span>${clock(a)} · ${clock(b)}</span>
+      </div>`).join('')}
+    </div>
+    <figcaption>${policy.bunchExplanation} ${policy.bunchCounts(earlier.headways.near_together_pairs,
+      num.format(earlier.headways.checked_pairs), feira.headways.near_together_pairs, num.format(feira.headways.checked_pairs))}</figcaption>
+  </figure>`;
+}
+
+function delayEvidence(data) {
+  const {timing_points: prior, baseline, candidate} = data.stop_audit;
+  const [old, held, feira, all] = [prior.on_time, baseline.on_time, candidate.on_time, prior.calls].map(num.format);
+  const bins = ['late_arrival_1to3', 'late_arrival_3to15', 'late_arrival_15plus'];
+  const values = bins.map((key, i) => [policy.lateBands[i], prior[key], candidate[key]]);
+  return `<div class="prose after-figure">
+    <h3>${policy.onTimeTitle}</h3><p>${policy.onTime(old, held, feira, all)}</p>
+    <p>${policy.early(num.format(prior.early_departures), num.format(prior.early_passes))}</p>
+  </div>
+  ${bars(policy.lateTitle, policy.lateLegend, values, [policy.timingPoints, policy.feira],
+    Math.ceil(Math.max(...values.flatMap(row => row.slice(1))) / 50) * 50)}
+  ${bunching(prior, candidate)}`;
+}
+
+function toolbox(spacing) {
+  const towardCodiceira = spacing['0'], towardBolhao = spacing['1'];
+  const first = towardCodiceira.examples[0];
+  const proper = value => value.toLocaleLowerCase(lang).replace(/(^|\s)\p{L}/gu, part => part.toLocaleUpperCase(lang));
+  return `<section class="story-section" id="options" aria-labelledby="options-title">
+    <div class="prose">
+      <h2 id="options-title">${policy.toolboxTitle}</h2>
+      <p>${policy.spacing(towardCodiceira.under_300, towardCodiceira.total, towardBolhao.under_300, towardBolhao.total)}</p>
+      <p>${policy.spacingExample(proper(first.from_name).replace('B.v.', 'B.V.'), proper(first.to_name), Math.round(first.minimum_metres))}</p>
+      <p>${policy.spacingSource}</p>
+      <p class="source-note"><a href="${references.london}">${policy.spacingLinks[0]}</a> ·
+        <a href="${references.france}">${policy.spacingLinks[1]}</a></p>
+    </div>
+    <dl class="toolbox">${policy.toolbox.map(([name, status, measure]) =>
+      `<div><dt>${name}</dt><dd><strong>${status}</strong><p>${measure}</p></dd></div>`).join('')}</dl>
+    <a href="stop-spacing.csv" download>${policy.spacingDownload}</a>
+  </section>`;
+}
+
+function europeanResearch() {
+  return `<section class="story-section research" aria-labelledby="research-title">
+    <div class="prose"><h2 id="research-title">${policy.researchTitle}</h2>
+      <ul>${policy.research.map(([place, claim, source, citation]) =>
+        `<li><strong>${place}</strong> ${claim}
+          <div class="source-note"><a href="${references[citation]}">${source}</a>
+          ${citation === 'netherlands' ? ` · <a href="${references.hague}">${lang === 'pt' ? 'Comparação de Haia' : 'Hague tram comparison'}</a>` : ''}</div>
+        </li>`).join('')}</ul>
+    </div>
+  </section>`;
+}
+
 function article(data) {
   const {baseline, candidate} = data.cases;
   const date = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-PT' : 'en-GB',
@@ -121,20 +216,21 @@ function article(data) {
   return `<article id="traffic-data">
     <header class="opening">
       <p class="route-label">${text.route}</p>
-      <h1>${text.title}</h1>
-      <p class="lede">${text.intro(baseline.late, baseline.checks)}</p>
+      <h1>${policy.title}</h1>
+      <p class="lede">${policy.intro}</p>
       <p class="edition">${text.meta(date)}</p>
     </header>
-    <section class="story-section" id="problem" aria-labelledby="map-title">
-      <div class="prose"><h2 id="map-title">${text.mapTitle}</h2>
+    <section class="story-section" id="problem" aria-labelledby="practice-title">
+      <div class="prose"><h2 id="practice-title">${policy.practiceTitle}</h2>
+        <p>${policy.practice}</p><p>${policy.official}</p>
+        <p class="source-note"><a href="${references.stcp}">${policy.stcpDocs[0]}</a> ·
+          <a href="${references.timetable}">${policy.stcpDocs[1]}</a></p>
+      </div>
+      ${observedEvidence(data.observed)}
+      <div class="prose after-figure"><h2 id="map-title">${text.mapTitle}</h2>
         <p>${text.concentration(baseline.late, top)}</p></div>
       ${mapArticle()}
       <div class="prose after-figure"><p>${text.scope}</p></div>
-    <dl class="stats">
-      ${[`${baseline.peak_late} / ${baseline.peak_checks}`,
-        data.holding.early_departures].map((value, index) =>
-          `<div><dt>${text.stats[index + 1]}</dt><dd>${value}</dd></div>`).join('')}
-    </dl>
       <div class="columns">
         <div class="prose"><h3>${text.waitsTitle}</h3>
           <p>${text.waits(num.format(data.holding.early_arrivals_701), data.holding.long_waits_701)}</p></div>
@@ -142,7 +238,10 @@ function article(data) {
       </div>
     </section>
     <section class="story-section proposal" id="proposal" aria-labelledby="proposal-title">
-      <div class="prose"><h2 id="proposal-title">${text.proposalTitle}</h2><p>${text.proposalText}</p>
+      <div class="prose"><h2 id="proposal-title">${policy.approachTitle}</h2><p>${policy.approach}</p></div>
+      ${timetableRule()}
+      ${delayEvidence(data)}
+      <div class="prose after-figure"><h3>${text.proposalTitle}</h3><p>${text.proposalText}</p>
         <p><a id="feira-map" href="#map-title">${text.seeFeira}</a></p></div>
       ${bars(text.comparisonTitle(candidate.late), text.comparisonLegend, compareRows,
         [text.baseline, text.candidate], Math.ceil(baseline.late / 20) * 20)}
@@ -156,6 +255,8 @@ function article(data) {
         [text.observed, text.modeled], Math.max(...observed.map(row => row.count)))}
       <p class="source-note"><a href="traffic/areosa/sources.md#turning-counts">${text.countSource}</a></p>
     </section>
+    ${toolbox(data.spacing)}
+    ${europeanResearch()}
     ${review(baseline, data.options)}
   </article>`;
 }
@@ -166,7 +267,7 @@ async function start() {
     return;
   }
   document.documentElement.lang = lang;
-  document.title = `${text.title} | Invicta`;
+  document.title = `${policy.title} | Invicta`;
   $('masthead').innerHTML = `<div class="masthead-inner"><a class="wordmark" href="../">Invicta</a>
     <nav aria-label="${lang === 'pt' ? 'Navegação' : 'Navigation'}">
       ${['problem', 'proposal', 'evidence'].map((id, i) => `<a href="#${id}">${text.contents[i]}</a>`).join('')}

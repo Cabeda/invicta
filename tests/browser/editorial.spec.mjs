@@ -4,10 +4,10 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/701-proposal/?lang=en');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Why the 701 still runs late');
-  await expect(page.locator('.lede')).toContainText('103 of 714');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('The 701 timetable should work at every stop');
+  await expect(page.locator('.lede')).toContainText('within a minute');
   await expect(page.locator('[data-stop-text]')).toContainText('33 of 63');
-  await page.getByRole('button', {name: 'Feira waiting space', exact: true}).click();
+  await page.getByRole('button', {name: 'All-stop rule + Feira', exact: true}).click();
   await expect(page.locator('[data-stop-text]')).toContainText('28 of 63');
   await page.getByRole('link', {name: 'See the waiting stop on the map'}).click();
   await expect(page.getByRole('button', {name: 'In-lane waits'})).toHaveAttribute('aria-pressed', 'true');
@@ -21,6 +21,12 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
   const rows = (await source.text()).trim().split('\n');
   expect(rows).toHaveLength(1429);
   expect(rows.filter(row => row.startsWith('baseline,') && row.endsWith(',1'))).toHaveLength(103);
+  const audit = await page.request.get('/701-proposal/stop-audit.csv');
+  expect(audit.ok()).toBe(true);
+  expect((await audit.text()).trim().split('\n')).toHaveLength(18073);
+  await expect(page.getByRole('heading', {name: 'On time is yes or no'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Two buses arrived 20 seconds apart'})).toBeVisible();
+  await expect(page.locator('#options')).toContainText('31 of 53');
   await page.getByText('Compare the waiting-space tests', {exact: true}).click();
   await expect(page.getByRole('row', {name: /^Areosa \(Feira\)/})).toContainText('88');
   await page.getByText('Traffic counts and source material', {exact: true}).click();
@@ -35,7 +41,7 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
 test('Portuguese mobile layout shows the story and keeps the earlier simulator in evidence', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/701-proposal/?lang=pt');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Porque se atrasa a linha 701?');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('A linha 701 deve cumprir o horário em cada paragem');
   await expect(page.getByRole('img', {name: /Mapa da linha 701/})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('iframe')).toHaveCount(0);
