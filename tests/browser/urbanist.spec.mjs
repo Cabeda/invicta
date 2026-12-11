@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('urbanist proposal binds its successful case to a playable 2D/3D replay and retains mixed repeats',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
- await page.goto('/701-proposal/?lang=en&dimension=2d#replay');
+ await page.goto('/701-proposal/technical.html?lang=en&dimension=2d#replay');
  expect(new URL(page.url()).hash).toBe('#replay');
  await expect(page.locator('h2').first()).toHaveText('127 of 127 arrivals within the timetable window.');
  await expect(page.locator('#robustness')).toContainText('1 of 4 runs passes');
@@ -40,7 +40,7 @@ test('urbanist proposal surfaces replay verification failures and rejects a fals
   const response=await route.fetch(),manifest=await response.json();manifest.parent_execution_sha256='0'.repeat(64);
   await route.fulfill({response,json:manifest});
  });
- await page.goto('/701-proposal/?lang=en');
+ await page.goto('/701-proposal/technical.html?lang=en');
  await expect(page.locator('#replayStatus')).toContainText('Unable to verify replay: Recording identity mismatch');
  await expect(page.locator('#replayFrame')).toBeVisible();
  expect(await page.frameLocator('#replayFrame').locator('#loading').getAttribute('role')).toBe('alert');
@@ -48,7 +48,7 @@ test('urbanist proposal surfaces replay verification failures and rejects a fals
 
 test('urbanist proposal stays usable on a phone and exposes source-bound strict and repeat results',async({page})=>{
  await page.setViewportSize({width:390,height:844});
- await page.goto('/701-proposal/?lang=pt&dimension=2d');
+ await page.goto('/701-proposal/technical.html?lang=pt&dimension=2d');
  await expect(page.locator('#robustness')).toContainText('1 de 4');
  await expect(page.locator('#replayStatus')).toContainText('Replay verificado');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

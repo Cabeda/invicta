@@ -1,0 +1,181 @@
+"""Build the public 701 article evidence from the archived all-stop corridor runs."""
+import argparse
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+from pyproj import Proj
+
+from full.timetable import assess_trial
+from full.trial_evidence import load_trial
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'prototypes/line-701/editorial'
+PUBLIC = ROOT / 'prototypes/costa-cabral/proposal'
+STUDY = ROOT / 'docs/research/701-full-transit'
+BASELINE = 'all-floor-traffic-s17'
+CANDIDATE = 'all-floor-shared-feira-traffic-s17'
+TARGET = 60
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def read_checked(path, expected):
+    data = path.read_bytes()
+    if digest(data) != expected:
+        raise ValueError(f'Native evidence does not match {path}')
+    return data
+
+
+def is_peak(seconds):
+    return 7 * 3600 <= seconds < 9 * 3600 or 16 * 3600 <= seconds < 19 * 3600
+
+
+def timetable_checks(run, ledger, base, role):
+    native = json.loads(read_checked(run / 'screening.json', ledger['run_evidence_sha256']))
+    if native['base_execution_sha256'] != base.identity['execution_sha256']:
+        raise ValueError(f'Run uses a different 701 base execution: {run}')
+    buses = base.buses
+    stop_bytes = read_checked(run / 'stops.xml', ledger['stops_sha256'])
+    trips = ET.fromstring(read_checked(run / 'trips.xml', native['output_sha256']['trips.xml']))
+    ids = {bus['id'] for bus in buses}
+    arrivals = {trip.get('id') for trip in trips if trip.tag == 'tripinfo' and
+                trip.get('id') in ids and float(trip.get('arrival', -1)) >= 0}
+    calls = [call.attrib for call in ET.fromstring(stop_bytes) if call.get('id') in ids]
+    indexed = {(call['id'], call['busStop']): call for call in calls}
+    assessment = assess_trial(buses, calls, arrivals, lateness_tolerance_seconds=TARGET)
+    if assessment['late_checkpoints'] != ledger['late_701'] or (
+            assessment['missing_checkpoints'] or assessment['early_departures']):
+        raise ValueError(f'Archive does not reproduce the article comparison at {run}')
+    periods, sites, rows = Counter(), {}, []
+    for bus in buses:
+        for i, stop in enumerate(bus['stops']):
+            terminal = i == len(bus['stops']) - 1
+            if i and not terminal and not stop['designated_timing_point']:
+                continue
+            scheduled = stop['scheduled']
+            actual = float(indexed[bus['id'], stop['native_stop_id']]['started' if terminal else 'ended'])
+            late = actual - scheduled > TARGET
+            peak = is_peak(scheduled)
+            code = stop['stop_id']
+            row = sites.setdefault(code, {'checks': 0, 'late': 0, 'peak_late': 0})
+            row['checks'] += 1
+            row['late'] += late
+            row['peak_late'] += peak and late
+            periods['checks'] += 1
+            periods['peak_checks'] += peak
+            periods['late'] += late
+            periods['peak_late'] += peak and late
+            rows.append((role, bus['id'], bus.get('trip_id', bus['id']), code,
+                         'arrival' if terminal else 'departure',
+                         scheduled, int(actual), int(actual - scheduled), int(peak), int(late)))
+    if periods['peak_late'] != ledger['peak_failed_701'] or periods['checks'] != native['lines']['701']['checkpoints']:
+        raise ValueError('Checkpoint rollup disagrees with the original assessment')
+    return dict(periods), sites, rows, native['input_sha256']['network.net.xml']
+
+
+def site_waits(ledger):
+    sites = Counter()
+    for stop in ledger['all_sites'].values():
+        sites[stop['stop_id']] += stop['in_lane_holds_60s']
+    return dict(sites)
+
+
+def road_context(path, expected_hash, bounds):
+    """Use frozen OSM-imported, classified roads as the map's geographic context."""
+    root = ET.fromstring(read_checked(path, expected_hash))
+    location = root.find('location')
+    project = Proj(location.get('projParameter'))
+    east, north = map(float, location.get('netOffset').split(','))
+    west, south, east_bound, north_bound = bounds
+    roads = []
+    for edge in root.findall('edge'):
+        kind = edge.get('type', '')
+        if not kind.startswith(('highway.primary', 'highway.secondary', 'highway.tertiary',
+                                'highway.motorway', 'highway.trunk')) or edge.get('id').startswith('-'):
+            continue
+        lane = edge.find('lane')
+        if lane is None:
+            continue
+        shape = edge.get('shape') or lane.get('shape', '')
+        points = []
+        for point in shape.split():
+            x, y = map(float, point.split(',')[:2])
+            lon, lat = project(x - east, y - north, inverse=True)
+            points.append([round(lon, 5), round(lat, 5)])
+        if len(points) > 1 and any(west <= lon <= east_bound and south <= lat <= north_bound for lon, lat in points):
+            roads.append(points)
+    return roads
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('runs', type=Path, help='Directory containing the two archived joint runs')
+    parser.add_argument('base', type=Path, help='The exact seed-17 701 bus-only trial used by both runs')
+    args = parser.parse_args()
+    base = load_trial(args.base)
+    ledger_bytes = (STUDY / 'early-holds.json').read_bytes()
+    ledger = json.loads(ledger_bytes)
+    cases = ledger['cases']
+    geography = (PUBLIC / '701-line-explorer.json').read_bytes()
+    route = json.loads(geography)
+    if route['reference_date'] != base.reference['reference_date']:
+        raise ValueError('Route geometry and run describe different service dates')
+
+    shapes, geo_stops = [], {}
+    for direction in route['directions'].values():
+        shapes.append([[round(lon, 5), round(lat, 5)] for lon, lat in direction['shape']])
+        for stop in direction['stops']:
+            geo_stops[stop['stop_id']] = [stop['stop_name'], stop['stop_lon'], stop['stop_lat']]
+    result = {
+        'schema': 'invicta.701-public-report.v1', 'date': route['reference_date'], 'tolerance': TARGET,
+        'sources': {'early_holds_sha256': digest(ledger_bytes), 'route_sha256': digest(geography),
+                    'base_execution_sha256': base.identity['execution_sha256']},
+        'route': shapes, 'stops': geo_stops, 'cases': {},
+    }
+    audits = []
+    for role, name in [('baseline', BASELINE), ('candidate', CANDIDATE)]:
+        summary, check_sites, rows, network = timetable_checks(args.runs / name, cases[name], base, role)
+        if role == 'baseline':
+            result['sources']['road_network_sha256'] = network
+        elif network != result['sources']['road_network_sha256']:
+            raise ValueError('The comparison uses different road networks')
+        audits.extend(rows)
+        case = cases[name]
+        result['cases'][role] = dict(summary, id=name, checks_by_stop=check_sites,
+                                     network_late=case['network_late'], collisions=case['collisions'],
+                                     observations=case['traffic']['observations'],
+                                     run_evidence_sha256=case['run_evidence_sha256'],
+                                     stops_sha256=case['stops_sha256'])
+    result['holding'] = {'sites': site_waits(cases[BASELINE]),
+                         'review_sites': len(cases[BASELINE]['waiting_space_review']),
+                         'early_arrivals_701': cases[BASELINE]['holding_701']['early_arrivals'],
+                         'long_waits_701': cases[BASELINE]['holding_701']['in_lane_holds_60s'],
+                         'early_departures': cases[BASELINE]['total_holding']['premature_departures']}
+    result['options'] = {
+        name.removeprefix('all-floor-').removesuffix('-traffic-s17'): {
+            'late': cases[name]['late_701'], 'peak_late': cases[name]['peak_failed_701'],
+            'network_late': cases[name]['network_late'], 'collisions': cases[name]['collisions'],
+        } for name in ['all-floor-shared-feira-traffic-s17', 'all-floor-shared-mercado-traffic-s17',
+                       'all-floor-shared-marques-traffic-s17', 'all-floor-shared-feira-marques-traffic-s17']
+    }
+    result['bus_only_late'] = [cases[f'all-floor-s{seed}']['late_701'] for seed in (17, 29)]
+    result['roads'] = road_context(args.runs / BASELINE / 'network.net.xml', network,
+                                   (-8.638, 41.132, -8.483, 41.261))
+    with (OUT / 'timetable-checks.csv').open('w', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['case', 'native_trip_id', 'official_trip_id', 'stop_id', 'event', 'scheduled_second',
+                         'simulated_second', 'lateness_seconds', 'peak', 'more_than_60_seconds_late'])
+        writer.writerows(audits)
+    result['sources']['checks_csv_sha256'] = digest((OUT / 'timetable-checks.csv').read_bytes())
+    (OUT / 'article-data.json').write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(f'{len(audits)} timetable checks, {len(result["roads"])} road segments')
+
+
+if __name__ == '__main__':
+    main()

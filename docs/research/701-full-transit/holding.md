@@ -45,3 +45,15 @@ The earlier package covers Ermesinde Estação, Coriscos and Pícua. Under the a
 - Timetables and shared berths use the [16-line study's coverage and geometry](report.md). Passenger and pedestrian demand follows the inherited scenario. The all-stop traffic run discharged 275 and 284 incoming UVLE at Areosa in the two count hours, compared with observed 520 and 399. Validate queues, turns, signal timings and crossings against field data before using these tests for design or cost estimates.
 
 The [machine-readable comparison](early-holds.json) includes the 701 and corridor totals, per-berth waits and per-run hashes. To repeat the current baseline, use the [corridor command](report.md#reproduce-the-corridor-screen) without the legacy timing-point flag and off-lane arguments. Add `--shared-waiting-berth` once per stop code to model off-lane intermediate visits for all participating lines.
+
+## Public report figures
+
+The article compares the `all-floor-traffic-s17` control and `all-floor-shared-feira-traffic-s17` test. Its map plots the 701 timetable misses at their recorded stops and one-minute waits summed by GTFS stop code. The street context comes from major roads in the frozen OSM-based SUMO network. The downloadable CSV contains one row per timetable check and case, with seconds measured from the start of the Lisbon service day. Intermediate stops that lack a designated timetable check can still appear in the waiting layer.
+
+To regenerate the article data, use the archived native run folders, their matching seed-17 base and a Python environment with `pyproj`. The generator checks the downloaded run and stop hashes against the published ledger and reconciles the checkpoint totals before writing chart data and CSV.
+
+```sh
+.venv/bin/python prototypes/line-701/editorial_data.py \
+  .cache/701-full-transit \
+  .cache/areosa-verification/bus-only/bus-only-single-s17
+```
