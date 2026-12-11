@@ -1,0 +1,6221 @@
+{
+  "schema": "invicta.701-december-followup.v1",
+  "reference_date": "2026-10-28",
+  "field_validated": false,
+  "operational_tolerance_seconds": 60,
+  "rush_hours_service_day": {
+    "AM": [
+      25200,
+      32400
+    ],
+    "PM": [
+      57600,
+      68400
+    ]
+  },
+  "prior_archive_sha256": "244ffe97e3ca4f5a128ecb9b92af92010f60e3ee77efa7fea3fdd2da87031220",
+  "cases": [
+    {
+      "id": "v18-base-combined-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4234,
+        "completed_vehicles": 4234,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 1
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 60.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 431,
+          "late": 21,
+          "max_lateness_seconds": 230.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 113,
+      "late": 21,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 43,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 526.0075480886292,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "59065.00",
+          "type": "crossing",
+          "lane": ":4492974853_0_0",
+          "pos": "5.93",
+          "collider": "d1_bus_39",
+          "victim": "walking_2005",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "13.21",
+          "victimSpeed": "1.29",
+          "colliderFront": "2802.57,3945.16",
+          "colliderBack": "2802.41,3957.14",
+          "victimFront": "2801.21,3947.74",
+          "victimBack": "2801.21,3947.74"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_1",
+          "stop": "d1_ERM3",
+          "scheduled": 21300,
+          "arrival": 21378.0,
+          "departure": 21387.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_1",
+          "stop": "d1_0BLRB",
+          "scheduled": 22800,
+          "arrival": 22882.0,
+          "departure": 22893.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24345.0,
+          "departure": 24354.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24563.0,
+          "departure": 24580.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_56",
+          "stop": "d1_0BLRB",
+          "scheduled": 75480,
+          "arrival": 75554.0,
+          "departure": 75567.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78456.0,
+          "departure": 78471.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_0BLRB",
+          "scheduled": 78600,
+          "arrival": 78726.0,
+          "departure": 78744.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_59",
+          "stop": "d1_MPL4",
+          "scheduled": 81060,
+          "arrival": 81213.0,
+          "departure": 81228.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_59",
+          "stop": "d1_0BLRB",
+          "scheduled": 81300,
+          "arrival": 81466.0,
+          "departure": 81501.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83865.0,
+          "departure": 83889.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_0BLRB",
+          "scheduled": 84000,
+          "arrival": 84105.0,
+          "departure": 84138.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_61",
+          "stop": "d1_MPL4",
+          "scheduled": 86460,
+          "arrival": 86623.0,
+          "departure": 86638.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_61",
+          "stop": "d1_0BLRB",
+          "scheduled": 86700,
+          "arrival": 86872.0,
+          "departure": 86887.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89373.0,
+          "departure": 89390.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_0BLRB",
+          "scheduled": 89400,
+          "arrival": 89614.0,
+          "departure": 89632.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_58",
+          "stop": "d0_COD4",
+          "scheduled": 78600,
+          "arrival": 78669.0,
+          "departure": 78678.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_59",
+          "stop": "d0_COD4",
+          "scheduled": 81300,
+          "arrival": 81470.0,
+          "departure": 81488.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_60",
+          "stop": "d0_COD4",
+          "scheduled": 84000,
+          "arrival": 84125.0,
+          "departure": 84143.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_61",
+          "stop": "d0_COD4",
+          "scheduled": 86700,
+          "arrival": 86839.0,
+          "departure": 86868.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_62",
+          "stop": "d0_COD4",
+          "scheduled": 89700,
+          "arrival": 89802.0,
+          "departure": 89833.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_63",
+          "stop": "d0_COD4",
+          "scheduled": 92100,
+          "arrival": 92221.0,
+          "departure": 92229.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "cd0d21d785276b3aba66ae3c8570115af125debe0194ccf332b793b3425e65d7",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "f26970ec3651d281b03c346c1e26393e204820d1a2c6f72e6f75c911db2724b6",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "099149dc300a5a8725d2888df59e9f9ba59d63318ea1d080ee73548699761bea",
+        "trips.xml": "c4d4087100e0091c863c48a881d85c82ea2db4e7efdd85f50f3c19a4e172adc7",
+        "collisions.xml": "f19058ca9ee16cb62d30422e49e1c31045cfc6b5c16c7d26204f8eaab0806b3e"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 1.8,
+        "signal_priority": false,
+        "early_green": false,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "v18-priority-combined-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4234,
+        "completed_vehicles": 4234,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 96,
+          "late": 2,
+          "max_lateness_seconds": 118.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 448,
+          "late": 4,
+          "max_lateness_seconds": 76.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 125,
+      "late": 6,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 23,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 525.4321889457025,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_1",
+          "stop": "d1_ERM3",
+          "scheduled": 21300,
+          "arrival": 21373.0,
+          "departure": 21376.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24246.0,
+          "departure": 24249.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24421.0,
+          "departure": 24427.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_MPL4",
+          "scheduled": 25380,
+          "arrival": 25497.0,
+          "departure": 25498.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_0BLRB",
+          "scheduled": 25620,
+          "arrival": 25701.0,
+          "departure": 25704.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78421.0,
+          "departure": 78426.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "0a9fc58170a8adb223e25938250244f08982b869f4c0668cde00b5a69f7cce55",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "105e038e789da11de1991734424c396d2bc34b104dd5fc0d7ee8120daf63d36a",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "a98de62f3d5d824aef89989d5b65d9337584e2ec6c3d5b4e6557d55eb25608e1",
+        "trips.xml": "42a1c0f4f38a5e6bb472070e43c7c3b08dd0a8d03d4f4d82d284fcbe87687d8d",
+        "collisions.xml": "e742f5b78911208c8e47b1d543163e2decd35f02f8fdbce97c0b6a265f5ae430"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "v18-relief-combined-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 34.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 5.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 449,
+          "late": 3,
+          "max_lateness_seconds": 94.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 3,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 21,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 525.1930849768687,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78422.0,
+          "departure": 78427.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83832.0,
+          "departure": 83840.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89248.0,
+          "departure": 89254.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "39b329355d78f2597e8b23df1f5afd494aa13888f093d2aa99f6544b8334347a",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "42005a02c3172f837f8014b88487f6a4db7779432f2b87b382319a1df440c54b",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "18bf36b6bf7b3e8d64a0dd08397aebc4b97dd856aadd35b42f89d4acf31b00ca",
+        "trips.xml": "bde67e8ef8b9b1ac9abacac9c25ec8f8bbdec4135a1cecc2d9f7852254e31288",
+        "collisions.xml": "548299812985509eec0bcf6c651cd24efd3356780e132596333cf8798fff5aba"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "v18-lookahead400-combined-s17",
+      "seed": 17,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 5.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 59.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 18,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 525.2848794740687,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "3cd3fca27a78db3ae2b30bd569d51240d9c661889dd53b3619733843a2486ffb",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "42005a02c3172f837f8014b88487f6a4db7779432f2b87b382319a1df440c54b",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "2c25444238e90eda9cab99f07ed2006388b31b41be53cf1a302ddf1fab539407",
+        "trips.xml": "a12df09655012bd999dc07b9f7c8337970728dd9ddacf3a6f8c807cf1dbfec26",
+        "collisions.xml": "4c7fe39f4fe6df095fd2485706eaa47b067e99cf60ad6ed78fccfeac4ce2a923"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "v18-lookahead400-combined-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9185,
+        "completed_people": 9183,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 2
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 7.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 52.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 16,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 518.8429510591673,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "44511.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "1.57",
+          "collider": "through_12_775",
+          "victim": "walking_1673",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "13.44",
+          "victimSpeed": "1.20",
+          "colliderFront": "3181.17,4869.32",
+          "colliderBack": "3179.87,4864.49",
+          "victimFront": "3180.01,4864.77",
+          "victimBack": "3180.01,4864.77"
+        },
+        {
+          "time": "56847.00",
+          "type": "junction",
+          "lane": ":areosa_compound_4_0",
+          "pos": "6.57",
+          "collider": "crossing_15_95",
+          "victim": "d0_bus_33",
+          "colliderType": "crossing",
+          "victimType": "bus",
+          "colliderSpeed": "0.15",
+          "victimSpeed": "8.62",
+          "colliderFront": "2592.47,3113.44",
+          "colliderBack": "2592.42,3118.44",
+          "victimFront": "2594.37,3121.23",
+          "victimBack": "2591.63,3109.55"
+        }
+      ],
+      "missing_people_count": 2,
+      "missing_people": [
+        "passenger_1998",
+        "passenger_4472"
+      ],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "c5b28a209fb6f40670466afa0466c5fbfa28803656dd783dc1ee2134b8c4b1a5",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "1eb928e31082ecdfa768b0ac4d1199cf9429b8ce8f804184147fe8101b9b1a5f",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "c9a24b6a99eef794edb10cea33d4188526c0926f4e8d9be45490348e6bb84639",
+        "trips.xml": "c30d33f2684edca5c4c334791f3b71efc9b17722b7c66e73c653bf89e24f6c93",
+        "collisions.xml": "9c770934693ba6283c1ad0446eebc02fe906d94941f7b634d05ca5cd7d28c460"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "v18-lookahead400-combined-s41",
+      "seed": 41,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9271,
+        "completed_people": 9271,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 1
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 448,
+          "late": 4,
+          "max_lateness_seconds": 135.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 125,
+      "late": 4,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 16,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 518.8736303871439,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "70966.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "1.85",
+          "collider": "d0_bus_53",
+          "victim": "walking_1786",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "12.69",
+          "victimSpeed": "1.06",
+          "colliderFront": "3180.37,4866.27",
+          "colliderBack": "3176.96,4854.77",
+          "victimFront": "3179.74,4864.84",
+          "victimBack": "3179.74,4864.84"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24421.0,
+          "departure": 24425.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83890.0,
+          "departure": 83895.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_0BLRB",
+          "scheduled": 84000,
+          "arrival": 84077.0,
+          "departure": 84084.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89223.0,
+          "departure": 89229.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "305efd065b175fcffe301be509b178ba8c155bc565d7c91263e505ea1ee9a421",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "96a27d9b3107cd47362e488a8ee191b242ac26f44e0b0b3cf2a1273989768d87",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "8d2d5240b2be3480bb0f21fd4a643c4639e2b6644cbfcdfd7449644a0a725b71",
+        "trips.xml": "836e654a9201cf2d76f0742a60b499e4e3909a4e5bb4857dc4d58172a92bb169",
+        "collisions.xml": "81bb58485dcd274b0483e7994f982609a99004f284bc131a3f53137cae2fcc6c"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "v18-lookahead400-combined-s53",
+      "seed": 53,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9258,
+        "completed_people": 9257,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 39.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 8.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 450,
+          "late": 2,
+          "max_lateness_seconds": 92.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 2,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 19,
+      "matched_parent_stops": null,
+      "ordinary_mean_duration_seconds": 529.6096907718529,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 1,
+      "missing_people": [
+        "passenger_4493"
+      ],
+      "late_events": [
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89248.0,
+          "departure": 89252.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_0",
+          "stop": "d0_ERM4",
+          "scheduled": 21000,
+          "arrival": 21091.0,
+          "departure": 21092.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "50d7b615753d00ce2fee99489d9912463a0c31316a328107c4dbf535717b7932",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "52f610eb799cd1f1fdc65fa451a425c4619accf113d50f98053037f358b373d8",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "66d16a9918f6dae0c02deaf3d36cdbecbb0978e178e253ac4cbd4463438b66ca",
+        "trips.xml": "24476b11748daeba883b901c1f6e54a487682b3b620571ff892989305872aebd",
+        "collisions.xml": "437b6d5f4274b6c21f2f6449cd233f7b8d4322685837f1a85744570ba807a1e8"
+      },
+      "parent": null,
+      "wall_seconds": null,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "areosa-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3385,
+        "requested_people": 9185,
+        "completed_people": 6323,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4804,
+        "collision_records": 0
+      },
+      "execution_end": 69273.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 11.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 308,
+          "on_time": 308,
+          "late": 0,
+          "max_lateness_seconds": 18.0
+        }
+      },
+      "origins_on_time": 106,
+      "terminals_on_time": 99,
+      "late": 0,
+      "early": 0,
+      "missing": 143,
+      "strict_late": 6,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 517.8810103469264,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 2862,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "93dba16facd9ab1fd6d194b2e4149a00348f994863835f69210bf817e8d56e19",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "1eb928e31082ecdfa768b0ac4d1199cf9429b8ce8f804184147fe8101b9b1a5f",
+        "additional.add.xml": "8ad4a66cfcc94a8d4eaa867c3f76830bb8f5348085b458e604a543a782f36bf4"
+      },
+      "outputs": {
+        "stops.xml": "5141c73310a1c9be4fdb2902646c0dc1754a109ddd8b5beaa8f75464e5dfae0e",
+        "trips.xml": "d4899704c84cee3e9b395d9fa57d563ba869660201a9378e6c4b871ff666d36c",
+        "collisions.xml": "1a9eeaa37a9f8f7418cd1f09b828edc32ac5ebade4a5f0ad61098d84e0e28f4f"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 907.111788416998,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "areosa",
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "empty-s17",
+      "seed": 17,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 36.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 4,
+      "matched_parent_stops": true,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "35a7d0e2e10b9a5e5ddca4efb197488a4e357ca0840c772b68b222987cc0182b",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "56bdffc7e4af1273b9c1fbdaa4b01fb8d0747f9bdd15221db2a246e4eab3d2fa",
+        "trips.xml": "08086220d3066f6d3e2955842e0086e52141dd1f1fc3dfaf5fa732cf42501e0f",
+        "collisions.xml": "77f86d8ebf37cc7dee85529d698ce04ea498c951ea8fd30e7f367b57f2e88ff6"
+      },
+      "parent": "v18-empty-s17",
+      "wall_seconds": 24.977415833000123,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "empty-s29",
+      "seed": 29,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 25.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 2,
+      "matched_parent_stops": true,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "63c6b5722b58c9a8574b98570cc0d7548f876de5fd599e2c8ecf6cc24a093710",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "1f053a45074a13fb76c10d0bd9c97da0f11f54839ebff5a655f1b70e6b12c921",
+        "trips.xml": "cd4e6eaefd2caad3b9022c3a332f7c786a6afd052e148b1528cd6e69481bc2c0",
+        "collisions.xml": "e39631cc556ef4a9b475b14b5b3c406c11aaba1dd364843350c78914f8a08ab9"
+      },
+      "parent": "v18-empty-s29",
+      "wall_seconds": 23.57966108299661,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "empty-s41",
+      "seed": 41,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 5.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 38.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 4,
+      "matched_parent_stops": true,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "a05762e650957d0420dfb9df2835b4a032a954a9e913f848dd1e79307c8a509c",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "aeba5ed8cac9652a78987c2fe1b59a875ce9eb105c4d3130738204d4d52b0612",
+        "trips.xml": "d45d555b46fc1a3da0341a335a42fd097a136e587987532e157ffe0a03a0d3d0",
+        "collisions.xml": "8d309dc66031541ceb4ef3abaecfc717b5724699cf120bf51ee29aaabc7e2688"
+      },
+      "parent": "v18-empty-s41",
+      "wall_seconds": 23.04654974999721,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "empty-s53",
+      "seed": 53,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 37.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 3,
+      "matched_parent_stops": true,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "d00c85fab69fa34030c8c222a9673b96abf5e18bd2bd7b6da37d0e4a2b654405",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "dfb7daf81d523d9f74d21c89518f9d6467561751ce5205265009f334de91ca8f",
+        "trips.xml": "1155a6716233512da5158e5be2dd7814de5219d88c0b7d7ef66a4d41b403088d",
+        "collisions.xml": "1706f16a675d4f1335b089a35cf4bc99bdba3c23899106376e0a903ffa33cbc2"
+      },
+      "parent": "v18-empty-s53",
+      "wall_seconds": 24.755623707998893,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "extension-only-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3998,
+        "requested_people": 9185,
+        "completed_people": 8052,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 5750,
+        "collision_records": 1
+      },
+      "execution_end": 82737.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 5.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 415,
+          "on_time": 415,
+          "late": 0,
+          "max_lateness_seconds": 27.0
+        }
+      },
+      "origins_on_time": 122,
+      "terminals_on_time": 120,
+      "late": 0,
+      "early": 0,
+      "missing": 36,
+      "strict_late": 7,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 518.3758060355946,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "56846.00",
+          "type": "junction",
+          "lane": ":areosa_compound_15_0",
+          "pos": "41.98",
+          "collider": "d0_bus_33",
+          "victim": "crossing_15_95",
+          "colliderType": "bus",
+          "victimType": "crossing",
+          "colliderSpeed": "13.63",
+          "victimSpeed": "0.00",
+          "colliderFront": "2593.54,3117.79",
+          "colliderBack": "2590.84,3106.10",
+          "victimFront": "2592.47,3113.37",
+          "victimBack": "2592.42,3118.37"
+        }
+      ],
+      "missing_people_count": 1133,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "a99895a28b5d56a7bf91e9fa416e2fe30a8477e62b63d547d7b53f88f6ac02df",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "1eb928e31082ecdfa768b0ac4d1199cf9429b8ce8f804184147fe8101b9b1a5f",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "2c9af6cf4841d1fceb29cdbbd740f8256b3f351843ead09155720171728bd16a",
+        "trips.xml": "c3b0b80aa3551b4ad9b836f96c8837a23492a0a4ecf7cd7d619a113264c2b81d",
+        "collisions.xml": "b6f69603347bc64a63ba06713b168e8c7c1030a6d776bca0bbe7a5299712e445"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 904.8872768750007,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": false,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "fixed-control-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 1
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 97,
+          "late": 1,
+          "max_lateness_seconds": 135.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 449,
+          "late": 3,
+          "max_lateness_seconds": 69.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 4,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 23,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 541.1327002678354,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "58822.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "0.16",
+          "collider": "d0_bus_35",
+          "victim": "walking_2004",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "2.23",
+          "victimSpeed": "1.22",
+          "colliderFront": "2805.56,3951.00",
+          "colliderBack": "2806.14,3939.03",
+          "victimFront": "2806.98,3947.69",
+          "victimBack": "2806.98,3947.69"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24246.0,
+          "departure": 24249.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24422.0,
+          "departure": 24428.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_MPL4",
+          "scheduled": 25380,
+          "arrival": 25514.0,
+          "departure": 25515.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_63",
+          "stop": "d0_ERM4",
+          "scheduled": 91380,
+          "arrival": 91440.0,
+          "departure": 91442.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "3e44d35b60ff85c7388ffa597e91f0986ab03b03c2ccf4d36a851fd911be42a6",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "5c094a87f74a2280583a334745eaa9843a7f201a6ea537ef0f06430568866a86",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "36197c8af3f4a157f943dcdbb20395f019835e0a50905eecb9942684bbd25816",
+        "trips.xml": "185694f83a8ea2635b0c44fcebc89df2b3390d451248be70316eb89b7f7e5486",
+        "collisions.xml": "4da79b9f4034f7317c4704536bcff75e75456911c2547e048a5ce9f3ac550436"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 289.1446398750013,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-control-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9185,
+        "completed_people": 9183,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 4
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 9.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 447,
+          "late": 5,
+          "max_lateness_seconds": 145.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 5,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 18,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 530.709276844412,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "39569.00",
+          "type": "crossing",
+          "lane": ":269567440_1_0",
+          "pos": "1.07",
+          "collider": "through_10_561",
+          "victim": "walking_834",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "0.01",
+          "victimSpeed": "1.19",
+          "colliderFront": "2889.50,4366.32",
+          "colliderBack": "2887.80,4361.62",
+          "victimFront": "2890.06,4366.26",
+          "victimBack": "2890.06,4366.26"
+        },
+        {
+          "time": "70869.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "2.69",
+          "collider": "d0_bus_53",
+          "victim": "walking_1982",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "7.39",
+          "victimSpeed": "1.39",
+          "colliderFront": "2805.58,3954.19",
+          "colliderBack": "2805.93,3942.20",
+          "victimFront": "2804.45,3947.71",
+          "victimBack": "2804.45,3947.71"
+        },
+        {
+          "time": "82863.00",
+          "type": "crossing",
+          "lane": ":4422206026_0_0",
+          "pos": "5.05",
+          "collider": "background_22_83",
+          "victim": "walking_1659",
+          "colliderType": "background",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "8.31",
+          "victimSpeed": "1.23",
+          "colliderFront": "3176.38,4864.00",
+          "colliderBack": "3177.72,4868.82",
+          "victimFront": "3176.80,4866.26",
+          "victimBack": "3176.80,4866.26"
+        },
+        {
+          "time": "85325.00",
+          "type": "crossing",
+          "lane": ":4422206026_0_0",
+          "pos": "4.65",
+          "collider": "through_23_186",
+          "victim": "walking_1690",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "7.71",
+          "victimSpeed": "0.89",
+          "colliderFront": "3176.04,4862.86",
+          "colliderBack": "3177.42,4867.66",
+          "victimFront": "3177.03,4865.54",
+          "victimBack": "3177.03,4865.54"
+        }
+      ],
+      "missing_people_count": 2,
+      "missing_people": [
+        "passenger_1998",
+        "passenger_4472"
+      ],
+      "late_events": [
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78420.0,
+          "departure": 78422.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_59",
+          "stop": "d1_MPL4",
+          "scheduled": 81060,
+          "arrival": 81117.0,
+          "departure": 81121.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83868.0,
+          "departure": 83872.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89298.0,
+          "departure": 89305.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_0BLRB",
+          "scheduled": 89400,
+          "arrival": 89461.0,
+          "departure": 89467.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "17c2eb0827e07d8ab46dc94574f5a0a991ed5e198acacd6f0922a0ba02d1f87d",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "cedae9e24f9c75a1947d8e794b93a7f0e991ef6514506d6ac35bad6022e7dae7",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "2c6399089e29bf463125ed725e4e378e146e222d997208b75a838608fc9f03be",
+        "trips.xml": "c3e7b8dd5b1b3311583e22916521f249d2ffc627eab87e4301eac3365def092a",
+        "collisions.xml": "009f1b3e67326a071cded157717cf4e7686cb56ef73d5d0cabfabbe9cde59018"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 288.37388445800025,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-control-s41",
+      "seed": 41,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9271,
+        "completed_people": 9269,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 4
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 450,
+          "late": 2,
+          "max_lateness_seconds": 103.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 2,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 18,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 532.4261017774531,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "44426.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "1.09",
+          "collider": "d0_bus_21",
+          "victim": "walking_1775",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.55",
+          "victimSpeed": "1.45",
+          "colliderFront": "3180.39,4866.34",
+          "colliderBack": "3176.98,4854.83",
+          "victimFront": "3180.47,4864.65",
+          "victimBack": "3180.47,4864.65"
+        },
+        {
+          "time": "52383.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "0.96",
+          "collider": "taxi_14_29",
+          "victim": "walking_1745",
+          "colliderType": "taxi",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.96",
+          "victimSpeed": "1.08",
+          "colliderFront": "3181.46,4870.44",
+          "colliderBack": "3180.20,4865.60",
+          "victimFront": "3180.76,4865.23",
+          "victimBack": "3180.76,4865.23"
+        },
+        {
+          "time": "65401.00",
+          "type": "crossing",
+          "lane": ":4492974853_0_0",
+          "pos": "4.61",
+          "collider": "background_18_949",
+          "victim": "walking_2096",
+          "colliderType": "background",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "5.81",
+          "victimSpeed": "1.38",
+          "colliderFront": "2802.60,3944.54",
+          "colliderBack": "2802.35,3949.53",
+          "victimFront": "2802.53,3947.09",
+          "victimBack": "2802.53,3947.09"
+        },
+        {
+          "time": "74158.00",
+          "type": "crossing",
+          "lane": ":4422206026_0_0",
+          "pos": "5.24",
+          "collider": "background_20_701",
+          "victim": "walking_1759",
+          "colliderType": "background",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "8.73",
+          "victimSpeed": "1.21",
+          "colliderFront": "3176.10,4863.07",
+          "colliderBack": "3177.47,4867.87",
+          "victimFront": "3176.61,4866.31",
+          "victimBack": "3176.61,4866.31"
+        }
+      ],
+      "missing_people_count": 2,
+      "missing_people": [
+        "passenger_3692",
+        "passenger_3984"
+      ],
+      "late_events": [
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78431.0,
+          "departure": 78434.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83858.0,
+          "departure": 83863.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "6a18d38f5d54463574338d42e402f74ae4cad9204fd0d11e3e7f2a5e114f39bd",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "077577bacb5f5085e1b28165475a3097665823e57ee7445b285f20207083306b",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "63a339662b161c0020ac077c6a737114f0157351e7402687f0bb2521d0bd3db4",
+        "trips.xml": "685e03fc4ab8a7ac91e0fe80cc2a255c7dc48299f1c6323596c6238c5754be1d",
+        "collisions.xml": "1f632057788c72d22021dc7f36d33247e64bd17da9b9c752b3d054d4ece47cf2"
+      },
+      "parent": "v18-lookahead400-combined-s41",
+      "wall_seconds": 271.52287474999684,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-control-s53",
+      "seed": 53,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9258,
+        "completed_people": 9257,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 1
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 97,
+          "late": 1,
+          "max_lateness_seconds": 69.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 447,
+          "late": 5,
+          "max_lateness_seconds": 95.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 6,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 20,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 543.0657414170928,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "30639.00",
+          "type": "crossing",
+          "lane": ":4492974853_0_0",
+          "pos": "4.67",
+          "collider": "through_8_129",
+          "victim": "walking_2019",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.79",
+          "victimSpeed": "1.40",
+          "colliderFront": "2802.55,3945.60",
+          "colliderBack": "2802.36,3950.59",
+          "victimFront": "2802.46,3947.09",
+          "victimBack": "2802.46,3947.09"
+        }
+      ],
+      "missing_people_count": 1,
+      "missing_people": [
+        "passenger_4493"
+      ],
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24262.0,
+          "departure": 24264.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24425.0,
+          "departure": 24429.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_MPL4",
+          "scheduled": 25380,
+          "arrival": 25445.0,
+          "departure": 25449.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78454.0,
+          "departure": 78455.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83819.0,
+          "departure": 83824.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_0",
+          "stop": "d0_ERM4",
+          "scheduled": 21000,
+          "arrival": 21090.0,
+          "departure": 21091.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "82073646bc7514049efb246d1e83bfbfd05e27b09cf81d6ce7afc4b2b6afe709",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "3bb46933af1eb4f20c8e862c0de912fcae5fc3e78f63d65a2bd0ffb7b6bec775",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "fd29f0bb744385a3f649fcd6c920d8884035fd52063afc479b78402fe75d246f",
+        "trips.xml": "b260bc3bc0affef66dfdf86349f746147ecc7d0e637da3ee648fbc6a56559af9",
+        "collisions.xml": "aa8eabd316b1fea6c87c298d1dfa8b247a71c919f56617d8532cf42892a17175"
+      },
+      "parent": "v18-lookahead400-combined-s53",
+      "wall_seconds": 266.30486799999926,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-passive-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 2
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 96,
+          "late": 2,
+          "max_lateness_seconds": 117.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 445,
+          "late": 7,
+          "max_lateness_seconds": 107.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 123,
+      "late": 9,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 31,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 541.2870708546384,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "64161.00",
+          "type": "crossing",
+          "lane": ":4492974853_0_0",
+          "pos": "4.50",
+          "collider": "background_17_732",
+          "victim": "walking_2006",
+          "colliderType": "background",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "7.07",
+          "victimSpeed": "1.05",
+          "colliderFront": "2802.61,3944.31",
+          "colliderBack": "2802.35,3949.30",
+          "victimFront": "2802.64,3947.73",
+          "victimBack": "2802.64,3947.73"
+        },
+        {
+          "time": "67886.00",
+          "type": "crossing",
+          "lane": ":4422206026_0_0",
+          "pos": "5.70",
+          "collider": "through_18_696",
+          "victim": "walking_1696",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "3.78",
+          "victimSpeed": "0.99",
+          "colliderFront": "3176.53,4864.52",
+          "colliderBack": "3177.86,4869.34",
+          "victimFront": "3176.01,4865.81",
+          "victimBack": "3176.01,4865.81"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24239.0,
+          "departure": 24242.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24421.0,
+          "departure": 24427.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_MPL4",
+          "scheduled": 25380,
+          "arrival": 25496.0,
+          "departure": 25497.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_0BLRB",
+          "scheduled": 25620,
+          "arrival": 25712.0,
+          "departure": 25715.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_MPL4",
+          "scheduled": 78360,
+          "arrival": 78440.0,
+          "departure": 78445.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_58",
+          "stop": "d1_0BLRB",
+          "scheduled": 78600,
+          "arrival": 78663.0,
+          "departure": 78669.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83847.0,
+          "departure": 83855.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_0BLRB",
+          "scheduled": 84000,
+          "arrival": 84077.0,
+          "departure": 84089.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89261.0,
+          "departure": 89267.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "cec3d7912b7a67a5e56995a14375bf180a11dff48823196e43d169fe89d28f19",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "5c094a87f74a2280583a334745eaa9843a7f201a6ea537ef0f06430568866a86",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "ef6566e41704a064569800bb4a013706f4a9e2b4e328f8a4bb95292c4129f311",
+        "trips.xml": "9aae1887e027534494c9240d91b68ccd12db8ed6df6cc783f88b30409a86f21d",
+        "collisions.xml": "1e0950cccfd2b080bb0c2800e7c92917503a2a2ed2f842af1e8f035f5625f86d"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 256.85715858299955,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": false,
+        "early_green": false,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "passive",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-stop-aware-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9185,
+        "completed_people": 9185,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 1
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 11.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 449,
+          "late": 3,
+          "max_lateness_seconds": 169.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 3,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 20,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 531.5653761869978,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "61950.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "0.67",
+          "collider": "through_16_951",
+          "victim": "walking_1977",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "2.33",
+          "victimSpeed": "1.03",
+          "colliderFront": "2805.56,3951.39",
+          "colliderBack": "2805.71,3946.40",
+          "victimFront": "2806.47,3947.70",
+          "victimBack": "2806.47,3947.70"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_59",
+          "stop": "d1_MPL4",
+          "scheduled": 81060,
+          "arrival": 81124.0,
+          "departure": 81128.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89322.0,
+          "departure": 89329.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_0BLRB",
+          "scheduled": 89400,
+          "arrival": 89481.0,
+          "departure": 89487.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "2bcfec56ebcccd40e3e6e756856e3d5c01e7eb266fe5cd67100dd1695f19c2f3",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "653e97197bae248e7ab02f332aff1fb258ff782035ff0539e42032a294b4da93",
+        "additional.add.xml": "8ad4a66cfcc94a8d4eaa867c3f76830bb8f5348085b458e604a543a782f36bf4"
+      },
+      "outputs": {
+        "stops.xml": "9b7243a89d9a312efa082e2c4f900863398bdf3615631b72fbb3f8b635d9374d",
+        "trips.xml": "76b8f23cf4df07e0d829bc93a6d5d7ba5fc09fdda12a342c6d268ba3e2bf20f4",
+        "collisions.xml": "c622a656b9fe6c86bf0d89c5dc906210720b7d0503dfefce8d9f349325410df4"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 207.74440362500172,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "stop-aware",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-targeted-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 2
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 39.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 8.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 448,
+          "late": 4,
+          "max_lateness_seconds": 106.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 4,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 28,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 541.0228877526175,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "35412.00",
+          "type": "crossing",
+          "lane": ":4492974853_0_0",
+          "pos": "4.77",
+          "collider": "d1_bus_17",
+          "victim": "walking_2017",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.91",
+          "victimSpeed": "1.26",
+          "colliderFront": "2802.51,3946.18",
+          "colliderBack": "2802.41,3958.16",
+          "victimFront": "2802.37,3947.09",
+          "victimBack": "2802.37,3947.09"
+        },
+        {
+          "time": "62358.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "1.41",
+          "collider": "d0_bus_40",
+          "victim": "walking_2028",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "6.03",
+          "victimSpeed": "1.31",
+          "colliderFront": "2805.58,3953.84",
+          "colliderBack": "2805.95,3941.85",
+          "victimFront": "2805.73,3947.06",
+          "victimBack": "2805.73,3947.06"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24274.0,
+          "departure": 24277.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24466.0,
+          "departure": 24472.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83835.0,
+          "departure": 83843.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_61",
+          "stop": "d1_MPL4",
+          "scheduled": 86460,
+          "arrival": 86526.0,
+          "departure": 86531.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "ca5728249bb5d8a390812b16aa9c9420bfe3b27080440ea9737483938b631efd",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "dcfc852a15564744923fd21aa82b2039c61d507b60a238a7e084e3ec43a2f50e",
+        "additional.add.xml": "8ad4a66cfcc94a8d4eaa867c3f76830bb8f5348085b458e604a543a782f36bf4"
+      },
+      "outputs": {
+        "stops.xml": "c15cf3d5e83c592f468a33c115f4341f0267fc8a17f46d7e3243712e89bcabb3",
+        "trips.xml": "fd8a7285c6f0b318da892ccb8ed0a65f9b1c70e933bd2088d2ab69c04c226e78",
+        "collisions.xml": "98867d7cf05d984c3cc4e51f9df8326e4dce3cceb0f412d8d8caa0bbdc9db9f0"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 287.63163158300085,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "targeted",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-targeted-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9185,
+        "completed_people": 9185,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 451,
+          "late": 1,
+          "max_lateness_seconds": 89.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 1,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 11,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 530.9040662283905,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_62",
+          "stop": "d1_MPL4",
+          "scheduled": 89160,
+          "arrival": 89242.0,
+          "departure": 89249.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "030be70dbe3f728a25a113f107ee61874b6531d76e72591aad4793c7cdff0f93",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "653e97197bae248e7ab02f332aff1fb258ff782035ff0539e42032a294b4da93",
+        "additional.add.xml": "8ad4a66cfcc94a8d4eaa867c3f76830bb8f5348085b458e604a543a782f36bf4"
+      },
+      "outputs": {
+        "stops.xml": "bd7265d2af5a3ed9a26a3822df2b8c94ef7cfb756c83f53fed5aef0e236c2bff",
+        "trips.xml": "8f0127f42ca77ec936a155ea304752013c0a813e545f8ae283df1f514af5c302",
+        "collisions.xml": "8613e04f932fc0fe9ad74961b30263a2428faef2d7b743e473a22422c7a0c0e4"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 279.914918167,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "targeted",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-targeted-s41",
+      "seed": 41,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9271,
+        "completed_people": 9271,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 3
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 450,
+          "late": 2,
+          "max_lateness_seconds": 94.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 2,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 19,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 532.572924275627,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "44426.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "1.09",
+          "collider": "d0_bus_21",
+          "victim": "walking_1775",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.55",
+          "victimSpeed": "1.45",
+          "colliderFront": "3180.39,4866.34",
+          "colliderBack": "3176.98,4854.83",
+          "victimFront": "3180.47,4864.65",
+          "victimBack": "3180.47,4864.65"
+        },
+        {
+          "time": "52383.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "0.96",
+          "collider": "taxi_14_29",
+          "victim": "walking_1745",
+          "colliderType": "taxi",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.96",
+          "victimSpeed": "1.08",
+          "colliderFront": "3181.46,4870.44",
+          "colliderBack": "3180.20,4865.60",
+          "victimFront": "3180.76,4865.23",
+          "victimBack": "3180.76,4865.23"
+        },
+        {
+          "time": "70967.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "0.47",
+          "collider": "d0_bus_53",
+          "victim": "walking_1786",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "5.66",
+          "victimSpeed": "1.27",
+          "colliderFront": "3181.46,4870.44",
+          "colliderBack": "3178.19,4858.90",
+          "victimFront": "3181.08,4864.49",
+          "victimBack": "3181.08,4864.49"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83849.0,
+          "departure": 83854.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_0BLRB",
+          "scheduled": 84000,
+          "arrival": 84065.0,
+          "departure": 84071.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "0b673f220b9c5a85f60b0a7461704d77bed83f404fc0066462a713cba5bc4a00",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "5bd2906da1df3e99e5b7896b2e9b1e45fe80115b342eae682890f7f4007cf1dd",
+        "additional.add.xml": "8ad4a66cfcc94a8d4eaa867c3f76830bb8f5348085b458e604a543a782f36bf4"
+      },
+      "outputs": {
+        "stops.xml": "03f5d194ef8042112f49afc5eacaf899750c178ebbf6c57e654b2a3a2b73c14e",
+        "trips.xml": "c5669af724f64e795fa48a9b57c74733064b51363d2866e7e2f3eebe56a37c95",
+        "collisions.xml": "880f0db93e5f35f1112ff9e033fee3bb6cbb5cc3c6cfc6c8743586079a2c8e9a"
+      },
+      "parent": "v18-lookahead400-combined-s41",
+      "wall_seconds": 271.3962932079994,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "targeted",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-targeted-s53",
+      "seed": 53,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4235,
+        "requested_people": 9258,
+        "completed_people": 9258,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 6080,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 97,
+          "late": 1,
+          "max_lateness_seconds": 69.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 7.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 449,
+          "late": 3,
+          "max_lateness_seconds": 91.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 126,
+      "late": 4,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 17,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 543.3652300949598,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24262.0,
+          "departure": 24264.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24425.0,
+          "departure": 24429.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_3",
+          "stop": "d1_MPL4",
+          "scheduled": 25380,
+          "arrival": 25445.0,
+          "departure": 25449.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_0",
+          "stop": "d0_ERM4",
+          "scheduled": 21000,
+          "arrival": 21090.0,
+          "departure": 21091.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "3858f357a725f82345f7cbec3c1ca5ec15b56d75c76740c43f63237bcae6051f",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "662364014ba24a9f011a2888d664b7dc3dabba0f55785a854ca0b256022ffdd5",
+        "additional.add.xml": "8ad4a66cfcc94a8d4eaa867c3f76830bb8f5348085b458e604a543a782f36bf4"
+      },
+      "outputs": {
+        "stops.xml": "6ca4eb19a649701634eafa3a8352f87679cf7a594493aeaeb7fcc8f419022fc5",
+        "trips.xml": "fc30590b2535fafa1f1196e6d47063ed6bfca9c920693abcbf1c318263f9372f",
+        "collisions.xml": "ef08b0c6bc8fde484a1927c439b2fcd24152a085942b9e80b30493dfbbd4be74"
+      },
+      "parent": "v18-lookahead400-combined-s53",
+      "wall_seconds": 266.4301850000011,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "targeted",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "fixed-without-relief-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": false,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4234,
+        "completed_vehicles": 4234,
+        "requested_people": 9214,
+        "completed_people": 9214,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 3
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 21.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 3.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 446,
+          "late": 6,
+          "max_lateness_seconds": 111.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 125,
+      "late": 6,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 23,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 541.8049671292914,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "58823.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "1.62",
+          "collider": "d0_bus_35",
+          "victim": "walking_2004",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "4.94",
+          "victimSpeed": "1.24",
+          "colliderFront": "2805.58,3953.60",
+          "colliderBack": "2805.96,3941.61",
+          "victimFront": "2805.52,3947.70",
+          "victimBack": "2805.52,3947.70"
+        },
+        {
+          "time": "62359.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "0.06",
+          "collider": "d0_bus_40",
+          "victim": "walking_2028",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "9.19",
+          "victimSpeed": "1.11",
+          "colliderFront": "2805.59,3954.25",
+          "colliderBack": "2805.92,3942.26",
+          "victimFront": "2807.08,3947.05",
+          "victimBack": "2807.08,3947.05"
+        },
+        {
+          "time": "72893.00",
+          "type": "junction",
+          "lane": ":2303513161_6_0",
+          "pos": "7.73",
+          "collider": "resident_20_57",
+          "victim": "d1_bus_56",
+          "colliderType": "resident",
+          "victimType": "bus",
+          "colliderSpeed": "5.26",
+          "victimSpeed": "5.60",
+          "colliderFront": "7533.77,9942.56",
+          "colliderBack": "7533.82,9938.40",
+          "victimFront": "7525.95,9937.43",
+          "victimBack": "7535.95,9944.06"
+        }
+      ],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [
+        {
+          "trip": "d1_bus_1",
+          "stop": "d1_ERM3",
+          "scheduled": 21300,
+          "arrival": 21372.0,
+          "departure": 21375.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24245.0,
+          "departure": 24248.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24423.0,
+          "departure": 24429.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_MPL4",
+          "scheduled": 83760,
+          "arrival": 83863.0,
+          "departure": 83871.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_60",
+          "stop": "d1_0BLRB",
+          "scheduled": 84000,
+          "arrival": 84064.0,
+          "departure": 84076.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_61",
+          "stop": "d1_MPL4",
+          "scheduled": 86460,
+          "arrival": 86523.0,
+          "departure": 86528.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "252a849651ab072732edb441e92bca3d357b689f5627c54b553b574d32acc4b9",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "c08c916f6a14ea03c61844c603fddb5560f97c9926c6e26367741d0241bd7743",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "9688c922f5096f23f3ca0929629f92b3492cdf94b76cb158fc504a65d9c699ba",
+        "trips.xml": "813ed7cea09d24b47f1397e32aa85c3e8899688d12b531f7e1d3c0e5c302b52f",
+        "collisions.xml": "ad51378aa6de4d013be062f840c5ccc865d1d354a45d5ef5c640107927b18f60"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 270.52236970800004,
+      "stop_reason": null,
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [],
+        "followup_variant": "without-relief",
+        "corrected_zebra_priority": true,
+        "rerouting": false
+      }
+    },
+    {
+      "id": "mapped-control-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3018,
+        "requested_people": 9185,
+        "completed_people": 5742,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4275,
+        "collision_records": 0
+      },
+      "execution_end": 64977.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 108,
+          "on_time": 108,
+          "late": 0,
+          "max_lateness_seconds": 7.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 298,
+          "on_time": 298,
+          "late": 0,
+          "max_lateness_seconds": 15.0
+        }
+      },
+      "origins_on_time": 96,
+      "terminals_on_time": 88,
+      "late": 0,
+      "early": 0,
+      "missing": 208,
+      "strict_late": 2,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 520.9351757079495,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 3443,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "bc0810010f24f187b7b3b28a0cdbdd8cffff74e42a1c2df34fb664f4f9744806",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "1eb928e31082ecdfa768b0ac4d1199cf9429b8ce8f804184147fe8101b9b1a5f",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "e834012dc9e0b80057ec0686434eaa8c54c039180a1d3bf59d19557d5ad93e38",
+        "trips.xml": "85f28b565013b392c6387876d8e6351a9f27f7be726e34a77ca84a8fe5b00d25",
+        "collisions.xml": "9c930b80b89deab528ea78ac37b9c383382e686cc7dca77206d34cc1216c7ab2"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 903.5351246249993,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "mapped-empty-s17",
+      "seed": 17,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 5.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 36.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 7,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "6a1dc5b865ef6e10f92689bf8f5cd114cc565b2b662c67a5ffde423e6300d84e",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "08d244874f7eb45fee385d11f51e2f5426746c576a11c0ef1d7484c795a62013",
+        "trips.xml": "a47e862ce6f73c4a89e5ff8c27a8d080e2df1e66fa63ddef2f83c493d2bd18e0",
+        "collisions.xml": "b516815f5647afdd46606da624828f8bddeff5a58e541ab4bda0dde1dc77f7ca"
+      },
+      "parent": "v18-empty-s17",
+      "wall_seconds": 137.98319329199876,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "mapped-empty-s29",
+      "seed": 29,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 36.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 3,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "6c85b058bd5e7c3e257f74bf4aa9024b366e11ea244ef66e743298a46b2e66f3",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "b2121a61fc2c5f02f879bc1c8b2745c8bddc085fc51d21a51285a07c06b66493",
+        "trips.xml": "346c52c31bd9c9ba39f6bdcfca5903374191b8eb672a0ed376761bc8b7463627",
+        "collisions.xml": "4a3a33b6c9b1f2dfaeffb09fcc0ed7d65ef3a50cb32318774ba7587311eed9a0"
+      },
+      "parent": "v18-empty-s29",
+      "wall_seconds": 143.79102766600045,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "mapped-empty-s41",
+      "seed": 41,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 21.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 3,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "5cdc057eb6299dcd87ec9f1e2ba51cd0837b7a3d926195f8f00027614759b2da",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "43dd893450797310e1ea03b72fea682af56dd50ac08f764a282db4043a19d18f",
+        "trips.xml": "9cae4c8313546af0268208de01b83041c45746669b680a36db157c5f0178f3d1",
+        "collisions.xml": "e58a7469aae24ec2445a2982a42fee82c71a070ce88699be227302a396f959a2"
+      },
+      "parent": "v18-empty-s41",
+      "wall_seconds": 140.63729754200176,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "mapped-empty-s53",
+      "seed": 53,
+      "case_passes": true,
+      "gates": {
+        "full_reference_day": true,
+        "operational_timetable": true,
+        "all_served_calls": true,
+        "all_vehicle_requests": true,
+        "all_people_requests": true,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "execution_end": 99300.0,
+      "full_service_day": true,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 5.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 452,
+          "on_time": 452,
+          "late": 0,
+          "max_lateness_seconds": 37.0
+        }
+      },
+      "origins_on_time": 127,
+      "terminals_on_time": 127,
+      "late": 0,
+      "early": 0,
+      "missing": 0,
+      "strict_late": 3,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": null,
+      "ordinary_peak_departures": 0,
+      "ordinary_requests_by_hour": {},
+      "collisions": [],
+      "missing_people_count": 0,
+      "missing_people": [],
+      "late_events": [],
+      "source": {
+        "execution_sha256": "71c6b91a0c2fa9924d7e9491641ad1300417781945122c893e9815292c044121",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "800ad41a1dcb8d2dbc8ff310152204ecbfcb4196d1fe741c4b0e4549e5b710f4",
+        "trips.xml": "53eb29a1109f9d03d5f4286059e39598ca5926ff60b9c015a15c65493dc9f69d",
+        "collisions.xml": "0d8f4373ef54ae6457de6f63a9383c470923cfea2f648dc54f1ccf73d3c34f70"
+      },
+      "parent": "v18-empty-s53",
+      "wall_seconds": 142.8002856250023,
+      "stop_reason": null,
+      "config": {
+        "traffic": "none",
+        "demand_fraction": null,
+        "boarding": null,
+        "signal_priority": null,
+        "early_green": null,
+        "extension_limit": null,
+        "priority_detection_distance": null,
+        "supplemental_services": null,
+        "followup_variant": "control",
+        "corrected_zebra_priority": true,
+        "rerouting": null
+      }
+    },
+    {
+      "id": "mapped-package-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 2936,
+        "requested_people": 9214,
+        "completed_people": 5755,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4181,
+        "collision_records": 2
+      },
+      "execution_end": 64328.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 298,
+          "on_time": 296,
+          "late": 2,
+          "max_lateness_seconds": 68.0
+        }
+      },
+      "origins_on_time": 94,
+      "terminals_on_time": 84,
+      "late": 2,
+      "early": 0,
+      "missing": 219,
+      "strict_late": 9,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 519.7245614035088,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "58820.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "0.25",
+          "collider": "d0_bus_35",
+          "victim": "walking_2004",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "8.12",
+          "victimSpeed": "1.25",
+          "colliderFront": "2805.58,3953.47",
+          "colliderBack": "2805.96,3941.49",
+          "victimFront": "2806.89,3947.69",
+          "victimBack": "2806.89,3947.69"
+        },
+        {
+          "time": "62358.00",
+          "type": "crossing",
+          "lane": ":4492974853_1_0",
+          "pos": "1.19",
+          "collider": "d0_bus_40",
+          "victim": "walking_2028",
+          "colliderType": "bus",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "8.12",
+          "victimSpeed": "1.46",
+          "colliderFront": "2805.58,3953.65",
+          "colliderBack": "2805.95,3941.67",
+          "victimFront": "2805.95,3947.06",
+          "victimBack": "2805.95,3947.06"
+        }
+      ],
+      "missing_people_count": 3459,
+      "missing_people": null,
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24245.0,
+          "departure": 24248.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24421.0,
+          "departure": 24427.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "bf94a9f9fbd50aa68d837cae613cdee9580b6e7d024d0c321529fe731c8e9429",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "d563569436fbfd3df532c2cdf24e5154c4a3bb3b8b85afa918df7c7b143005bf",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "56f7ea8860d6a51fe7a77c44a9780c99322d19b7b7f73402e77877ceb497b928",
+        "trips.xml": "85d565cef9eb7cd3f434ba692d8d975f8b7d3b411210ab62deb651352d0db36d",
+        "collisions.xml": "2747e81210ac3a65a990d9fb693be09fae70b315a872803b4bcc71cae342c882"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 903.1997389999997,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": true,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "mapped-package-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3018,
+        "requested_people": 9185,
+        "completed_people": 5745,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4274,
+        "collision_records": 0
+      },
+      "execution_end": 64947.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 16.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 108,
+          "on_time": 108,
+          "late": 0,
+          "max_lateness_seconds": 10.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 298,
+          "on_time": 298,
+          "late": 0,
+          "max_lateness_seconds": 19.0
+        }
+      },
+      "origins_on_time": 96,
+      "terminals_on_time": 88,
+      "late": 0,
+      "early": 0,
+      "missing": 208,
+      "strict_late": 9,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 520.0307062436028,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 3440,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "74aff1b499153edf5e593e7aeda6a412f54926a7064abcca8297705722a0bc55",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "52513fe75d4b92694170c1281192524ec1353349c65037c348bfeef76f942887",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "718a39018548f84116147af74d3915db83638db59de196fc514ebd9b1894180c",
+        "trips.xml": "0a8fc21fc95ef04437dae3931a4a3e028bb7c30037fd216065c952f63d08324b",
+        "collisions.xml": "c2e6a665f9ef53636499b9951f16969b2a0c12f546cd38aea7a14a9d4b8d5322"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 903.5644039159997,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": true,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "mapped-package-s41",
+      "seed": 41,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3017,
+        "requested_people": 9271,
+        "completed_people": 5821,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4274,
+        "collision_records": 0
+      },
+      "execution_end": 64956.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 108,
+          "on_time": 108,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 298,
+          "on_time": 298,
+          "late": 0,
+          "max_lateness_seconds": 51.0
+        }
+      },
+      "origins_on_time": 96,
+      "terminals_on_time": 88,
+      "late": 0,
+      "early": 0,
+      "missing": 208,
+      "strict_late": 3,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 518.2976109215017,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 3450,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "294b552b6f00a6f6cdf4f14bc457484950850756fdea679a76199cc8705e8961",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "06d9b6e978093540b502219abbda77faf97cd564c262f16c37d7a627fad76525",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "4d4f34d2c4ebf9c8d306231ec39d33b2eb78f6d45f37e7fc6150f9b6b1166ee9",
+        "trips.xml": "97107600d6f4dfc0c10cfce63790795549f542e92823bd4f5709c8d47686c9f5",
+        "collisions.xml": "e98ebffc7e11916da57a3c1e8c0a9480842687d250d129eba69ecc4cc107b9ff"
+      },
+      "parent": "v18-lookahead400-combined-s41",
+      "wall_seconds": 903.6073304169986,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": true,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "mapped-package-s53",
+      "seed": 53,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 2947,
+        "requested_people": 9258,
+        "completed_people": 5789,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4167,
+        "collision_records": 0
+      },
+      "execution_end": 64179.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 43.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 95,
+          "on_time": 95,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 298,
+          "on_time": 295,
+          "late": 3,
+          "max_lateness_seconds": 92.0
+        }
+      },
+      "origins_on_time": 94,
+      "terminals_on_time": 84,
+      "late": 3,
+      "early": 0,
+      "missing": 222,
+      "strict_late": 12,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 533.8679245283018,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 3469,
+      "missing_people": null,
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24250.0,
+          "departure": 24252.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_0BLRB",
+          "scheduled": 24360,
+          "arrival": 24428.0,
+          "departure": 24432.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        },
+        {
+          "trip": "d0_bus_0",
+          "stop": "d0_ERM4",
+          "scheduled": 21000,
+          "arrival": 21091.0,
+          "departure": 21092.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "8fff580a6c54ba639c4a6e92fbe71e89b43acc048052c8a15ac84f81a4ce2143",
+        "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+        "routes.rou.xml": "5b8e99dde81ad0d38631bd8cc7720572c94314b9fa8b41b3638b79607dfe738c",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "16d970eb9ac915cb8451e07867a2e9f68bf2fc17adc2ec5dc8c209eb7091c000",
+        "trips.xml": "fb49cb1dadc4e71ec1591ce0b67087deff073e9e7e709d8b41f48e2cc6260a4d",
+        "collisions.xml": "0a895092bb0c01ebdf4dac4f6e895b6b8a1587cc1947a1d7fe054579f6d34b85"
+      },
+      "parent": "v18-lookahead400-combined-s53",
+      "wall_seconds": 903.1960531670011,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": true,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "package-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3360,
+        "requested_people": 9214,
+        "completed_people": 6313,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4767,
+        "collision_records": 0
+      },
+      "execution_end": 68841.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 16.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 2.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 302,
+          "on_time": 302,
+          "late": 0,
+          "max_lateness_seconds": 58.0
+        }
+      },
+      "origins_on_time": 106,
+      "terminals_on_time": 99,
+      "late": 0,
+      "early": 0,
+      "missing": 148,
+      "strict_late": 10,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 525.3563324133702,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 2901,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "6447ab62cdfc3fe6350f6a50d059b17ed2a2314319b0bce2cf9a353e4c15b127",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "d563569436fbfd3df532c2cdf24e5154c4a3bb3b8b85afa918df7c7b143005bf",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "f50a887502b90f7f71f682d1347b3a317c1210952d0857ba62bedcd9171e5b38",
+        "trips.xml": "23c81a0bd1861134f5351ef27f4745f978432712dd6d5b299ff959128ec117ad",
+        "collisions.xml": "baa200e098fd210c9ac73152d7752b7c2694f634c01b3962d677980f9fadadbe"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 907.019825583,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "package-s29",
+      "seed": 29,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3364,
+        "requested_people": 9185,
+        "completed_people": 6285,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4769,
+        "collision_records": 1
+      },
+      "execution_end": 68875.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 35.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 7.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 302,
+          "on_time": 302,
+          "late": 0,
+          "max_lateness_seconds": 18.0
+        }
+      },
+      "origins_on_time": 106,
+      "terminals_on_time": 99,
+      "late": 0,
+      "early": 0,
+      "missing": 148,
+      "strict_late": 7,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 517.0349157733538,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "39572.00",
+          "type": "crossing",
+          "lane": ":269567440_1_0",
+          "pos": "1.64",
+          "collider": "through_10_561",
+          "victim": "walking_834",
+          "colliderType": "through",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "0.03",
+          "victimSpeed": "1.31",
+          "colliderFront": "2889.50,4366.32",
+          "colliderBack": "2887.80,4361.62",
+          "victimFront": "2889.52,4366.44",
+          "victimBack": "2889.52,4366.44"
+        }
+      ],
+      "missing_people_count": 2900,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "318592ec26d2cfc333bee61312e080c4d860ef07d569a936f1989405b0a13405",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "52513fe75d4b92694170c1281192524ec1353349c65037c348bfeef76f942887",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "938aa5a6dc5018cb9804697bb2813a667599f346910b900d0cbe2a0fa6a9d34b",
+        "trips.xml": "8f9b7dbfc2858a1b24f3da18f9f3b86138c22fc2554ce1e90ec8abf8a58c027e",
+        "collisions.xml": "cbe1bc2e1ff140ed4a9b749f9fa9af6b7748e7820fffeb0bfaee4ca4b8fffc58"
+      },
+      "parent": "v18-lookahead400-combined-s29",
+      "wall_seconds": 906.619452166,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "package-s41",
+      "seed": 41,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3408,
+        "requested_people": 9271,
+        "completed_people": 6442,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4841,
+        "collision_records": 1
+      },
+      "execution_end": 69593.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 21.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 313,
+          "on_time": 313,
+          "late": 0,
+          "max_lateness_seconds": 50.0
+        }
+      },
+      "origins_on_time": 106,
+      "terminals_on_time": 100,
+      "late": 0,
+      "early": 0,
+      "missing": 139,
+      "strict_late": 8,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 521.0208648321742,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "54937.00",
+          "type": "crossing",
+          "lane": ":9193106511_0_0",
+          "pos": "2.35",
+          "collider": "crossing_15_109",
+          "victim": "walking_3081",
+          "colliderType": "crossing",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "7.52",
+          "victimSpeed": "1.22",
+          "colliderFront": "592.38,-251.13",
+          "colliderBack": "587.54,-249.42",
+          "victimFront": "590.47,-249.71",
+          "victimBack": "590.47,-249.71"
+        }
+      ],
+      "missing_people_count": 2829,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "e96ab3b6085a91dea21bdd0cfa495c0587ff0c76582695cc991b9a5e3f420dab",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "06d9b6e978093540b502219abbda77faf97cd564c262f16c37d7a627fad76525",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "3e20532305cf9c1780e78bcb6d3b76e23626edc91f1ce84ba65bd07d527e1b9b",
+        "trips.xml": "c5aa5cd9d4de780646f0f60be9b82710db1f7b0871408fd86573a1b310271999",
+        "collisions.xml": "31e12776cbb064eba2b1cb5fc1ce3e9e824234ab1a222a5956230a0862df4ce7"
+      },
+      "parent": "v18-lookahead400-combined-s41",
+      "wall_seconds": 906.2274377909998,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "package-s53",
+      "seed": 53,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3297,
+        "requested_people": 9258,
+        "completed_people": 6316,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 4692,
+        "collision_records": 0
+      },
+      "execution_end": 68271.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 14.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 161,
+          "on_time": 161,
+          "late": 0,
+          "max_lateness_seconds": 4.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 298,
+          "on_time": 297,
+          "late": 1,
+          "max_lateness_seconds": 89.0
+        }
+      },
+      "origins_on_time": 105,
+      "terminals_on_time": 97,
+      "late": 1,
+      "early": 0,
+      "missing": 156,
+      "strict_late": 11,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 529.49875,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 2942,
+      "missing_people": null,
+      "late_events": [
+        {
+          "trip": "d0_bus_0",
+          "stop": "d0_ERM4",
+          "scheduled": 21000,
+          "arrival": 21088.0,
+          "departure": 21089.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "b9be58b4add45d3811b43caaed4225a8b21b3a59b6f66d9e91efce8609c9c762",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "5b8e99dde81ad0d38631bd8cc7720572c94314b9fa8b41b3638b79607dfe738c",
+        "additional.add.xml": "01c95829d231f20cf1665330f5777e9563f7ff1071485c6f7c30ba3ea5d09e29"
+      },
+      "outputs": {
+        "stops.xml": "93ef9d0715237e4dee598ad8cf4cca53f5dcfec50e727284824900541c4af7bc",
+        "trips.xml": "9d21bda5841b0b16a93af26bfc079465a3cc6faf0eceb0f26bbd8b24690d93c1",
+        "collisions.xml": "bb6e0aa93a8c09bc260f757947c73488f7139f8b833a7e2f51353852eeca6714"
+      },
+      "parent": "v18-lookahead400-combined-s53",
+      "wall_seconds": 907.314706000001,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": "package",
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "shorter-s41",
+      "seed": 41,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 4016,
+        "requested_people": 9271,
+        "completed_people": 8223,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 5773,
+        "collision_records": 0
+      },
+      "execution_end": 83347.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 6.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 19.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 419,
+          "on_time": 419,
+          "late": 0,
+          "max_lateness_seconds": 55.0
+        }
+      },
+      "origins_on_time": 122,
+      "terminals_on_time": 120,
+      "late": 0,
+      "early": 0,
+      "missing": 33,
+      "strict_late": 15,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 517.0120667522465,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 1048,
+      "missing_people": null,
+      "late_events": [],
+      "source": {
+        "execution_sha256": "761195c02765ec5632eea347a9e365d4683a54f85efbf2ec2b7aba3748d881b6",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "96a27d9b3107cd47362e488a8ee191b242ac26f44e0b0b3cf2a1273989768d87",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "2fa7f6158e96af02aead80f878a540764b856c01d4e0aab6d40eaeba2e7540c1",
+        "trips.xml": "11b50139903dcceaf46b67e616a80ffe18cb08c38c479fc00fb76b2477369acb",
+        "collisions.xml": "2fd7971b1638545b3e8fc51034fe19964f4bd46306be969292508e950ead5dd5"
+      },
+      "parent": "v18-lookahead400-combined-s41",
+      "wall_seconds": 905.3151213340025,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 20,
+        "priority_detection_distance": 300,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "shorter-s53",
+      "seed": 53,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": true,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4235,
+        "completed_vehicles": 3969,
+        "requested_people": 9258,
+        "completed_people": 8125,
+        "planned_served_calls": 6080,
+        "recorded_served_calls": 5707,
+        "collision_records": 0
+      },
+      "execution_end": 81797.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 9.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 8.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 412,
+          "on_time": 411,
+          "late": 1,
+          "max_lateness_seconds": 106.0
+        }
+      },
+      "origins_on_time": 122,
+      "terminals_on_time": 120,
+      "late": 1,
+      "early": 0,
+      "missing": 40,
+      "strict_late": 16,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 530.1572245322245,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [],
+      "missing_people_count": 1133,
+      "missing_people": null,
+      "late_events": [
+        {
+          "trip": "d0_bus_0",
+          "stop": "d0_ERM4",
+          "scheduled": 21000,
+          "arrival": 21105.0,
+          "departure": 21106.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "dd047ef108b880e5ce3420c3776c744f64a74d3909c242f8a0f4ef8a02436885",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "52f610eb799cd1f1fdc65fa451a425c4619accf113d50f98053037f358b373d8",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "f9f76bd4af7f0aa793c815c212ab9b93763e3a78414d5dbdb7107d47bff53a91",
+        "trips.xml": "306dac23725ed258e73797e2f71b2df90a549d1e7395e491efb6c9b892870c67",
+        "collisions.xml": "01af35194930b4d69dd0ffb6e4e740869ce29b496e5a01e8c2b5237044726a0f"
+      },
+      "parent": "v18-lookahead400-combined-s53",
+      "wall_seconds": 905.0387059579989,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 20,
+        "priority_detection_distance": 300,
+        "supplemental_services": [
+          {
+            "id": "relief_d1_0535",
+            "template_trip": "d1_bus_1",
+            "lead_seconds": 600
+          }
+        ],
+        "followup_variant": null,
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    },
+    {
+      "id": "without-relief-s17",
+      "seed": 17,
+      "case_passes": false,
+      "gates": {
+        "full_reference_day": false,
+        "operational_timetable": false,
+        "all_served_calls": false,
+        "all_vehicle_requests": false,
+        "all_people_requests": false,
+        "no_collisions": false,
+        "normal_signal_control": true,
+        "no_unroutable_requests": true
+      },
+      "counts": {
+        "requested_vehicles": 4234,
+        "completed_vehicles": 3395,
+        "requested_people": 9214,
+        "completed_people": 6374,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 4762,
+        "collision_records": 1
+      },
+      "execution_end": 69368.0,
+      "full_service_day": false,
+      "periods": {
+        "AM": {
+          "checks": 98,
+          "evaluable": 98,
+          "on_time": 98,
+          "late": 0,
+          "max_lateness_seconds": 57.0
+        },
+        "PM": {
+          "checks": 164,
+          "evaluable": 164,
+          "on_time": 164,
+          "late": 0,
+          "max_lateness_seconds": 7.0
+        },
+        "outside": {
+          "checks": 452,
+          "evaluable": 310,
+          "on_time": 309,
+          "late": 1,
+          "max_lateness_seconds": 89.0
+        }
+      },
+      "origins_on_time": 106,
+      "terminals_on_time": 100,
+      "late": 1,
+      "early": 0,
+      "missing": 141,
+      "strict_late": 13,
+      "matched_parent_stops": false,
+      "ordinary_mean_duration_seconds": 525.3781487101669,
+      "ordinary_peak_departures": 1571,
+      "ordinary_requests_by_hour": {
+        "5": 116,
+        "6": 117,
+        "7": 302,
+        "8": 327,
+        "9": 201,
+        "10": 201,
+        "11": 211,
+        "12": 207,
+        "13": 220,
+        "14": 216,
+        "15": 207,
+        "16": 311,
+        "17": 326,
+        "18": 305,
+        "19": 206,
+        "20": 205,
+        "21": 102,
+        "22": 112,
+        "23": 107,
+        "24": 108
+      },
+      "collisions": [
+        {
+          "time": "63510.00",
+          "type": "crossing",
+          "lane": ":4422206026_1_0",
+          "pos": "0.55",
+          "collider": "taxi_17_76",
+          "victim": "walking_1694",
+          "colliderType": "taxi",
+          "victimType": "DEFAULT_PEDTYPE",
+          "colliderSpeed": "12.99",
+          "victimSpeed": "1.14",
+          "colliderFront": "3180.46,4866.63",
+          "colliderBack": "3179.07,4861.83",
+          "victimFront": "3180.99,4864.51",
+          "victimBack": "3180.99,4864.51"
+        }
+      ],
+      "missing_people_count": 2840,
+      "missing_people": null,
+      "late_events": [
+        {
+          "trip": "d1_bus_2",
+          "stop": "d1_MPL4",
+          "scheduled": 24180,
+          "arrival": 24266.0,
+          "departure": 24269.0,
+          "missing": false,
+          "late": true,
+          "early": false
+        }
+      ],
+      "source": {
+        "execution_sha256": "34eb4d8743cc72340d1c5d136446f829284ca84da82895117f9c2c4bad4123d4",
+        "network_sha256": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c"
+      },
+      "inputs": {
+        "network.net.xml": "e53c32aeac787e051a105da37dd25a30f1379864fa11f80d44cf16f6b522ad59",
+        "routes.rou.xml": "105e038e789da11de1991734424c396d2bc34b104dd5fc0d7ee8120daf63d36a",
+        "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4"
+      },
+      "outputs": {
+        "stops.xml": "329e109558dad3671f9ddbe86352073e351ba8cbad93f00e59f58ca7b3272e35",
+        "trips.xml": "a669bdfcf73bac86305e88ba57afe4d2bef2a6fceee56d0342bde686a8d9d80b",
+        "collisions.xml": "a25af2edee437ba7e4a33a0608a1828dacae4a98efb936047265cabef87d511a"
+      },
+      "parent": "v18-lookahead400-combined-s17",
+      "wall_seconds": 906.962907707999,
+      "stop_reason": "native_wall_budget",
+      "config": {
+        "traffic": "busy",
+        "demand_fraction": 0.1,
+        "boarding": 0.6,
+        "signal_priority": true,
+        "early_green": true,
+        "extension_limit": 30,
+        "priority_detection_distance": 400,
+        "supplemental_services": [],
+        "followup_variant": "without-relief",
+        "corrected_zebra_priority": null,
+        "rerouting": true
+      }
+    }
+  ],
+  "focused_regressions": {
+    "areosa": {
+      "before": {
+        "offsets": 41,
+        "both_completed": 41,
+        "colliding_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "after": {
+        "offsets": 41,
+        "both_completed": 41,
+        "colliding_offsets": []
+      }
+    },
+    "zebra": {
+      "north": {
+        "control": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": []
+        },
+        "corrected": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -5,
+            -4,
+            -3
+          ]
+        },
+        "corrected-slow": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -5,
+            -4,
+            -3
+          ]
+        },
+        "corrected-fine-step": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -6,
+            -5,
+            -4
+          ]
+        },
+        "c0": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -5,
+            -4,
+            -3
+          ]
+        },
+        "c1": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -4,
+            -3
+          ]
+        }
+      },
+      "south": {
+        "control": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": []
+        },
+        "corrected": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -3,
+            -2,
+            -1
+          ]
+        },
+        "corrected-slow": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -2,
+            -1,
+            0
+          ]
+        },
+        "corrected-fine-step": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -4,
+            -3,
+            -2
+          ]
+        },
+        "c0": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -3,
+            -2,
+            -1
+          ]
+        },
+        "c1": {
+          "offsets": 41,
+          "both_completed": 41,
+          "colliding_offsets": [
+            -2,
+            -1,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

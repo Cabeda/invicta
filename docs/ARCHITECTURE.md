@@ -2,6 +2,10 @@
 
 This implementation follows the three boundaries recommended in the 29 October architecture review. The browser consumes precomputed native results; SUMO remains the vehicle movement authority.
 
+## Network proposal workflow
+
+Start with the [STCP network workflow](product/network-portfolio.md) for new lines and cross-line work. `studies/stcp/` holds the dated roster, the common intervention register and compact joint-screening evidence. `prototypes/stcp_portfolio.py` is the compiler for the bilingual `/network/` page and `master-study.json`. `prototypes/joint_bus_control.py` shares reviewed stop berths and runs dated line supply on one network. The dated line-study registry below still owns the detailed replay entry points. Run `python3 prototypes/stcp_portfolio.py --line 701` for a concise status before loading raw evidence.
+
 ## Application and line registry
 
 `web/line-registry.mjs` validates registrations, selects the requested line and checks its data/reference/native identity. `web/lines.json` supplies the catalog; data loads separately from the small HTML shell. `web/proposal-page.mjs` owns the public explanation and phased delivery story. The current 701 native adapter remains under its historical path; adding a line follows `docs/product/add-a-line.md`.

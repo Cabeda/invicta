@@ -1,0 +1,19 @@
+{
+  "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+  "stations": {
+    "areosa": {
+      "into-porto": {
+        "edge": "743539878#7",
+        "lane": "743539878#7_1",
+        "position_metres": 115,
+        "top_up": true
+      },
+      "out-of-porto": {
+        "edge": "-743539878#9",
+        "lane": "-743539878#9_1",
+        "position_metres": 29,
+        "top_up": false
+      }
+    }
+  }
+}

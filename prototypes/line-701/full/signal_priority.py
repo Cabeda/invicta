@@ -12,9 +12,20 @@ from pathlib import Path
 import libsumo as simulation
 
 
+def stop_before_signal(bus, signal_distance):
+    stops = simulation.vehicle.getStops(bus, 1)
+    if not stops:
+        return False
+    stop = stops[0]
+    road = simulation.lane.getEdgeID(stop.lane)
+    lane_index = int(stop.lane.rsplit('_', 1)[1])
+    stop_distance = simulation.vehicle.getDrivingDistance(bus, road, stop.endPos, lane_index)
+    return 0 <= stop_distance < signal_distance
+
+
 def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_green=False,
                            shorten_served_pedestrian_green=False, enabled=True, observer=None, tls_filter=None,
-                           minimum_conflicting_green=15, detection_distance=120):
+                           minimum_conflicting_green=15, detection_distance=120, extension_after_stops_tls=None):
     if (isinstance(detection_distance, bool) or not isinstance(detection_distance, (int, float))
             or not math.isfinite(detection_distance) or not 20 <= detection_distance <= 500):
         raise ValueError('Bus detection distance must be between 20 and 500 metres')
@@ -24,6 +35,7 @@ def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_g
     if isinstance(minimum_conflicting_green, bool) or not math.isfinite(minimum_conflicting_green) or not 10 <= minimum_conflicting_green <= 15:
         raise ValueError('Conflicting-green floor must be between 10 and 15 seconds; phase minima still apply')
     events = []
+    deferred_extensions = 0
     phase_state = {}
     active = set()
     simulation.start(command)
@@ -37,6 +49,9 @@ def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_g
         selected_tls = None if tls_filter is None else set(tls_filter)
         if selected_tls is not None and not selected_tls.issubset(simulation.trafficlight.getIDList()):
             raise ValueError('Priority selection contains an unknown traffic-light controller')
+        stop_aware_tls = set(extension_after_stops_tls or ())
+        if not stop_aware_tls.issubset(simulation.trafficlight.getIDList()):
+            raise ValueError('Stop-aware selection contains an unknown traffic-light controller')
         pedestrian_links, pedestrian_lanes = {}, {}
         network = ET.parse(command[command.index('--net-file') + 1]).getroot()
         crossing_lanes = {l.get('id') for e in network.findall('edge')
@@ -83,6 +98,9 @@ def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_g
                 # Only extend when the bus can plausibly clear in the extension.
                 needed = now + math.ceil(distance / speed) + 2
                 if needed > now + extension_limit:
+                    continue
+                if tls in stop_aware_tls and stop_before_signal(bus, distance):
+                    deferred_extensions += 1
                     continue
                 requests[tls] = max(requests.get(tls, 0), needed)
             for tls, needed in requests.items():
@@ -147,4 +165,5 @@ def simulate_with_priority(command, bus_ids, folder, extension_limit=10, early_g
         'detection_distance_metres': detection_distance,
         'controller_profile': 'advance_detection' if detection_distance > 120 else 'local_detection',
         'minimum_conflicting_green_seconds': minimum_conflicting_green,
+        **({'extensions_deferred_for_stop': deferred_extensions} if stop_aware_tls else {}),
         'clearance_phases_preserved': True}

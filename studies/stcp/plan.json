@@ -1,0 +1,142 @@
+{
+  "schema": "invicta.stcp-plan.v1",
+  "service_date": "2026-10-28",
+  "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+  "assets": {
+    "porto:signal:177": {
+      "label": "Areosa · 177",
+      "authority": "Câmara do Porto",
+      "kind": "signal"
+    },
+    "porto:signal:121": {
+      "label": "Combatentes · 121",
+      "authority": "Câmara do Porto",
+      "kind": "signal"
+    },
+    "stcp:line:701:boarding": {
+      "label": "701 · Embarque / Boarding",
+      "authority": "STCP",
+      "kind": "boarding"
+    },
+    "stcp:stop:CRPO2": {
+      "label": "Crespo · CRPO2",
+      "authority": "STCP",
+      "kind": "stop"
+    },
+    "stcp:stop:CORI1": {
+      "label": "Coriscos · CORI1",
+      "authority": "STCP",
+      "kind": "stop"
+    }
+  },
+  "changes": {
+    "areosa-protected-turn-25s": {
+      "asset": "porto:signal:177",
+      "start": 18000,
+      "end": 99300,
+      "action": {
+        "type": "protected_turn",
+        "minimum_green_seconds": 25
+      }
+    },
+    "combatentes-701-priority": {
+      "asset": "porto:signal:121",
+      "start": 18000,
+      "end": 99300,
+      "action": {
+        "type": "bus_priority",
+        "line": "701",
+        "detector_range_metres": 400,
+        "max_extension_seconds": 30,
+        "early_green": true
+      }
+    },
+    "701-faster-boarding": {
+      "asset": "stcp:line:701:boarding",
+      "start": 18000,
+      "end": 99300,
+      "action": {
+        "type": "boarding",
+        "seconds_per_passenger": 0.6
+      }
+    },
+    "701-crespo-last-bus-hold": {
+      "asset": "stcp:stop:CRPO2",
+      "start": 18000,
+      "end": 99300,
+      "action": {
+        "type": "hold_until",
+        "line": "701",
+        "direction": "1",
+        "seconds": 88462
+      }
+    },
+    "701-coriscos-last-bus-hold": {
+      "asset": "stcp:stop:CORI1",
+      "start": 18000,
+      "end": 99300,
+      "action": {
+        "type": "hold_until",
+        "line": "701",
+        "direction": "0",
+        "seconds": 90957
+      }
+    }
+  },
+  "candidates": {
+    "701": {
+      "changes": [
+        "areosa-protected-turn-25s",
+        "combatentes-701-priority",
+        "701-faster-boarding",
+        "701-crespo-last-bus-hold",
+        "701-coriscos-last-bus-hold"
+      ],
+      "report": "../701-proposal/#traffic-data",
+      "evidence": {
+        "file": "docs/research/701-areosa-verification/results.json",
+        "sha256": "899e451d3388c4dc88a6c6aa819966dba247d4656fe78ffd7109f28e7a312e7f",
+        "changes_sha256": "355bc6dd2dd9d60cd4347ecb4bb412f6b402ef45892f294d06e87543ae1e7437",
+        "reference_date": "2026-10-28",
+        "cases": [
+          "count-capacity-targeted-single-inherited-25-s17",
+          "count-capacity-targeted-single-inherited-25-s29",
+          "count-capacity-targeted-single-inherited-25-s41",
+          "count-capacity-targeted-single-inherited-25-s53"
+        ]
+      }
+    }
+  },
+  "preparations": {
+    "702": {
+      "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+      "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+      "native_draft_sha256": "800192acb47dc844695df9891546a061ddbfba7330de3e4f7b2db407f47a1ee0",
+      "mapped_trips": 125,
+      "mapped_calls": 4593,
+      "patterns": 4,
+      "shared_with": "701",
+      "shared_road_edges": 300,
+      "shared_stops": 56,
+      "berth_review": [
+        {
+          "stop_id": "TVG4",
+          "name": "Travagem",
+          "arrival_lane": "102784845#0_1",
+          "departure_lane": "103333559#0_1",
+          "status": "provisional_terminal_split"
+        }
+      ]
+    }
+  },
+  "joint_screenings": [
+    {
+      "file": "studies/stcp/screening-imported.json",
+      "sha256": "a1129847b6e63e5315907baa78985faa5e8999806a95808b8f2b7e98b57f9594"
+    },
+    {
+      "file": "studies/stcp/screening-areosa.json",
+      "sha256": "dbc95cac06c93fbd2479160ae1f9c3f682e6cfdb018ed4db4b530f2d22078239"
+    }
+  ]
+}

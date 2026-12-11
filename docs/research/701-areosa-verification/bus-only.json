@@ -1,0 +1,325 @@
+{
+  "schema": "invicta.bus-only-evidence.v1",
+  "cases": [
+    {
+      "trial": "bus-only-single-s17",
+      "criteria": {
+        "lateness_tolerance_seconds": 60,
+        "early_departures_allowed": false,
+        "terminal_measure": "arrival",
+        "other_checkpoint_measure": "departure",
+        "scope": "project_target_not_operator_contract"
+      },
+      "gate_pass": true,
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "timetable": {
+        "planned": 127,
+        "completed": 127,
+        "on_time_starts": 127,
+        "on_time_finishes": 127,
+        "checkpoints": 714,
+        "missing_checkpoints": 0,
+        "late_checkpoints": 0,
+        "early_departures": 0,
+        "passes": true,
+        "failures": []
+      },
+      "source": {
+        "kind": "native_folder",
+        "trial": "bus-only-single-s17",
+        "available_files": [
+          "trips.xml",
+          "monitor.json",
+          "result.json",
+          "network.net.xml",
+          "routes.rou.xml",
+          "first-deadline-state.xml.gz",
+          "collisions.xml",
+          "reference.json",
+          "additional.add.xml",
+          "priority-events.json",
+          "progress.json",
+          "trace.jsonl",
+          "implementation-signal_priority.py",
+          "stops.xml",
+          "final-state.xml"
+        ],
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+        "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "execution_sha256": "b1f1d6700a66823ad6ff1fcb69e74d8f36cfb6728f5cd725da33173aa50eda6f",
+        "verified_files": {
+          "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+          "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+          "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4",
+          "reference.json": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+          "implementation-signal_priority.py": "06745a00643d844255ad4d0cb6a4bcdc8617b288cf26ed37b1d2897594fcd0bc",
+          "trips.xml": "5bb262187583451d34a6f08df2a7091ae3223e51e5dc89c6065d092217279de2",
+          "stops.xml": "058683bb3e5c2f0495bae2660cf88fd28d543ce4758584785075613a1ae988a9",
+          "collisions.xml": "5ef502e2b8ccb1988a0bc3f19fb5a7c80d37ee6505a50080b8349696a66de0a5",
+          "priority-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "monitor.json": "8bc4ebb21466232757fe6147b6027bb362fe38e6bbefbae2d3bb2a84ed865c6c",
+          "trace.jsonl": "ec9eadc00d4961734278a6576b8e0f9a8af5b60d35e7b3cf821673d1773a515f",
+          "progress.json": "69ab66f7aa561e141a5215777cde8ebb69decd78d3240316a3cdeddf2936a1c6",
+          "first-deadline-state.xml.gz": "00ac3ced9aa77dfdfaf35e88065401dca1e50d274c4172b75cb2ee9fbfd212fb",
+          "final-state.xml": "6957e3cdf127f0c80f7398b48c3d8d566d24bbc631a2c2629f980f4d7214f954"
+        }
+      }
+    },
+    {
+      "trial": "bus-only-single-s29",
+      "criteria": {
+        "lateness_tolerance_seconds": 60,
+        "early_departures_allowed": false,
+        "terminal_measure": "arrival",
+        "other_checkpoint_measure": "departure",
+        "scope": "project_target_not_operator_contract"
+      },
+      "gate_pass": true,
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "timetable": {
+        "planned": 127,
+        "completed": 127,
+        "on_time_starts": 127,
+        "on_time_finishes": 127,
+        "checkpoints": 714,
+        "missing_checkpoints": 0,
+        "late_checkpoints": 0,
+        "early_departures": 0,
+        "passes": true,
+        "failures": []
+      },
+      "source": {
+        "kind": "native_folder",
+        "trial": "bus-only-single-s29",
+        "available_files": [
+          "trips.xml",
+          "monitor.json",
+          "result.json",
+          "network.net.xml",
+          "routes.rou.xml",
+          "first-deadline-state.xml.gz",
+          "collisions.xml",
+          "reference.json",
+          "additional.add.xml",
+          "priority-events.json",
+          "progress.json",
+          "trace.jsonl",
+          "service-supply.json",
+          "implementation-signal_priority.py",
+          "stops.xml",
+          "final-state.xml"
+        ],
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+        "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "execution_sha256": "d745857a87cdf6004028ca9a8952f318c7d6ae141a6df7ac25271c07ab5b54ac",
+        "verified_files": {
+          "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+          "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+          "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4",
+          "reference.json": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+          "implementation-signal_priority.py": "ae7e3852c1ebe172bdb1d1769763b6bc3782e75595f99bef463a5205c094fbe9",
+          "service-supply.json": "4aae6657f93efa14c9395fd2cebac0deb52bb57cdb7d32259b1cb071c2c18290",
+          "trips.xml": "b37208579f1983be02e74e3cef1c34c5bbe42e5c2782b555a9b213f6db7cb08c",
+          "stops.xml": "f9fe864d7a5727ec6f68b5dfe6deb1b091e822504aaef22fe10203b0eae936d1",
+          "collisions.xml": "88fc64a9e765c3fb7b3073f266732523925eb0dfa41c0fd9740a86571310785c",
+          "priority-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "monitor.json": "636185fb94e014608efc2134429a89aacbcedda5a0fb74788f6b46160e3eab00",
+          "trace.jsonl": "48f4aa7baef93e1839ae11a6f7f312c8a223d8cd87f70df1874ca3411d1c2236",
+          "progress.json": "d2a9644d97db8da1d0611877a24556efe4967298213b7c829f5648932557dcf6",
+          "first-deadline-state.xml.gz": "c578f60e2d63984d3ae6731b5c2a2634e01dad4ded542d00072704f6fa3bf456",
+          "final-state.xml": "65c6b354d01ee843f8fc0ae3e5fbd064291ccee8aa3e399b63bb1ecb52b82a5e"
+        }
+      }
+    },
+    {
+      "trial": "bus-only-single-s41",
+      "criteria": {
+        "lateness_tolerance_seconds": 60,
+        "early_departures_allowed": false,
+        "terminal_measure": "arrival",
+        "other_checkpoint_measure": "departure",
+        "scope": "project_target_not_operator_contract"
+      },
+      "gate_pass": true,
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "timetable": {
+        "planned": 127,
+        "completed": 127,
+        "on_time_starts": 127,
+        "on_time_finishes": 127,
+        "checkpoints": 714,
+        "missing_checkpoints": 0,
+        "late_checkpoints": 0,
+        "early_departures": 0,
+        "passes": true,
+        "failures": []
+      },
+      "source": {
+        "kind": "native_folder",
+        "trial": "bus-only-single-s41",
+        "available_files": [
+          "trips.xml",
+          "monitor.json",
+          "result.json",
+          "network.net.xml",
+          "routes.rou.xml",
+          "first-deadline-state.xml.gz",
+          "collisions.xml",
+          "reference.json",
+          "additional.add.xml",
+          "priority-events.json",
+          "progress.json",
+          "trace.jsonl",
+          "service-supply.json",
+          "implementation-signal_priority.py",
+          "stops.xml",
+          "final-state.xml"
+        ],
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+        "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "execution_sha256": "bcbc2fcd73ab9d580d5fe515e966f46266d7fe77d56e0676a40b6f5512532217",
+        "verified_files": {
+          "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+          "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+          "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4",
+          "reference.json": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+          "implementation-signal_priority.py": "ae7e3852c1ebe172bdb1d1769763b6bc3782e75595f99bef463a5205c094fbe9",
+          "service-supply.json": "4aae6657f93efa14c9395fd2cebac0deb52bb57cdb7d32259b1cb071c2c18290",
+          "trips.xml": "57cb32a2dee82b8b68007e7e62ab1c934b9fb9cceae559a22e4c1cc30392c54a",
+          "stops.xml": "bf0ae9d8ec8e2d367f9944727a07dfdc35abc5bfd2d3d91934dcb6235a25ce1a",
+          "collisions.xml": "1f14e69033c2f30e371c178c9fb338f71c59b1993b30ea898c389ef805a09720",
+          "priority-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "monitor.json": "1b6f64f42bfb792b87eda1d540337c284226edcc41168545cb3f85781e86b222",
+          "trace.jsonl": "abc3d72afa599627396868c773c6adc0b1957c928d68e46381d16cbef2136b5a",
+          "progress.json": "d2a9644d97db8da1d0611877a24556efe4967298213b7c829f5648932557dcf6",
+          "first-deadline-state.xml.gz": "14dd4f147230f1d1d8815b19485e2abc0db32e1324ce987c8dee5f76c17ff117",
+          "final-state.xml": "76549ddd66c3917e9d8c161eab7913bc9a7933e183ca6a476eab325e3c1ce113"
+        }
+      }
+    },
+    {
+      "trial": "bus-only-single-s53",
+      "criteria": {
+        "lateness_tolerance_seconds": 60,
+        "early_departures_allowed": false,
+        "terminal_measure": "arrival",
+        "other_checkpoint_measure": "departure",
+        "scope": "project_target_not_operator_contract"
+      },
+      "gate_pass": true,
+      "counts": {
+        "requested_vehicles": 127,
+        "completed_vehicles": 127,
+        "requested_people": 0,
+        "completed_people": 0,
+        "planned_served_calls": 6024,
+        "recorded_served_calls": 6024,
+        "collision_records": 0
+      },
+      "timetable": {
+        "planned": 127,
+        "completed": 127,
+        "on_time_starts": 127,
+        "on_time_finishes": 127,
+        "checkpoints": 714,
+        "missing_checkpoints": 0,
+        "late_checkpoints": 0,
+        "early_departures": 0,
+        "passes": true,
+        "failures": []
+      },
+      "source": {
+        "kind": "native_folder",
+        "trial": "bus-only-single-s53",
+        "available_files": [
+          "trips.xml",
+          "monitor.json",
+          "result.json",
+          "network.net.xml",
+          "routes.rou.xml",
+          "first-deadline-state.xml.gz",
+          "collisions.xml",
+          "reference.json",
+          "additional.add.xml",
+          "priority-events.json",
+          "progress.json",
+          "trace.jsonl",
+          "service-supply.json",
+          "implementation-signal_priority.py",
+          "stops.xml",
+          "final-state.xml"
+        ],
+        "reference_sha256": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+        "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "execution_sha256": "576de82bb84c8502111c74605f4019a714603c66a73b443bcc5da3c895ef3369",
+        "verified_files": {
+          "network.net.xml": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+          "routes.rou.xml": "cd514484c4a316ec1893350b63c25236b742be75085485f2caadd1fc47501585",
+          "additional.add.xml": "bcf0bb44e49eff65bd2bc3c544ae8373f7e2e7977d30b4fcd2df8e5ffbaaedd4",
+          "reference.json": "a67150302541ae8fea8e76e57021d8135bfd51620c376ec48d1e7ba4a6b0b65c",
+          "implementation-signal_priority.py": "ae7e3852c1ebe172bdb1d1769763b6bc3782e75595f99bef463a5205c094fbe9",
+          "service-supply.json": "4aae6657f93efa14c9395fd2cebac0deb52bb57cdb7d32259b1cb071c2c18290",
+          "trips.xml": "7af4bf7c45737f6077dc639986bc49efa58c799e96596113b8a87f609f599c54",
+          "stops.xml": "a6c971da7f6028c2e6b6f2409d98b9189ed6403206572351209fcef56096162c",
+          "collisions.xml": "7d98d26f883d2ed29388be0143ca969aba5b3f0676fd38f6cdeed6109d42867c",
+          "priority-events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "monitor.json": "f6ae61a7b81b697489f2b0296030609120217dd80e8dae54871def5b18b21b03",
+          "trace.jsonl": "58a0639dbf1f94586cdc79f77dc08d45d895e833c7d71f9c9e8182487224ab00",
+          "progress.json": "69ab66f7aa561e141a5215777cde8ebb69decd78d3240316a3cdeddf2936a1c6",
+          "first-deadline-state.xml.gz": "2974f7b05900f8ac7f271b31b7f2393e4d146b56215e7ee9a0d6d947b3e17b62",
+          "final-state.xml": "4c8367388418a2738cba3d32593fcd71177934bd4dd1ea8052d3e11bf01ef807"
+        }
+      }
+    }
+  ],
+  "crossing_route_checks": {
+    "north-forward": {
+      "completed": true,
+      "crossings": [
+        ":4422206026_c1"
+      ]
+    },
+    "north-reverse": {
+      "completed": true,
+      "crossings": [
+        ":4422206026_c1"
+      ]
+    },
+    "south-forward": {
+      "completed": true,
+      "crossings": [
+        ":4492974853_c0"
+      ]
+    },
+    "south-reverse": {
+      "completed": true,
+      "crossings": [
+        ":4492974853_c0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "line_id": "500",
+    "service_date": "2026-07-08",
+    "timezone": "Europe/Lisbon",
+    "feed_sha256": "6ddece36561efb1677a968e47b7f7a260dc149ac81d5bcc70462103fcf333838",
+    "bounds_lon_lat": [
+      -8.69636,
+      41.14051,
+      -8.61032,
+      41.18818
+    ],
+    "trips": 141,
+    "patterns": 2,
+    "stops": 66,
+    "calls": 4724,
+    "coverage_on_existing_701_map": {
+      "uncovered_stops": 65,
+      "uncovered_shape_points": 795,
+      "passes": false,
+      "radius_metres": 55
+    }
+  },
+  {
+    "line_id": "601",
+    "service_date": "2026-07-08",
+    "timezone": "Europe/Lisbon",
+    "feed_sha256": "6ddece36561efb1677a968e47b7f7a260dc149ac81d5bcc70462103fcf333838",
+    "bounds_lon_lat": [
+      -8.69693,
+      41.14482,
+      -8.61513,
+      41.23978
+    ],
+    "trips": 70,
+    "patterns": 4,
+    "stops": 66,
+    "calls": 2330,
+    "coverage_on_existing_701_map": {
+      "uncovered_stops": 66,
+      "uncovered_shape_points": 2723,
+      "passes": false,
+      "radius_metres": 55
+    }
+  },
+  {
+    "line_id": "701",
+    "service_date": "2026-07-08",
+    "timezone": "Europe/Lisbon",
+    "feed_sha256": "6ddece36561efb1677a968e47b7f7a260dc149ac81d5bcc70462103fcf333838",
+    "bounds_lon_lat": [
+      -8.6074,
+      41.15096,
+      -8.512667,
+      41.245773
+    ],
+    "trips": 124,
+    "patterns": 5,
+    "stops": 105,
+    "calls": 5677
+  },
+  {
+    "line_id": "702",
+    "service_date": "2026-07-08",
+    "timezone": "Europe/Lisbon",
+    "feed_sha256": "6ddece36561efb1677a968e47b7f7a260dc149ac81d5bcc70462103fcf333838",
+    "bounds_lon_lat": [
+      -8.6074,
+      41.15096,
+      -8.5527,
+      41.22823
+    ],
+    "trips": 122,
+    "patterns": 4,
+    "stops": 71,
+    "calls": 4362,
+    "coverage_on_existing_701_map": {
+      "uncovered_stops": 0,
+      "uncovered_shape_points": 0,
+      "passes": true,
+      "radius_metres": 55
+    },
+    "native_map_draft": {
+      "network_sha256": "392853198acd9f79c3d7d0c7610b4c081b05e600d1de25c7434321971ab976ef",
+      "geometry_status": "requires_road_and_berth_review",
+      "trip_count": 122,
+      "served_calls": 4362
+    }
+  }
+]

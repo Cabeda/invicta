@@ -1,0 +1,19 @@
+{
+  "status": "simulation-pilot-candidate",
+  "summary": {
+    "en": "Prepare a timing-only pilot at Areosa. A 25-second protected green passed all 210 timetable checks in the two count hours and 523 of 524 in the wider commute windows across two runs. Turning counts, crossing safety and full-day punctuality still need verification.",
+    "pt": "Preparar um piloto de tempos semafóricos na Areosa. Um verde protegido de 25 segundos cumpriu as 210 verificações nas duas horas com contagens e 523 de 524 nos períodos de ponta alargados, ao longo de duas execuções. Falta confirmar as contagens por viragem, a segurança das travessias e a pontualidade ao longo do dia."
+  },
+  "from_minimum_protected_green_seconds": 13,
+  "trial_minimum_protected_green_seconds": 25,
+  "resources": {
+    "existing_signal_controllers": 1,
+    "additional_bus_workings_per_day": 0,
+    "new_lane_metres": 0,
+    "boarding_changes": 0
+  },
+  "field_conditions": [
+    "Verify the current controller programme, turn counts, stopping geometry and pedestrian clearance.",
+    "Confirm timetable, traffic and passenger outcomes on a separate validation day."
+  ]
+}

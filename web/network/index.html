@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invicta · Rede STCP</title>
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <header><a href=".." class="brand">INVICTA</a><label><span id="language-label">Idioma</span>
+    <select id="language"><option value="pt">PT</option><option value="en">EN</option></select></label></header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Propostas para a rede STCP</h1>
+      <p class="lead" id="description">Horários, propostas por linha e alterações que precisam de funcionar em conjunto.</p>
+      <p id="status" role="status">A carregar a rede…</p>
+      <a id="jump-master" href="#master-title">Ver a simulação conjunta</a>
+    </section>
+    <section aria-labelledby="line-title">
+      <div class="section-head"><h2 id="line-title">Linhas de autocarro</h2>
+        <label for="search"><span id="search-label">Procurar linha ou destino</span>
+          <input id="search" type="search" autocomplete="off" placeholder="701 · Bolhão"></label></div>
+      <p id="matches" role="status"></p>
+      <div class="table-wrap"><table><thead><tr><th id="route-col" scope="col">Linha</th><th id="journey-col" scope="col">Viagens</th><th id="study-col" scope="col">Proposta</th></tr></thead><tbody id="routes"></tbody></table></div>
+    </section>
+    <section aria-labelledby="master-title">
+      <div class="section-head"><h2 id="master-title">Simulação conjunta</h2>
+        <a id="download" href="master-study.json" download>Descarregar o plano</a></div>
+      <p id="master-status"></p>
+      <ul id="screenings"></ul>
+      <ul id="changes"></ul>
+      <ul id="conflicts"></ul>
+    </section>
+  </main>
+  <footer><a id="source" href="https://dadosabertos.cm-porto.pt/dataset/horarios-paragens-e-rotas-stcp">Dados GTFS da STCP</a></footer>
+  <script type="module" src="page.mjs"></script>
+</body>
+</html>

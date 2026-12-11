@@ -1,0 +1,1569 @@
+{
+  "schema": "invicta.stcp-portfolio.v1",
+  "source": {
+    "agency": "STCP",
+    "service_date": "2026-10-28",
+    "timezone": "Europe/Lisbon",
+    "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+    "source": "https://dadosabertos.cm-porto.pt/dataset/71490e40-9e19-11f1-84ed-6abdb6d5cf34/resource/94ad1662-e033-4ccf-b63c-8806f124c3dc/download/gtfs_feed.zip"
+  },
+  "lines": [
+    {
+      "id": "ZC",
+      "names": [
+        "ESTÁDIO DO DRAGÃO - AREIAS"
+      ],
+      "route_ids": [
+        "107"
+      ],
+      "scheduled_trips": 50,
+      "status": "needs_study"
+    },
+    {
+      "id": "10M",
+      "names": [
+        "AV.ALIADOS - VILA D'ESTE"
+      ],
+      "route_ids": [
+        "10M"
+      ],
+      "scheduled_trips": 10,
+      "status": "needs_study"
+    },
+    {
+      "id": "11M",
+      "names": [
+        "HOSP. S. JOÃO - COIMBRÕES"
+      ],
+      "route_ids": [
+        "11M"
+      ],
+      "scheduled_trips": 10,
+      "status": "needs_study"
+    },
+    {
+      "id": "12M",
+      "names": [
+        "AV.ALIADOS - STO.OVÍDIO"
+      ],
+      "route_ids": [
+        "12M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "13M",
+      "names": [
+        "AV.ALIADOS - MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "13M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "1M",
+      "names": [
+        "AV.ALIADOS - MATOSINHOS (PRAIA)"
+      ],
+      "route_ids": [
+        "1M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "200",
+      "names": [
+        "BOLHÃO - CAST.QUEIJO"
+      ],
+      "route_ids": [
+        "200"
+      ],
+      "scheduled_trips": 170,
+      "status": "needs_study"
+    },
+    {
+      "id": "201",
+      "names": [
+        "ALIADOS-VISO"
+      ],
+      "route_ids": [
+        "201"
+      ],
+      "scheduled_trips": 131,
+      "status": "needs_study"
+    },
+    {
+      "id": "202",
+      "names": [
+        "ALIADOS-PASSEIO ALEGRE (VIA AV. BESSA)"
+      ],
+      "route_ids": [
+        "202"
+      ],
+      "scheduled_trips": 102,
+      "status": "needs_study"
+    },
+    {
+      "id": "203",
+      "names": [
+        "ESTÁDIO DO DRAGÃO - CASA DA MÚSICA"
+      ],
+      "route_ids": [
+        "203"
+      ],
+      "scheduled_trips": 79,
+      "status": "needs_study"
+    },
+    {
+      "id": "204",
+      "names": [
+        "HOSPITAL DE S.JOÃO - FOZ"
+      ],
+      "route_ids": [
+        "204"
+      ],
+      "scheduled_trips": 136,
+      "status": "needs_study"
+    },
+    {
+      "id": "205",
+      "names": [
+        "CAMPANHÃ-CASTELO DO QUEIJO"
+      ],
+      "route_ids": [
+        "205"
+      ],
+      "scheduled_trips": 203,
+      "status": "needs_study"
+    },
+    {
+      "id": "206",
+      "names": [
+        "CAMPANHÃ-VISO"
+      ],
+      "route_ids": [
+        "206"
+      ],
+      "scheduled_trips": 97,
+      "status": "needs_study"
+    },
+    {
+      "id": "207",
+      "names": [
+        "CAMPANHÃ-MERCADO DA FOZ"
+      ],
+      "route_ids": [
+        "207"
+      ],
+      "scheduled_trips": 130,
+      "status": "needs_study"
+    },
+    {
+      "id": "208",
+      "names": [
+        "ALIADOS-ALDOAR"
+      ],
+      "route_ids": [
+        "208"
+      ],
+      "scheduled_trips": 69,
+      "status": "needs_study"
+    },
+    {
+      "id": "209",
+      "names": [
+        "PASTELEIRA-PRELADA"
+      ],
+      "route_ids": [
+        "209"
+      ],
+      "scheduled_trips": 40,
+      "status": "needs_study"
+    },
+    {
+      "id": "2M",
+      "names": [
+        "AV.ALIADOS - HOSPITAL S. JOÃO"
+      ],
+      "route_ids": [
+        "2M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "300",
+      "names": [
+        "CIRCULAR HOSPITAL DE S.JOÃO-ALIADOS"
+      ],
+      "route_ids": [
+        "300"
+      ],
+      "scheduled_trips": 51,
+      "status": "needs_study"
+    },
+    {
+      "id": "301",
+      "names": [
+        "CIRCULAR HOSPITAL S.JOÃO-SÁ DA BANDEIRA"
+      ],
+      "route_ids": [
+        "301"
+      ],
+      "scheduled_trips": 46,
+      "status": "needs_study"
+    },
+    {
+      "id": "302",
+      "names": [
+        "CIRCULAR ALIADOS-DAMIÃO DE GOIS"
+      ],
+      "route_ids": [
+        "302"
+      ],
+      "scheduled_trips": 60,
+      "status": "needs_study"
+    },
+    {
+      "id": "303",
+      "names": [
+        "CIRCULAR PRAÇA DA LIBERDADE-CONSTITUIÇÃO"
+      ],
+      "route_ids": [
+        "303"
+      ],
+      "scheduled_trips": 64,
+      "status": "needs_study"
+    },
+    {
+      "id": "304",
+      "names": [
+        "ALIADOS-STA. LUZIA"
+      ],
+      "route_ids": [
+        "304"
+      ],
+      "scheduled_trips": 89,
+      "status": "needs_study"
+    },
+    {
+      "id": "305",
+      "names": [
+        "CORDOARIA-HOSPITAL DE S.JOÃO"
+      ],
+      "route_ids": [
+        "305"
+      ],
+      "scheduled_trips": 152,
+      "status": "needs_study"
+    },
+    {
+      "id": "3M",
+      "names": [
+        "AV.ALIADOS - AEROPORTO"
+      ],
+      "route_ids": [
+        "3M"
+      ],
+      "scheduled_trips": 16,
+      "status": "needs_study"
+    },
+    {
+      "id": "400",
+      "names": [
+        "ALIADOS-PARQUE NASCENTE"
+      ],
+      "route_ids": [
+        "400"
+      ],
+      "scheduled_trips": 125,
+      "status": "needs_study"
+    },
+    {
+      "id": "401",
+      "names": [
+        "BOLHÃO-S.ROQUE"
+      ],
+      "route_ids": [
+        "401"
+      ],
+      "scheduled_trips": 112,
+      "status": "needs_study"
+    },
+    {
+      "id": "402",
+      "names": [
+        "BOAVISTA - S.ROQUE"
+      ],
+      "route_ids": [
+        "402"
+      ],
+      "scheduled_trips": 131,
+      "status": "needs_study"
+    },
+    {
+      "id": "403",
+      "names": [
+        "BOAVISTA (CASA MÚSICA)-CAMPANHÃ"
+      ],
+      "route_ids": [
+        "403"
+      ],
+      "scheduled_trips": 42,
+      "status": "needs_study"
+    },
+    {
+      "id": "404",
+      "names": [
+        "CAMPANHÃ (TIC) - HOSP. S. JOÃO"
+      ],
+      "route_ids": [
+        "404"
+      ],
+      "scheduled_trips": 108,
+      "status": "needs_study"
+    },
+    {
+      "id": "4M",
+      "names": [
+        "AV.ALIADOS - MAIA (CÂMARA)"
+      ],
+      "route_ids": [
+        "4M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "500",
+      "names": [
+        "PRAÇA LIBERDADE-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "500"
+      ],
+      "scheduled_trips": 128,
+      "status": "needs_study"
+    },
+    {
+      "id": "501",
+      "names": [
+        "ALIADOS-MATOSINHOS (PRAIA)"
+      ],
+      "route_ids": [
+        "501"
+      ],
+      "scheduled_trips": 77,
+      "status": "needs_study"
+    },
+    {
+      "id": "502",
+      "names": [
+        "BOLHÃO-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "502"
+      ],
+      "scheduled_trips": 139,
+      "status": "needs_study"
+    },
+    {
+      "id": "503",
+      "names": [
+        "BOAVISTA (BOM SUCESSO)- GATÕES"
+      ],
+      "route_ids": [
+        "503"
+      ],
+      "scheduled_trips": 61,
+      "status": "needs_study"
+    },
+    {
+      "id": "504",
+      "names": [
+        "BOAVISTA - NORTESHOPPING"
+      ],
+      "route_ids": [
+        "504"
+      ],
+      "scheduled_trips": 91,
+      "status": "needs_study"
+    },
+    {
+      "id": "505",
+      "names": [
+        "HOSPITAL S. JOÃO-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "505"
+      ],
+      "scheduled_trips": 57,
+      "status": "needs_study"
+    },
+    {
+      "id": "506",
+      "names": [
+        "HOSPITAL S.JOÃO-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "506"
+      ],
+      "scheduled_trips": 73,
+      "status": "needs_study"
+    },
+    {
+      "id": "507",
+      "names": [
+        "CORDOARIA-MAR SHOPPING"
+      ],
+      "route_ids": [
+        "507"
+      ],
+      "scheduled_trips": 74,
+      "status": "needs_study"
+    },
+    {
+      "id": "508",
+      "names": [
+        "BOAVISTA - CABO DO MUNDO (Via MAR Shop.)"
+      ],
+      "route_ids": [
+        "508"
+      ],
+      "scheduled_trips": 98,
+      "status": "needs_study"
+    },
+    {
+      "id": "5M",
+      "names": [
+        "AV.ALIADOS - ERMESINDE (ESTAÇÃO)"
+      ],
+      "route_ids": [
+        "5M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "600",
+      "names": [
+        "ALIADOS-MAIA"
+      ],
+      "route_ids": [
+        "600"
+      ],
+      "scheduled_trips": 189,
+      "status": "needs_study"
+    },
+    {
+      "id": "601",
+      "names": [
+        "CORDOARIA-AEROPORTO (Via MAR Shopping)"
+      ],
+      "route_ids": [
+        "601"
+      ],
+      "scheduled_trips": 70,
+      "status": "needs_study"
+    },
+    {
+      "id": "602",
+      "names": [
+        "CORDOARIA-AEROPORTO (VIA PADRÃO MOREIRA)"
+      ],
+      "route_ids": [
+        "602"
+      ],
+      "scheduled_trips": 124,
+      "status": "needs_study"
+    },
+    {
+      "id": "603",
+      "names": [
+        "MARQUÊS-MAIA"
+      ],
+      "route_ids": [
+        "603"
+      ],
+      "scheduled_trips": 53,
+      "status": "needs_study"
+    },
+    {
+      "id": "604",
+      "names": [
+        "HOSPITAL S.JOÃO-AEROPORTO(VIA CRESTINS)"
+      ],
+      "route_ids": [
+        "604"
+      ],
+      "scheduled_trips": 69,
+      "status": "needs_study"
+    },
+    {
+      "id": "605",
+      "names": [
+        "MARQUÊS-MAIA (BARCA)"
+      ],
+      "route_ids": [
+        "605"
+      ],
+      "scheduled_trips": 49,
+      "status": "needs_study"
+    },
+    {
+      "id": "700",
+      "names": [
+        "BOLHÃO - CAMPO"
+      ],
+      "route_ids": [
+        "700"
+      ],
+      "scheduled_trips": 107,
+      "status": "needs_study"
+    },
+    {
+      "id": "701",
+      "names": [
+        "BOLHÃO-CODICEIRA"
+      ],
+      "route_ids": [
+        "701"
+      ],
+      "scheduled_trips": 127,
+      "status": "needs_revision",
+      "review": {
+        "runs": 4,
+        "passed": 0,
+        "reference_date": "2026-10-28",
+        "reference_trips": [
+          127
+        ],
+        "wider_peak_on_time": 1047,
+        "wider_peak_checks": 1048,
+        "late": 16,
+        "collisions": 11,
+        "unserved": 2,
+        "evidence_sha256": "899e451d3388c4dc88a6c6aa819966dba247d4656fe78ffd7109f28e7a312e7f"
+      },
+      "changes": [
+        "areosa-protected-turn-25s",
+        "combatentes-701-priority",
+        "701-faster-boarding",
+        "701-crespo-last-bus-hold",
+        "701-coriscos-last-bus-hold"
+      ],
+      "report": "../701-proposal/#traffic-data"
+    },
+    {
+      "id": "702",
+      "names": [
+        "BOLHÃO-TRAVAGEM"
+      ],
+      "route_ids": [
+        "702"
+      ],
+      "scheduled_trips": 125,
+      "status": "geometry_draft",
+      "preparation": {
+        "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+        "network_sha256": "b2ef7867baff4f60ff65a831ab62042c4594ac65779284b3ef4c297b4daf9cdf",
+        "native_draft_sha256": "800192acb47dc844695df9891546a061ddbfba7330de3e4f7b2db407f47a1ee0",
+        "mapped_trips": 125,
+        "mapped_calls": 4593,
+        "patterns": 4,
+        "shared_with": "701",
+        "shared_road_edges": 300,
+        "shared_stops": 56,
+        "berth_review": [
+          {
+            "stop_id": "TVG4",
+            "name": "Travagem",
+            "arrival_lane": "102784845#0_1",
+            "departure_lane": "103333559#0_1",
+            "status": "provisional_terminal_split"
+          }
+        ]
+      }
+    },
+    {
+      "id": "703",
+      "names": [
+        "CORDOARIA-SONHOS"
+      ],
+      "route_ids": [
+        "703"
+      ],
+      "scheduled_trips": 57,
+      "status": "needs_study"
+    },
+    {
+      "id": "704",
+      "names": [
+        "BOAVISTA - CODICEIRA"
+      ],
+      "route_ids": [
+        "704"
+      ],
+      "scheduled_trips": 108,
+      "status": "needs_study"
+    },
+    {
+      "id": "705",
+      "names": [
+        "HOSPITAL S. JOÃO-VALONGO (CONTINENTE)"
+      ],
+      "route_ids": [
+        "705"
+      ],
+      "scheduled_trips": 60,
+      "status": "needs_study"
+    },
+    {
+      "id": "706",
+      "names": [
+        "H.S.JOÃO - ERMESINDE(EST)VIA MTE PENEDO"
+      ],
+      "route_ids": [
+        "706"
+      ],
+      "scheduled_trips": 24,
+      "status": "needs_study"
+    },
+    {
+      "id": "707",
+      "names": [
+        "H.S.JOÃO-ERMESINDE(EST)VIA ARREGADAS"
+      ],
+      "route_ids": [
+        "707"
+      ],
+      "scheduled_trips": 20,
+      "status": "needs_study"
+    },
+    {
+      "id": "7M",
+      "names": [
+        "AV.ALIADOS - VALONGO"
+      ],
+      "route_ids": [
+        "7M"
+      ],
+      "scheduled_trips": 10,
+      "status": "needs_study"
+    },
+    {
+      "id": "800",
+      "names": [
+        "BOLHÃO-GONDOMAR"
+      ],
+      "route_ids": [
+        "800"
+      ],
+      "scheduled_trips": 138,
+      "status": "needs_study"
+    },
+    {
+      "id": "801",
+      "names": [
+        "CORDOARIA-S.PEDRO DA COVA"
+      ],
+      "route_ids": [
+        "801"
+      ],
+      "scheduled_trips": 111,
+      "status": "needs_study"
+    },
+    {
+      "id": "803",
+      "names": [
+        "BOAVISTA-RIO TINTO(Esc. Sec.)"
+      ],
+      "route_ids": [
+        "803"
+      ],
+      "scheduled_trips": 72,
+      "status": "needs_study"
+    },
+    {
+      "id": "804",
+      "names": [
+        "HOSPITAL S.JOÃO-S.PEDRO DA COVA"
+      ],
+      "route_ids": [
+        "804"
+      ],
+      "scheduled_trips": 101,
+      "status": "needs_study"
+    },
+    {
+      "id": "805",
+      "names": [
+        "MARQUÊS-RIO TINTO (ESTAÇÃO)"
+      ],
+      "route_ids": [
+        "805"
+      ],
+      "scheduled_trips": 64,
+      "status": "needs_study"
+    },
+    {
+      "id": "806",
+      "names": [
+        "MARQUÊS - FÂNZERES (METRO)"
+      ],
+      "route_ids": [
+        "806"
+      ],
+      "scheduled_trips": 73,
+      "status": "needs_study"
+    },
+    {
+      "id": "8M",
+      "names": [
+        "AV.ALIADOS - S.PEDRO DA COVA"
+      ],
+      "route_ids": [
+        "8M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    },
+    {
+      "id": "900",
+      "names": [
+        "CORDOARIA-FRANCELOS"
+      ],
+      "route_ids": [
+        "900"
+      ],
+      "scheduled_trips": 52,
+      "status": "needs_study"
+    },
+    {
+      "id": "901",
+      "names": [
+        "TRINDADE-VALADARES"
+      ],
+      "route_ids": [
+        "901"
+      ],
+      "scheduled_trips": 75,
+      "status": "needs_study"
+    },
+    {
+      "id": "902",
+      "names": [
+        "BOAVISTA - LAVADORES"
+      ],
+      "route_ids": [
+        "902"
+      ],
+      "scheduled_trips": 92,
+      "status": "needs_study"
+    },
+    {
+      "id": "903",
+      "names": [
+        "BOAVISTA-LABORIM"
+      ],
+      "route_ids": [
+        "903"
+      ],
+      "scheduled_trips": 142,
+      "status": "needs_study"
+    },
+    {
+      "id": "904",
+      "names": [
+        "TRINDADE-COIMBRÕES"
+      ],
+      "route_ids": [
+        "904"
+      ],
+      "scheduled_trips": 98,
+      "status": "needs_study"
+    },
+    {
+      "id": "905",
+      "names": [
+        "TRINDADE-MADALENA (C.SAÚDE)"
+      ],
+      "route_ids": [
+        "905"
+      ],
+      "scheduled_trips": 134,
+      "status": "needs_study"
+    },
+    {
+      "id": "906",
+      "names": [
+        "TRINDADE-MADALENA"
+      ],
+      "route_ids": [
+        "906"
+      ],
+      "scheduled_trips": 70,
+      "status": "needs_study"
+    },
+    {
+      "id": "907",
+      "names": [
+        "BOAVISTA-VILA D'ESTE"
+      ],
+      "route_ids": [
+        "907"
+      ],
+      "scheduled_trips": 109,
+      "status": "needs_study"
+    },
+    {
+      "id": "9M",
+      "names": [
+        "ALIADOS-GONDOMAR (VIA TIC)"
+      ],
+      "route_ids": [
+        "9M"
+      ],
+      "scheduled_trips": 11,
+      "status": "needs_study"
+    }
+  ],
+  "master": {
+    "schema": "invicta.master-study.v1",
+    "source": {
+      "agency": "STCP",
+      "service_date": "2026-10-28",
+      "timezone": "Europe/Lisbon",
+      "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+      "source": "https://dadosabertos.cm-porto.pt/dataset/71490e40-9e19-11f1-84ed-6abdb6d5cf34/resource/94ad1662-e033-4ccf-b63c-8806f124c3dc/download/gtfs_feed.zip"
+    },
+    "timetable": {
+      "max_lateness_seconds": 60,
+      "early_departures_allowed": false,
+      "holding_scope": "all_scheduled_non_terminal_calls"
+    },
+    "lines": [
+      {
+        "id": "ZC",
+        "route_ids": [
+          "107"
+        ],
+        "scheduled_trips": 50
+      },
+      {
+        "id": "10M",
+        "route_ids": [
+          "10M"
+        ],
+        "scheduled_trips": 10
+      },
+      {
+        "id": "11M",
+        "route_ids": [
+          "11M"
+        ],
+        "scheduled_trips": 10
+      },
+      {
+        "id": "12M",
+        "route_ids": [
+          "12M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "13M",
+        "route_ids": [
+          "13M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "1M",
+        "route_ids": [
+          "1M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "200",
+        "route_ids": [
+          "200"
+        ],
+        "scheduled_trips": 170
+      },
+      {
+        "id": "201",
+        "route_ids": [
+          "201"
+        ],
+        "scheduled_trips": 131
+      },
+      {
+        "id": "202",
+        "route_ids": [
+          "202"
+        ],
+        "scheduled_trips": 102
+      },
+      {
+        "id": "203",
+        "route_ids": [
+          "203"
+        ],
+        "scheduled_trips": 79
+      },
+      {
+        "id": "204",
+        "route_ids": [
+          "204"
+        ],
+        "scheduled_trips": 136
+      },
+      {
+        "id": "205",
+        "route_ids": [
+          "205"
+        ],
+        "scheduled_trips": 203
+      },
+      {
+        "id": "206",
+        "route_ids": [
+          "206"
+        ],
+        "scheduled_trips": 97
+      },
+      {
+        "id": "207",
+        "route_ids": [
+          "207"
+        ],
+        "scheduled_trips": 130
+      },
+      {
+        "id": "208",
+        "route_ids": [
+          "208"
+        ],
+        "scheduled_trips": 69
+      },
+      {
+        "id": "209",
+        "route_ids": [
+          "209"
+        ],
+        "scheduled_trips": 40
+      },
+      {
+        "id": "2M",
+        "route_ids": [
+          "2M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "300",
+        "route_ids": [
+          "300"
+        ],
+        "scheduled_trips": 51
+      },
+      {
+        "id": "301",
+        "route_ids": [
+          "301"
+        ],
+        "scheduled_trips": 46
+      },
+      {
+        "id": "302",
+        "route_ids": [
+          "302"
+        ],
+        "scheduled_trips": 60
+      },
+      {
+        "id": "303",
+        "route_ids": [
+          "303"
+        ],
+        "scheduled_trips": 64
+      },
+      {
+        "id": "304",
+        "route_ids": [
+          "304"
+        ],
+        "scheduled_trips": 89
+      },
+      {
+        "id": "305",
+        "route_ids": [
+          "305"
+        ],
+        "scheduled_trips": 152
+      },
+      {
+        "id": "3M",
+        "route_ids": [
+          "3M"
+        ],
+        "scheduled_trips": 16
+      },
+      {
+        "id": "400",
+        "route_ids": [
+          "400"
+        ],
+        "scheduled_trips": 125
+      },
+      {
+        "id": "401",
+        "route_ids": [
+          "401"
+        ],
+        "scheduled_trips": 112
+      },
+      {
+        "id": "402",
+        "route_ids": [
+          "402"
+        ],
+        "scheduled_trips": 131
+      },
+      {
+        "id": "403",
+        "route_ids": [
+          "403"
+        ],
+        "scheduled_trips": 42
+      },
+      {
+        "id": "404",
+        "route_ids": [
+          "404"
+        ],
+        "scheduled_trips": 108
+      },
+      {
+        "id": "4M",
+        "route_ids": [
+          "4M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "500",
+        "route_ids": [
+          "500"
+        ],
+        "scheduled_trips": 128
+      },
+      {
+        "id": "501",
+        "route_ids": [
+          "501"
+        ],
+        "scheduled_trips": 77
+      },
+      {
+        "id": "502",
+        "route_ids": [
+          "502"
+        ],
+        "scheduled_trips": 139
+      },
+      {
+        "id": "503",
+        "route_ids": [
+          "503"
+        ],
+        "scheduled_trips": 61
+      },
+      {
+        "id": "504",
+        "route_ids": [
+          "504"
+        ],
+        "scheduled_trips": 91
+      },
+      {
+        "id": "505",
+        "route_ids": [
+          "505"
+        ],
+        "scheduled_trips": 57
+      },
+      {
+        "id": "506",
+        "route_ids": [
+          "506"
+        ],
+        "scheduled_trips": 73
+      },
+      {
+        "id": "507",
+        "route_ids": [
+          "507"
+        ],
+        "scheduled_trips": 74
+      },
+      {
+        "id": "508",
+        "route_ids": [
+          "508"
+        ],
+        "scheduled_trips": 98
+      },
+      {
+        "id": "5M",
+        "route_ids": [
+          "5M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "600",
+        "route_ids": [
+          "600"
+        ],
+        "scheduled_trips": 189
+      },
+      {
+        "id": "601",
+        "route_ids": [
+          "601"
+        ],
+        "scheduled_trips": 70
+      },
+      {
+        "id": "602",
+        "route_ids": [
+          "602"
+        ],
+        "scheduled_trips": 124
+      },
+      {
+        "id": "603",
+        "route_ids": [
+          "603"
+        ],
+        "scheduled_trips": 53
+      },
+      {
+        "id": "604",
+        "route_ids": [
+          "604"
+        ],
+        "scheduled_trips": 69
+      },
+      {
+        "id": "605",
+        "route_ids": [
+          "605"
+        ],
+        "scheduled_trips": 49
+      },
+      {
+        "id": "700",
+        "route_ids": [
+          "700"
+        ],
+        "scheduled_trips": 107
+      },
+      {
+        "id": "701",
+        "route_ids": [
+          "701"
+        ],
+        "scheduled_trips": 127
+      },
+      {
+        "id": "702",
+        "route_ids": [
+          "702"
+        ],
+        "scheduled_trips": 125
+      },
+      {
+        "id": "703",
+        "route_ids": [
+          "703"
+        ],
+        "scheduled_trips": 57
+      },
+      {
+        "id": "704",
+        "route_ids": [
+          "704"
+        ],
+        "scheduled_trips": 108
+      },
+      {
+        "id": "705",
+        "route_ids": [
+          "705"
+        ],
+        "scheduled_trips": 60
+      },
+      {
+        "id": "706",
+        "route_ids": [
+          "706"
+        ],
+        "scheduled_trips": 24
+      },
+      {
+        "id": "707",
+        "route_ids": [
+          "707"
+        ],
+        "scheduled_trips": 20
+      },
+      {
+        "id": "7M",
+        "route_ids": [
+          "7M"
+        ],
+        "scheduled_trips": 10
+      },
+      {
+        "id": "800",
+        "route_ids": [
+          "800"
+        ],
+        "scheduled_trips": 138
+      },
+      {
+        "id": "801",
+        "route_ids": [
+          "801"
+        ],
+        "scheduled_trips": 111
+      },
+      {
+        "id": "803",
+        "route_ids": [
+          "803"
+        ],
+        "scheduled_trips": 72
+      },
+      {
+        "id": "804",
+        "route_ids": [
+          "804"
+        ],
+        "scheduled_trips": 101
+      },
+      {
+        "id": "805",
+        "route_ids": [
+          "805"
+        ],
+        "scheduled_trips": 64
+      },
+      {
+        "id": "806",
+        "route_ids": [
+          "806"
+        ],
+        "scheduled_trips": 73
+      },
+      {
+        "id": "8M",
+        "route_ids": [
+          "8M"
+        ],
+        "scheduled_trips": 11
+      },
+      {
+        "id": "900",
+        "route_ids": [
+          "900"
+        ],
+        "scheduled_trips": 52
+      },
+      {
+        "id": "901",
+        "route_ids": [
+          "901"
+        ],
+        "scheduled_trips": 75
+      },
+      {
+        "id": "902",
+        "route_ids": [
+          "902"
+        ],
+        "scheduled_trips": 92
+      },
+      {
+        "id": "903",
+        "route_ids": [
+          "903"
+        ],
+        "scheduled_trips": 142
+      },
+      {
+        "id": "904",
+        "route_ids": [
+          "904"
+        ],
+        "scheduled_trips": 98
+      },
+      {
+        "id": "905",
+        "route_ids": [
+          "905"
+        ],
+        "scheduled_trips": 134
+      },
+      {
+        "id": "906",
+        "route_ids": [
+          "906"
+        ],
+        "scheduled_trips": 70
+      },
+      {
+        "id": "907",
+        "route_ids": [
+          "907"
+        ],
+        "scheduled_trips": 109
+      },
+      {
+        "id": "9M",
+        "route_ids": [
+          "9M"
+        ],
+        "scheduled_trips": 11
+      }
+    ],
+    "changes": [
+      {
+        "asset": "stcp:stop:CORI1",
+        "start": 18000,
+        "end": 99300,
+        "action": {
+          "type": "hold_until",
+          "line": "701",
+          "direction": "0",
+          "seconds": 90957
+        },
+        "id": "701-coriscos-last-bus-hold",
+        "lines": [
+          "701"
+        ],
+        "asset_reference": {
+          "label": "Coriscos · CORI1",
+          "authority": "STCP",
+          "kind": "stop"
+        }
+      },
+      {
+        "asset": "stcp:stop:CRPO2",
+        "start": 18000,
+        "end": 99300,
+        "action": {
+          "type": "hold_until",
+          "line": "701",
+          "direction": "1",
+          "seconds": 88462
+        },
+        "id": "701-crespo-last-bus-hold",
+        "lines": [
+          "701"
+        ],
+        "asset_reference": {
+          "label": "Crespo · CRPO2",
+          "authority": "STCP",
+          "kind": "stop"
+        }
+      },
+      {
+        "asset": "stcp:line:701:boarding",
+        "start": 18000,
+        "end": 99300,
+        "action": {
+          "type": "boarding",
+          "seconds_per_passenger": 0.6
+        },
+        "id": "701-faster-boarding",
+        "lines": [
+          "701"
+        ],
+        "asset_reference": {
+          "label": "701 · Embarque / Boarding",
+          "authority": "STCP",
+          "kind": "boarding"
+        }
+      },
+      {
+        "asset": "porto:signal:177",
+        "start": 18000,
+        "end": 99300,
+        "action": {
+          "type": "protected_turn",
+          "minimum_green_seconds": 25
+        },
+        "id": "areosa-protected-turn-25s",
+        "lines": [
+          "701"
+        ],
+        "asset_reference": {
+          "label": "Areosa · 177",
+          "authority": "Câmara do Porto",
+          "kind": "signal"
+        }
+      },
+      {
+        "asset": "porto:signal:121",
+        "start": 18000,
+        "end": 99300,
+        "action": {
+          "type": "bus_priority",
+          "line": "701",
+          "detector_range_metres": 400,
+          "max_extension_seconds": 30,
+          "early_green": true
+        },
+        "id": "combatentes-701-priority",
+        "lines": [
+          "701"
+        ],
+        "asset_reference": {
+          "label": "Combatentes · 121",
+          "authority": "Câmara do Porto",
+          "kind": "signal"
+        }
+      }
+    ],
+    "conflicts": [],
+    "missing_line_evidence": [
+      "ZC",
+      "10M",
+      "11M",
+      "12M",
+      "13M",
+      "1M",
+      "200",
+      "201",
+      "202",
+      "203",
+      "204",
+      "205",
+      "206",
+      "207",
+      "208",
+      "209",
+      "2M",
+      "300",
+      "301",
+      "302",
+      "303",
+      "304",
+      "305",
+      "3M",
+      "400",
+      "401",
+      "402",
+      "403",
+      "404",
+      "4M",
+      "500",
+      "501",
+      "502",
+      "503",
+      "504",
+      "505",
+      "506",
+      "507",
+      "508",
+      "5M",
+      "600",
+      "601",
+      "602",
+      "603",
+      "604",
+      "605",
+      "700",
+      "701",
+      "702",
+      "703",
+      "704",
+      "705",
+      "706",
+      "707",
+      "7M",
+      "800",
+      "801",
+      "803",
+      "804",
+      "805",
+      "806",
+      "8M",
+      "900",
+      "901",
+      "902",
+      "903",
+      "904",
+      "905",
+      "906",
+      "907",
+      "9M"
+    ],
+    "network_sha256": null,
+    "joint_execution": null,
+    "combination_sha256": "162991c01408f188e1c9f58c90d7f1b29c079df2996f2ac581359890004eab65"
+  },
+  "joint_screenings": [
+    {
+      "lines": {
+        "701": {
+          "trips": 127,
+          "completed": 127,
+          "late_checks": 6
+        },
+        "702": {
+          "trips": 125,
+          "completed": 125,
+          "late_checks": 0
+        }
+      },
+      "collisions": 0,
+      "shared_berths": 56,
+      "unverified_terminal_splits": [
+        "TVG4"
+      ],
+      "change": null,
+      "matches_current_plan": true
+    },
+    {
+      "lines": {
+        "701": {
+          "trips": 127,
+          "completed": 127,
+          "late_checks": 5
+        },
+        "702": {
+          "trips": 125,
+          "completed": 125,
+          "late_checks": 0
+        }
+      },
+      "collisions": 0,
+      "shared_berths": 56,
+      "unverified_terminal_splits": [
+        "TVG4"
+      ],
+      "change": "areosa-protected-turn-25s",
+      "matches_current_plan": false
+    }
+  ]
+}

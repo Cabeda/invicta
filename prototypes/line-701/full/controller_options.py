@@ -13,4 +13,6 @@ def priority_options(config):
             'minimum_conflicting_green': config.get('priority_min_green', 15)}
     if 'priority_detection_distance' in config:
         options['detection_distance'] = config['priority_detection_distance']
+    if 'priority_extension_after_stops_tls' in config:
+        options['extension_after_stops_tls'] = config['priority_extension_after_stops_tls']
     return options

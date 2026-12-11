@@ -1,0 +1,14 @@
+{
+  "status": "field-data-required",
+  "summary": {
+    "en": "The first option to cost is a timing change at Areosa signal installation 177. Aerial imagery confirmed the two zebras. The all-day retest still found late buses and simulated crossing conflicts. The current signal programme and turning counts are needed before setting a pilot timing.",
+    "pt": "A primeira opção a orçamentar é um ajuste dos tempos da instalação semafórica 177, na Areosa. A fotografia aérea confirmou as duas passadeiras. Os novos testes de dia completo ainda registaram atrasos e conflitos simulados nas travessias. Falta obter o programa em vigor e as contagens por viragem antes de definir os tempos do piloto."
+  },
+  "installation": "177",
+  "resources_to_cost_first": {
+    "existing_signal_controllers": 1,
+    "additional_bus_workings_per_day": 0,
+    "new_lane_metres": 0
+  },
+  "required_evidence": ["active signal programme", "turn-by-class counts", "surveyed zebra geometry", "bus arrival, departure and dwell logs"]
+}

@@ -11,6 +11,6 @@
     "lib": ["ES2022", "DOM"],
     "skipLibCheck": true
   },
-  "include": ["web/*.mjs"],
-  "exclude": ["web/*.test.mjs"]
+  "include": ["web/**/*.mjs"],
+  "exclude": ["web/**/*.test.mjs"]
 }

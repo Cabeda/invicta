@@ -1,0 +1,5 @@
+station,direction,start,end,count,unit,source
+areosa,into-porto,07:45,08:45,520,uvle,https://mobilidade.cm-porto.pt/files/uploads/cms/PMUS%20Diagnostico.pdf#page=135
+areosa,out-of-porto,07:45,08:45,21,uvle,https://mobilidade.cm-porto.pt/files/uploads/cms/PMUS%20Diagnostico.pdf#page=135
+areosa,into-porto,17:15,18:15,399,uvle,https://mobilidade.cm-porto.pt/files/uploads/cms/PMUS%20Diagnostico.pdf#page=135
+areosa,out-of-porto,17:15,18:15,43,uvle,https://mobilidade.cm-porto.pt/files/uploads/cms/PMUS%20Diagnostico.pdf#page=135

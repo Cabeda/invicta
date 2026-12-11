@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "python3 prototypes/line-701/build_site.py",
+    "build:network": "python3 prototypes/stcp_portfolio.py",
     "check": "node scripts/check.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test web/*.test.mjs prototypes/line-701/*.test.mjs scripts/*.test.mjs",

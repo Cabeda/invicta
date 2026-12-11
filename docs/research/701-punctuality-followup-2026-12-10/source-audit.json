@@ -1,0 +1,1633 @@
+{
+  "as_of": "2026-12-10",
+  "scope": "Selected bottlenecks and a frozen route-crossing inventory.",
+  "source_sha256": {
+    "osm-additional-collisions.json": "709b7d911c7415040539f0706f0aad13fc78fac6cb69afbf1113772d89675b22",
+    "osm-codiceira.json": "14d2c10297866abdf511e067cb4a9b98d9e9fb81fa0c38f1c051708df4bd0980",
+    "osm-corridor-zebras.json": "36c72c5fa8dee7d45ad022f851a7575f4d1b1e43f056312ebf9bff9787cceb68",
+    "osm-hotspots.json": "b87a0b867d699a853bbbe2168256eb231f7a76a7458346a51add7f46277fae73",
+    "osm-nodes.json": "c6546cc4c5f7223f2300f83eebd5c85f1fc0d03ee11827fb82e092b97615faf2",
+    "osm-ways.json": "63105ef501567776c9c60e384fbea9e3b76d2b82c32f4d971d809a09dc5910f5",
+    "porto-semaforos.geojson": "c9e38e800a3ba2b1872453028e30a0d260fcbf626615561aa3d21f450b1fed14"
+  },
+  "combatentes": {
+    "current_osm_nodes": {
+      "773982493": {
+        "version": 8,
+        "coords": [
+          -8.59866,
+          41.165431
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {},
+        "current_tags": {}
+      },
+      "1387283703": {
+        "version": 4,
+        "coords": [
+          -8.5986073,
+          41.1655526
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {},
+        "current_tags": {}
+      },
+      "3897692280": {
+        "version": 3,
+        "coords": [
+          -8.5985204,
+          41.1657017
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {},
+        "current_tags": {}
+      },
+      "10894511568": {
+        "version": 4,
+        "coords": [
+          -8.5985525,
+          41.1654157
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "no"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "no"
+        }
+      },
+      "12514310097": {
+        "version": 3,
+        "coords": [
+          -8.5985262,
+          41.1655408
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing"
+        }
+      },
+      "12514310100": {
+        "version": 2,
+        "coords": [
+          -8.5984336,
+          41.1656183
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      },
+      "12514324903": {
+        "version": 1,
+        "coords": [
+          -8.5987797,
+          41.1654444
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing"
+        }
+      },
+      "12514324964": {
+        "version": 3,
+        "coords": [
+          -8.5986868,
+          41.1653691
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "crossing:island": "no",
+          "highway": "crossing"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      },
+      "12514324965": {
+        "version": 3,
+        "coords": [
+          -8.598418,
+          41.1657482
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      },
+      "12514324966": {
+        "version": 3,
+        "coords": [
+          -8.5987672,
+          41.1655865
+        ],
+        "coordinate_unchanged": true,
+        "frozen_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing"
+        },
+        "current_tags": {
+          "crossing": "traffic_signals",
+          "highway": "crossing",
+          "tactile_paving": "no",
+          "traffic_signals:vibration": "no"
+        }
+      }
+    },
+    "municipal_records_within_75_m": [
+      {
+        "id": 1522,
+        "installation": "121",
+        "distance_m": 12.991,
+        "lon": -8.598432172472792,
+        "lat": 41.165792158689925
+      },
+      {
+        "id": 1523,
+        "installation": "121",
+        "distance_m": 8.382,
+        "lon": -8.598421418583246,
+        "lat": 41.16569477972339
+      },
+      {
+        "id": 1524,
+        "installation": "121",
+        "distance_m": 15.578,
+        "lon": -8.598382940519265,
+        "lat": 41.16560288563462
+      },
+      {
+        "id": 1525,
+        "installation": "121",
+        "distance_m": 13.871,
+        "lon": -8.598482160306252,
+        "lat": 41.165575069298804
+      },
+      {
+        "id": 1527,
+        "installation": "121",
+        "distance_m": 27.124,
+        "lon": -8.598509441892787,
+        "lat": 41.16545229840247
+      },
+      {
+        "id": 1528,
+        "installation": "121",
+        "distance_m": 35.484,
+        "lon": -8.598588041439314,
+        "lat": 41.16538082672668
+      },
+      {
+        "id": 1529,
+        "installation": "121",
+        "distance_m": 17.317,
+        "lon": -8.598654928152925,
+        "lat": 41.165577565875175
+      },
+      {
+        "id": 1533,
+        "installation": "121",
+        "distance_m": 39.15,
+        "lon": -8.598811132691901,
+        "lat": 41.16542006178122
+      },
+      {
+        "id": 1535,
+        "installation": "121",
+        "distance_m": 42.19,
+        "lon": -8.598653040320194,
+        "lat": 41.16532968953444
+      },
+      {
+        "id": 2281,
+        "installation": "121",
+        "distance_m": 7.211,
+        "lon": -8.59849203963244,
+        "lat": 41.16563539265015
+      },
+      {
+        "id": 8485,
+        "installation": "121",
+        "distance_m": 21.457,
+        "lon": -8.598343773694921,
+        "lat": 41.16583560062031
+      },
+      {
+        "id": 8487,
+        "installation": "121",
+        "distance_m": 22.292,
+        "lon": -8.598771235009384,
+        "lat": 41.16562824936049
+      },
+      {
+        "id": 8488,
+        "installation": "121",
+        "distance_m": 26.736,
+        "lon": -8.598770777264388,
+        "lat": 41.165546591789244
+      },
+      {
+        "id": 8489,
+        "installation": "121",
+        "distance_m": 29.856,
+        "lon": -8.598741259526207,
+        "lat": 41.16548504132274
+      },
+      {
+        "id": 8490,
+        "installation": "121",
+        "distance_m": 21.013,
+        "lon": -8.59855925901133,
+        "lat": 41.165509369184115
+      },
+      {
+        "id": 8491,
+        "installation": "121",
+        "distance_m": 38.217,
+        "lon": -8.59877211774368,
+        "lat": 41.16540908115386
+      }
+    ],
+    "frozen_route_filtered_municipal_count": 16
+  },
+  "cod3": {
+    "type": "node",
+    "id": 6143667230,
+    "lat": 41.2445069,
+    "lon": -8.5198337,
+    "timestamp": "2024-05-30T15:51:42Z",
+    "version": 6,
+    "changeset": 152042633,
+    "user": "dmfr",
+    "uid": 15324596,
+    "tags": {
+      "bench": "no",
+      "bus": "yes",
+      "departures_board": "timetable",
+      "gtfs:stop_code": "COD3",
+      "gtfs:stop_id": "COD3",
+      "highway": "bus_stop",
+      "lit": "no",
+      "name": "Largo da Codiceira",
+      "network": "Andante",
+      "operator": "STCP",
+      "operator:wikidata": "Q366110",
+      "public_transport": "platform",
+      "ref": "COD3",
+      "shelter": "no"
+    }
+  },
+  "current_crossing_nodes": [
+    {
+      "type": "node",
+      "id": 1696370795,
+      "lat": 41.1826309,
+      "lon": -8.5827409,
+      "timestamp": "2017-01-18T17:40:50Z",
+      "version": 4,
+      "changeset": 45276278,
+      "user": "Pedro Januário",
+      "uid": 4839502
+    },
+    {
+      "type": "node",
+      "id": 4422206026,
+      "lat": 41.197014,
+      "lon": -8.5761415,
+      "timestamp": "2021-09-13T18:35:36Z",
+      "version": 2,
+      "changeset": 111160149,
+      "user": "pvt",
+      "uid": 499530,
+      "tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4492974853,
+      "lat": 41.1887771,
+      "lon": -8.5806612,
+      "timestamp": "2025-12-03T15:05:53Z",
+      "version": 4,
+      "changeset": 175450532,
+      "user": "rui228",
+      "uid": 12612838,
+      "tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12514558250,
+      "lat": 41.181277,
+      "lon": -8.5832757,
+      "timestamp": "2025-01-19T15:11:34Z",
+      "version": 1,
+      "changeset": 161528341,
+      "user": "PedroMTG13",
+      "uid": 12609629
+    },
+    {
+      "type": "node",
+      "id": 12514558251,
+      "lat": 41.1812441,
+      "lon": -8.5832087,
+      "timestamp": "2025-01-19T15:11:34Z",
+      "version": 1,
+      "changeset": 161528341,
+      "user": "PedroMTG13",
+      "uid": 12609629
+    }
+  ],
+  "current_candidate_ways": [
+    {
+      "type": "way",
+      "id": 37857253,
+      "timestamp": "2025-10-13T13:05:48Z",
+      "version": 9,
+      "changeset": 173226976,
+      "user": "rui228",
+      "uid": 12612838,
+      "tags": {
+        "highway": "residential",
+        "lanes": "1",
+        "maxlength": "10",
+        "name": "Rua Heróis da Pátria",
+        "oneway": "yes",
+        "ref": "EM 553",
+        "source": "Bing",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 482332563,
+      "timestamp": "2025-10-13T09:02:06Z",
+      "version": 13,
+      "changeset": 173215659,
+      "user": "rui228",
+      "uid": 12612838,
+      "tags": {
+        "cycleway:left": "share_busway",
+        "highway": "secondary",
+        "lane_markings": "no",
+        "name": "Rua de Costa Cabral",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "oneway:bus": "no",
+        "oneway:foot": "no",
+        "sidewalk": "both",
+        "source": "bing",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 743539878,
+      "timestamp": "2025-10-09T22:44:18Z",
+      "version": 11,
+      "changeset": 173070596,
+      "user": "Arsaeh",
+      "uid": 21374625,
+      "tags": {
+        "bicycle": "yes",
+        "busway:left": "lane",
+        "cycleway:left": "share_busway",
+        "cycleway:left:oneway": "-1",
+        "foot": "yes",
+        "highway": "secondary",
+        "lanes": "1",
+        "maxspeed": "50",
+        "name": "Rua Dom Afonso Henriques",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "oneway:psv": "no",
+        "ref": "EN 105",
+        "source": "Bing",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1082972083,
+      "timestamp": "2025-12-16T17:48:04Z",
+      "version": 4,
+      "changeset": 176017288,
+      "user": "rui228",
+      "uid": 12612838,
+      "tags": {
+        "bicycle": "yes",
+        "foot": "yes",
+        "highway": "secondary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Rua Dom Afonso Henriques",
+        "oneway": "no",
+        "ref": "EN 105",
+        "sidewalk": "both",
+        "source": "Bing",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1124001683,
+      "timestamp": "2026-09-21T16:08:38Z",
+      "version": 3,
+      "changeset": 189356664,
+      "user": "rui228",
+      "uid": 12612838,
+      "tags": {
+        "highway": "tertiary",
+        "name": "Rua Nossa Senhora do Amparo",
+        "oneway": "no",
+        "ref": "EM 606",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1536794511,
+      "timestamp": "2026-07-09T09:30:40Z",
+      "version": 1,
+      "changeset": 185395732,
+      "user": "PLima785",
+      "uid": 2816886,
+      "tags": {
+        "bicycle": "yes",
+        "foot": "yes",
+        "highway": "secondary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Rua Dom Afonso Henriques",
+        "oneway": "no",
+        "ref": "EN 105",
+        "sidewalk": "both",
+        "source": "Bing",
+        "surface": "asphalt"
+      }
+    }
+  ],
+  "corridor_native_crossings": 132,
+  "corridor_native_crossing_junctions": 69,
+  "corridor_frozen_osm_zebras": {
+    "10908566366": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "crossing:signals": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":10908566366_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":10908566366_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de Costa Cabral",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.1799197,
+        "lon": -8.5836958,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "crossing:signals": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "1188198839": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":1188198839_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2223338,
+        "lon": -8.5375263,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "1188198841": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":1188198841_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":1188198841_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2222883,
+        "lon": -8.5357077,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "11936646810": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "highway": "crossing",
+        "tactile_paving": "yes"
+      },
+      "crossings": [
+        {
+          "crossing": ":11936646810_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 1,
+        "lat": 41.2226487,
+        "lon": -8.5332658,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:island": "no",
+          "crossing:markings": "zebra",
+          "highway": "crossing",
+          "tactile_paving": "yes"
+        }
+      }
+    },
+    "13783799985": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":13783799985_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":13783799985_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Rodrigues de Freitas",
+      "current_osm": {
+        "version": 1,
+        "lat": 41.2104554,
+        "lon": -8.5624586,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:island": "no",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "13783799986": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":13783799986_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":13783799986_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Rodrigues de Freitas",
+      "current_osm": {
+        "version": 1,
+        "lat": 41.2104635,
+        "lon": -8.5621629,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:island": "no",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "1728071462": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":1728071462_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":1728071462_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 7,
+        "lat": 41.1852366,
+        "lon": -8.5817159,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "269567431": {
+      "osm_tags": {
+        "check_date:crossing": "2021-09-02",
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":269567431_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":269567431_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 7,
+        "lat": 41.1869422,
+        "lon": -8.580662,
+        "tags": {
+          "check_date:crossing": "2021-09-02",
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "269567440": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":269567440_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":269567440_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 5,
+        "lat": 41.1925388,
+        "lon": -8.5796328,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "269567443": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":269567443_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":269567443_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 6,
+        "lat": 41.1938497,
+        "lon": -8.5784123,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "269567444": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "kerb": "raised",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":269567444_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":269567444_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 6,
+        "lat": 41.1947121,
+        "lon": -8.5775722,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "kerb": "raised",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "269567460": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":269567460_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 6,
+        "lat": 41.2044099,
+        "lon": -8.5696397,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591754": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591754_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591754_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2222303,
+        "lon": -8.5407142,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591759": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591759_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591759_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.2234848,
+        "lon": -8.5326012,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591760": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591760_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591760_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.2223407,
+        "lon": -8.5379957,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591763": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591763_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591763_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.2223143,
+        "lon": -8.5388117,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591768": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591768_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591768_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2222726,
+        "lon": -8.5348982,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591782": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591782_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591782_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua de São Vicente",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.2222586,
+        "lon": -8.5400315,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "3096591783": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":3096591783_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":3096591783_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Ermesinde Sport Club",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.2215591,
+        "lon": -8.5444257,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4422206024": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "highway": "crossing",
+        "kerb": "raised",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":4422206024_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4422206024_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 6,
+        "lat": 41.1951909,
+        "lon": -8.5772421,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:island": "no",
+          "crossing:markings": "zebra",
+          "highway": "crossing",
+          "kerb": "raised",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "4422206025": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4422206025_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4422206025_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.1958931,
+        "lon": -8.576697,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4422206026": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4422206026_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4422206026_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.197014,
+        "lon": -8.5761415,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4422206027": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4422206027_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4422206027_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.1974336,
+        "lon": -8.5760133,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4422206028": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4422206028_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4422206028_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 2,
+        "lat": 41.1981108,
+        "lon": -8.5758693,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4492974845": {
+      "osm_tags": {
+        "check_date:crossing": "2021-09-02",
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":4492974845_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4492974845_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.1856668,
+        "lon": -8.5814079,
+        "tags": {
+          "check_date:crossing": "2021-09-02",
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "4492974846": {
+      "osm_tags": {
+        "check_date:crossing": "2021-09-02",
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4492974846_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4492974846_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.186071,
+        "lon": -8.5810779,
+        "tags": {
+          "check_date:crossing": "2021-09-02",
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4492974849": {
+      "osm_tags": {
+        "check_date:crossing": "2021-09-02",
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":4492974849_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4492974849_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.1882015,
+        "lon": -8.5805952,
+        "tags": {
+          "check_date:crossing": "2021-09-02",
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "4492974853": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4492974853_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4492974853_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.1887771,
+        "lon": -8.5806612,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "4492974857": {
+      "osm_tags": {
+        "check_date:crossing": "2021-09-02",
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":4492974857_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":4492974857_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom Afonso Henriques",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.1899788,
+        "lon": -8.5805026,
+        "tags": {
+          "check_date:crossing": "2021-09-02",
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing"
+        }
+      }
+    },
+    "6845383361": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":6845383361_c0",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":6845383361_c1",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Largo da Estação",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2177161,
+        "lon": -8.5536927,
+        "tags": {
+          "crossing": "zebra",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "6845383369": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "highway": "crossing",
+        "kerb": "raised",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":6845383369_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":6845383369_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Rodrigues de Freitas",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2190137,
+        "lon": -8.5540083,
+        "tags": {
+          "crossing": "zebra",
+          "highway": "crossing",
+          "kerb": "raised",
+          "tactile_paving": "no"
+        }
+      }
+    },
+    "6845383371": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "yes"
+      },
+      "crossings": [
+        {
+          "crossing": ":6845383371_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":6845383371_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Dom António Castro Meireles",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.2189314,
+        "lon": -8.5530118,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "yes"
+        }
+      }
+    },
+    "6845681100": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "highway": "crossing"
+      },
+      "crossings": [
+        {
+          "crossing": ":6845681100_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":6845681100_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Rodrigues de Freitas",
+      "current_osm": {
+        "version": 1,
+        "lat": 41.2109761,
+        "lon": -8.5607877,
+        "tags": {
+          "crossing": "zebra",
+          "highway": "crossing"
+        }
+      }
+    },
+    "6846063799": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "tactile_paving": "yes"
+      },
+      "crossings": [
+        {
+          "crossing": ":6846063799_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua Rodrigues de Freitas",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.2114992,
+        "lon": -8.5549914,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "tactile_paving": "yes"
+        }
+      }
+    },
+    "6846063811": {
+      "osm_tags": {
+        "crossing": "zebra",
+        "crossing:island": "no",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "yes"
+      },
+      "crossings": [
+        {
+          "crossing": ":6846063811_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":6846063811_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua José Joaquim Ribeiro Teles",
+      "current_osm": {
+        "version": 4,
+        "lat": 41.216404,
+        "lon": -8.5514138,
+        "tags": {
+          "crossing": "zebra",
+          "crossing:island": "no",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "yes"
+        }
+      }
+    },
+    "9193106511": {
+      "osm_tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "no"
+      },
+      "crossings": [
+        {
+          "crossing": ":9193106511_c1",
+          "signal": null,
+          "state": "m"
+        },
+        {
+          "crossing": ":9193106511_c0",
+          "signal": null,
+          "state": "m"
+        }
+      ],
+      "road": "Rua da Firmeza",
+      "current_osm": {
+        "version": 3,
+        "lat": 41.1510749,
+        "lon": -8.6072799,
+        "tags": {
+          "crossing": "uncontrolled",
+          "crossing:markings": "zebra",
+          "highway": "crossing",
+          "kerb": "lowered",
+          "tactile_paving": "no"
+        }
+      }
+    }
+  }
+}

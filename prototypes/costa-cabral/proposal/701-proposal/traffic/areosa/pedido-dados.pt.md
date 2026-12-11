@@ -1,0 +1,15 @@
+# Pedido de dados para avaliar a pontualidade da linha STCP 701
+
+À Divisão Municipal de Gestão da Mobilidade do Porto, com encaminhamento para o gestor do controlador e da EN12 quando aplicável.
+
+Estamos a avaliar alterações de baixo custo para reduzir os atrasos da linha 701. Solicitamos, em formato digital reutilizável, os seguintes dados para o cruzamento de superfície da Areosa, onde a Rua Dom Afonso Henriques e a Rua de Costa Cabral encontram a Circunvalação, junto de **41.1811717, −8.5832751**. O inventário municipal identifica a instalação semafórica **177**.
+
+1. **Contagens por movimento.** Procuramos contagens de 15 em 15 minutos, por ramo de entrada, movimento e classe de veículo, em dias úteis típicos. Interessa-nos cobrir 05:30–09:30, 16:00–19:30 e a última hora de serviço, incluindo os movimentos de autocarros e as travessias de peões. A folha original do posto 14 do PMUS, de **5 de junho de 2024**, seria também útil para confirmar a localização exata, as cinco horas observadas e as contagens por classe.
+2. **Programa semafórico.** Solicitamos as plantas dos grupos semafóricos e dos detetores, a sequência de fases, os tempos de verde e os limites de atuação, o amarelo, o vermelho integral, os tempos de travessia e limpeza pedonal, e os planos horários em vigor. Se estiverem disponíveis, pedimos registos de mudanças de fase e de pedidos de prioridade para pelo menos um dia coincidente com as contagens. Indiquem por favor a data e a versão do plano e a entidade responsável pela instalação.
+3. **Travessias.** Para os pontos **41.197014, −8.5761415** e **41.1887771, −8.5806612**, solicitamos as plantas atuais e os limites pintados, a localização dos lancis e a largura da faixa de rodagem, a distância de visibilidade, a posição de eventuais marcas de cedência ou paragem e a ligação a semáforos ou à passagem de nível, quando aplicável. O primeiro ponto situa-se em Pedrouços. O segundo atravessa o limite Maia–Gondomar. Agradecemos a indicação de qual município detém o cadastro ou gere cada travessia.
+
+Para a Câmara Municipal de Gondomar, pedimos também o relatório e os anexos disponíveis do **Estudo de Mobilidade para a Zona da Areosa**, contratado à TRENMO no âmbito do **AD 71/16**, contrato **2496811**. Interessa-nos a planta de movimentos, as matrizes de viragens e a data das observações, de modo a distinguir o levantamento original de alterações posteriores.
+
+Para a STCP, solicitamos horas anonimizadas de chegada, partida e permanência nas paragens para vários dias úteis da 701, em ambos os sentidos, e a indicação de semanas com desvios ou serviço atípico. As prioridades são a chegada a Ermesinde por volta das 05:55, o troço Areosa–Marquês nas primeiras partidas e depois das 22:00, e os últimos serviços em Crespo e Coriscos.
+
+As contagens e os registos agregados são suficientes para esta avaliação. Uma imagem individual do cruzamento ajuda a localizar os equipamentos, enquanto uma sequência horária ou um registo de eventos é necessário para aferir os tempos.

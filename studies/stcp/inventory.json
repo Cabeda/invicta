@@ -1,0 +1,722 @@
+{
+  "schema": "invicta.stcp-inventory.v1",
+  "agency": "STCP",
+  "service_date": "2026-10-28",
+  "timezone": "Europe/Lisbon",
+  "source": "https://dadosabertos.cm-porto.pt/dataset/71490e40-9e19-11f1-84ed-6abdb6d5cf34/resource/94ad1662-e033-4ccf-b63c-8806f124c3dc/download/gtfs_feed.zip",
+  "feed_sha256": "6aa1fd6c89fd2fab5de23b7e8da58051752388113a71e0b7655f92de8a565830",
+  "feed_start_date": "20261026",
+  "feed_end_date": "20261126",
+  "lines": [
+    {
+      "id": "ZC",
+      "names": [
+        "ESTÁDIO DO DRAGÃO - AREIAS"
+      ],
+      "route_ids": [
+        "107"
+      ],
+      "scheduled_trips": 50
+    },
+    {
+      "id": "10M",
+      "names": [
+        "AV.ALIADOS - VILA D'ESTE"
+      ],
+      "route_ids": [
+        "10M"
+      ],
+      "scheduled_trips": 10
+    },
+    {
+      "id": "11M",
+      "names": [
+        "HOSP. S. JOÃO - COIMBRÕES"
+      ],
+      "route_ids": [
+        "11M"
+      ],
+      "scheduled_trips": 10
+    },
+    {
+      "id": "12M",
+      "names": [
+        "AV.ALIADOS - STO.OVÍDIO"
+      ],
+      "route_ids": [
+        "12M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "13M",
+      "names": [
+        "AV.ALIADOS - MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "13M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "1M",
+      "names": [
+        "AV.ALIADOS - MATOSINHOS (PRAIA)"
+      ],
+      "route_ids": [
+        "1M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "200",
+      "names": [
+        "BOLHÃO - CAST.QUEIJO"
+      ],
+      "route_ids": [
+        "200"
+      ],
+      "scheduled_trips": 170
+    },
+    {
+      "id": "201",
+      "names": [
+        "ALIADOS-VISO"
+      ],
+      "route_ids": [
+        "201"
+      ],
+      "scheduled_trips": 131
+    },
+    {
+      "id": "202",
+      "names": [
+        "ALIADOS-PASSEIO ALEGRE (VIA AV. BESSA)"
+      ],
+      "route_ids": [
+        "202"
+      ],
+      "scheduled_trips": 102
+    },
+    {
+      "id": "203",
+      "names": [
+        "ESTÁDIO DO DRAGÃO - CASA DA MÚSICA"
+      ],
+      "route_ids": [
+        "203"
+      ],
+      "scheduled_trips": 79
+    },
+    {
+      "id": "204",
+      "names": [
+        "HOSPITAL DE S.JOÃO - FOZ"
+      ],
+      "route_ids": [
+        "204"
+      ],
+      "scheduled_trips": 136
+    },
+    {
+      "id": "205",
+      "names": [
+        "CAMPANHÃ-CASTELO DO QUEIJO"
+      ],
+      "route_ids": [
+        "205"
+      ],
+      "scheduled_trips": 203
+    },
+    {
+      "id": "206",
+      "names": [
+        "CAMPANHÃ-VISO"
+      ],
+      "route_ids": [
+        "206"
+      ],
+      "scheduled_trips": 97
+    },
+    {
+      "id": "207",
+      "names": [
+        "CAMPANHÃ-MERCADO DA FOZ"
+      ],
+      "route_ids": [
+        "207"
+      ],
+      "scheduled_trips": 130
+    },
+    {
+      "id": "208",
+      "names": [
+        "ALIADOS-ALDOAR"
+      ],
+      "route_ids": [
+        "208"
+      ],
+      "scheduled_trips": 69
+    },
+    {
+      "id": "209",
+      "names": [
+        "PASTELEIRA-PRELADA"
+      ],
+      "route_ids": [
+        "209"
+      ],
+      "scheduled_trips": 40
+    },
+    {
+      "id": "2M",
+      "names": [
+        "AV.ALIADOS - HOSPITAL S. JOÃO"
+      ],
+      "route_ids": [
+        "2M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "300",
+      "names": [
+        "CIRCULAR HOSPITAL DE S.JOÃO-ALIADOS"
+      ],
+      "route_ids": [
+        "300"
+      ],
+      "scheduled_trips": 51
+    },
+    {
+      "id": "301",
+      "names": [
+        "CIRCULAR HOSPITAL S.JOÃO-SÁ DA BANDEIRA"
+      ],
+      "route_ids": [
+        "301"
+      ],
+      "scheduled_trips": 46
+    },
+    {
+      "id": "302",
+      "names": [
+        "CIRCULAR ALIADOS-DAMIÃO DE GOIS"
+      ],
+      "route_ids": [
+        "302"
+      ],
+      "scheduled_trips": 60
+    },
+    {
+      "id": "303",
+      "names": [
+        "CIRCULAR PRAÇA DA LIBERDADE-CONSTITUIÇÃO"
+      ],
+      "route_ids": [
+        "303"
+      ],
+      "scheduled_trips": 64
+    },
+    {
+      "id": "304",
+      "names": [
+        "ALIADOS-STA. LUZIA"
+      ],
+      "route_ids": [
+        "304"
+      ],
+      "scheduled_trips": 89
+    },
+    {
+      "id": "305",
+      "names": [
+        "CORDOARIA-HOSPITAL DE S.JOÃO"
+      ],
+      "route_ids": [
+        "305"
+      ],
+      "scheduled_trips": 152
+    },
+    {
+      "id": "3M",
+      "names": [
+        "AV.ALIADOS - AEROPORTO"
+      ],
+      "route_ids": [
+        "3M"
+      ],
+      "scheduled_trips": 16
+    },
+    {
+      "id": "400",
+      "names": [
+        "ALIADOS-PARQUE NASCENTE"
+      ],
+      "route_ids": [
+        "400"
+      ],
+      "scheduled_trips": 125
+    },
+    {
+      "id": "401",
+      "names": [
+        "BOLHÃO-S.ROQUE"
+      ],
+      "route_ids": [
+        "401"
+      ],
+      "scheduled_trips": 112
+    },
+    {
+      "id": "402",
+      "names": [
+        "BOAVISTA - S.ROQUE"
+      ],
+      "route_ids": [
+        "402"
+      ],
+      "scheduled_trips": 131
+    },
+    {
+      "id": "403",
+      "names": [
+        "BOAVISTA (CASA MÚSICA)-CAMPANHÃ"
+      ],
+      "route_ids": [
+        "403"
+      ],
+      "scheduled_trips": 42
+    },
+    {
+      "id": "404",
+      "names": [
+        "CAMPANHÃ (TIC) - HOSP. S. JOÃO"
+      ],
+      "route_ids": [
+        "404"
+      ],
+      "scheduled_trips": 108
+    },
+    {
+      "id": "4M",
+      "names": [
+        "AV.ALIADOS - MAIA (CÂMARA)"
+      ],
+      "route_ids": [
+        "4M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "500",
+      "names": [
+        "PRAÇA LIBERDADE-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "500"
+      ],
+      "scheduled_trips": 128
+    },
+    {
+      "id": "501",
+      "names": [
+        "ALIADOS-MATOSINHOS (PRAIA)"
+      ],
+      "route_ids": [
+        "501"
+      ],
+      "scheduled_trips": 77
+    },
+    {
+      "id": "502",
+      "names": [
+        "BOLHÃO-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "502"
+      ],
+      "scheduled_trips": 139
+    },
+    {
+      "id": "503",
+      "names": [
+        "BOAVISTA (BOM SUCESSO)- GATÕES"
+      ],
+      "route_ids": [
+        "503"
+      ],
+      "scheduled_trips": 61
+    },
+    {
+      "id": "504",
+      "names": [
+        "BOAVISTA - NORTESHOPPING"
+      ],
+      "route_ids": [
+        "504"
+      ],
+      "scheduled_trips": 91
+    },
+    {
+      "id": "505",
+      "names": [
+        "HOSPITAL S. JOÃO-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "505"
+      ],
+      "scheduled_trips": 57
+    },
+    {
+      "id": "506",
+      "names": [
+        "HOSPITAL S.JOÃO-MATOSINHOS (MERCADO)"
+      ],
+      "route_ids": [
+        "506"
+      ],
+      "scheduled_trips": 73
+    },
+    {
+      "id": "507",
+      "names": [
+        "CORDOARIA-MAR SHOPPING"
+      ],
+      "route_ids": [
+        "507"
+      ],
+      "scheduled_trips": 74
+    },
+    {
+      "id": "508",
+      "names": [
+        "BOAVISTA - CABO DO MUNDO (Via MAR Shop.)"
+      ],
+      "route_ids": [
+        "508"
+      ],
+      "scheduled_trips": 98
+    },
+    {
+      "id": "5M",
+      "names": [
+        "AV.ALIADOS - ERMESINDE (ESTAÇÃO)"
+      ],
+      "route_ids": [
+        "5M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "600",
+      "names": [
+        "ALIADOS-MAIA"
+      ],
+      "route_ids": [
+        "600"
+      ],
+      "scheduled_trips": 189
+    },
+    {
+      "id": "601",
+      "names": [
+        "CORDOARIA-AEROPORTO (Via MAR Shopping)"
+      ],
+      "route_ids": [
+        "601"
+      ],
+      "scheduled_trips": 70
+    },
+    {
+      "id": "602",
+      "names": [
+        "CORDOARIA-AEROPORTO (VIA PADRÃO MOREIRA)"
+      ],
+      "route_ids": [
+        "602"
+      ],
+      "scheduled_trips": 124
+    },
+    {
+      "id": "603",
+      "names": [
+        "MARQUÊS-MAIA"
+      ],
+      "route_ids": [
+        "603"
+      ],
+      "scheduled_trips": 53
+    },
+    {
+      "id": "604",
+      "names": [
+        "HOSPITAL S.JOÃO-AEROPORTO(VIA CRESTINS)"
+      ],
+      "route_ids": [
+        "604"
+      ],
+      "scheduled_trips": 69
+    },
+    {
+      "id": "605",
+      "names": [
+        "MARQUÊS-MAIA (BARCA)"
+      ],
+      "route_ids": [
+        "605"
+      ],
+      "scheduled_trips": 49
+    },
+    {
+      "id": "700",
+      "names": [
+        "BOLHÃO - CAMPO"
+      ],
+      "route_ids": [
+        "700"
+      ],
+      "scheduled_trips": 107
+    },
+    {
+      "id": "701",
+      "names": [
+        "BOLHÃO-CODICEIRA"
+      ],
+      "route_ids": [
+        "701"
+      ],
+      "scheduled_trips": 127
+    },
+    {
+      "id": "702",
+      "names": [
+        "BOLHÃO-TRAVAGEM"
+      ],
+      "route_ids": [
+        "702"
+      ],
+      "scheduled_trips": 125
+    },
+    {
+      "id": "703",
+      "names": [
+        "CORDOARIA-SONHOS"
+      ],
+      "route_ids": [
+        "703"
+      ],
+      "scheduled_trips": 57
+    },
+    {
+      "id": "704",
+      "names": [
+        "BOAVISTA - CODICEIRA"
+      ],
+      "route_ids": [
+        "704"
+      ],
+      "scheduled_trips": 108
+    },
+    {
+      "id": "705",
+      "names": [
+        "HOSPITAL S. JOÃO-VALONGO (CONTINENTE)"
+      ],
+      "route_ids": [
+        "705"
+      ],
+      "scheduled_trips": 60
+    },
+    {
+      "id": "706",
+      "names": [
+        "H.S.JOÃO - ERMESINDE(EST)VIA MTE PENEDO"
+      ],
+      "route_ids": [
+        "706"
+      ],
+      "scheduled_trips": 24
+    },
+    {
+      "id": "707",
+      "names": [
+        "H.S.JOÃO-ERMESINDE(EST)VIA ARREGADAS"
+      ],
+      "route_ids": [
+        "707"
+      ],
+      "scheduled_trips": 20
+    },
+    {
+      "id": "7M",
+      "names": [
+        "AV.ALIADOS - VALONGO"
+      ],
+      "route_ids": [
+        "7M"
+      ],
+      "scheduled_trips": 10
+    },
+    {
+      "id": "800",
+      "names": [
+        "BOLHÃO-GONDOMAR"
+      ],
+      "route_ids": [
+        "800"
+      ],
+      "scheduled_trips": 138
+    },
+    {
+      "id": "801",
+      "names": [
+        "CORDOARIA-S.PEDRO DA COVA"
+      ],
+      "route_ids": [
+        "801"
+      ],
+      "scheduled_trips": 111
+    },
+    {
+      "id": "803",
+      "names": [
+        "BOAVISTA-RIO TINTO(Esc. Sec.)"
+      ],
+      "route_ids": [
+        "803"
+      ],
+      "scheduled_trips": 72
+    },
+    {
+      "id": "804",
+      "names": [
+        "HOSPITAL S.JOÃO-S.PEDRO DA COVA"
+      ],
+      "route_ids": [
+        "804"
+      ],
+      "scheduled_trips": 101
+    },
+    {
+      "id": "805",
+      "names": [
+        "MARQUÊS-RIO TINTO (ESTAÇÃO)"
+      ],
+      "route_ids": [
+        "805"
+      ],
+      "scheduled_trips": 64
+    },
+    {
+      "id": "806",
+      "names": [
+        "MARQUÊS - FÂNZERES (METRO)"
+      ],
+      "route_ids": [
+        "806"
+      ],
+      "scheduled_trips": 73
+    },
+    {
+      "id": "8M",
+      "names": [
+        "AV.ALIADOS - S.PEDRO DA COVA"
+      ],
+      "route_ids": [
+        "8M"
+      ],
+      "scheduled_trips": 11
+    },
+    {
+      "id": "900",
+      "names": [
+        "CORDOARIA-FRANCELOS"
+      ],
+      "route_ids": [
+        "900"
+      ],
+      "scheduled_trips": 52
+    },
+    {
+      "id": "901",
+      "names": [
+        "TRINDADE-VALADARES"
+      ],
+      "route_ids": [
+        "901"
+      ],
+      "scheduled_trips": 75
+    },
+    {
+      "id": "902",
+      "names": [
+        "BOAVISTA - LAVADORES"
+      ],
+      "route_ids": [
+        "902"
+      ],
+      "scheduled_trips": 92
+    },
+    {
+      "id": "903",
+      "names": [
+        "BOAVISTA-LABORIM"
+      ],
+      "route_ids": [
+        "903"
+      ],
+      "scheduled_trips": 142
+    },
+    {
+      "id": "904",
+      "names": [
+        "TRINDADE-COIMBRÕES"
+      ],
+      "route_ids": [
+        "904"
+      ],
+      "scheduled_trips": 98
+    },
+    {
+      "id": "905",
+      "names": [
+        "TRINDADE-MADALENA (C.SAÚDE)"
+      ],
+      "route_ids": [
+        "905"
+      ],
+      "scheduled_trips": 134
+    },
+    {
+      "id": "906",
+      "names": [
+        "TRINDADE-MADALENA"
+      ],
+      "route_ids": [
+        "906"
+      ],
+      "scheduled_trips": 70
+    },
+    {
+      "id": "907",
+      "names": [
+        "BOAVISTA-VILA D'ESTE"
+      ],
+      "route_ids": [
+        "907"
+      ],
+      "scheduled_trips": 109
+    },
+    {
+      "id": "9M",
+      "names": [
+        "ALIADOS-GONDOMAR (VIA TIC)"
+      ],
+      "route_ids": [
+        "9M"
+      ],
+      "scheduled_trips": 11
+    }
+  ]
+}
