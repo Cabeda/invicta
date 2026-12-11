@@ -215,3 +215,23 @@ tbody td { font-variant-numeric: tabular-nums; }
   .pair-row > span { grid-column: 2; }
   .toolbox > div { grid-template-columns: 1fr; }
 }
+
+.scores { margin: 1.8rem 0 1.2rem; }
+.scores figcaption { font: 600 clamp(1.45rem, 2.45vw, 2rem)/1.2 var(--serif); }
+table.scorecard { width: 100%; min-width: 0; margin: .85rem 0; font-variant-numeric: tabular-nums; }
+.scorecard td, .scorecard th { vertical-align: middle; text-align: right; }
+.scorecard th:first-child { text-align: left; }
+.scorecard td small { display: block; font-size: .79rem; color: var(--secondary); }
+.scorecard .cell-label { display: none; }
+.score-track { display: block; width: 5rem; height: .3rem; margin: .35rem 0 0 auto; background: var(--muted); }
+.score-track i { display: block; height: 100%; background: var(--teal); }
+@media (max-width: 720px) {
+  .scorecard thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  .scorecard, .scorecard tbody, .scorecard tr { display: block; }
+  .scorecard tr { border-top: 1px solid var(--muted); padding: .5rem 0; }
+  .scorecard th[scope="row"] { display: block; padding: .45rem 0; }
+  .scorecard td { display: flex; justify-content: space-between; gap: .75rem; padding: .15rem 0; }
+  .scorecard td, .scorecard th[scope="row"] { border: none; }
+  .scorecard .cell-label { display: inline; text-align: left; color: var(--secondary); }
+  .scorecard td small { display: inline; }
+}

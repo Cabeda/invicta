@@ -117,7 +117,7 @@ def road_context(path, expected_hash, bounds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('runs', type=Path, help='Directory containing the three archived joint runs')
+    parser.add_argument('runs', type=Path, help='Directory containing the archived joint traffic runs')
     parser.add_argument('base', type=Path, help='The exact seed-17 701 bus-only trial used by all runs')
     parser.add_argument('gtfs', type=Path, help='Pinned STCP GTFS ZIP for the service date')
     args = parser.parse_args()
@@ -163,13 +163,39 @@ def main():
     result['sources']['gtfs_sha256'] = digest(feed)
     result['stop_audit'] = {}
     audit_rows = []
-    for role, name in [('timing_points', TIMING_POINTS), ('baseline', BASELINE), ('candidate', CANDIDATE)]:
+    audited_runs = {'timing_points': TIMING_POINTS, 'baseline': BASELINE, 'candidate': CANDIDATE}
+    for name in sorted(cases):
+        if name.endswith('-traffic-s17') and name not in audited_runs.values():
+            audited_runs[name.removeprefix('all-floor-').removesuffix('-traffic-s17')] = name
+    comparison = None
+    for role, name in audited_runs.items():
         source_case = cases[name]
+        native = json.loads(read_checked(args.runs / name / 'screening.json', source_case['run_evidence_sha256']))
+        inputs = (native['background']['execution_sha256'], native['draft_sha256'], native['seed'],
+                  native['input_sha256']['network.net.xml'], native['interval_seconds'])
+        if (native['base_execution_sha256'] != base.identity['execution_sha256'] or
+                native['output_sha256']['stops.xml'] != source_case['stops_sha256'] or
+                (comparison is not None and inputs != comparison)):
+            raise ValueError(f'Inconsistent inputs for the stop comparison: {name}')
+        comparison = inputs
         stops = ET.fromstring(read_checked(args.runs / name / 'stops.xml', source_case['stops_sha256']))
         summary, rows = stop_audit(role, base.buses, schedule, [call.attrib for call in stops if call.get('type') == 'bus'])
         if summary['early_departures'] != source_case['holding_701']['premature_departures']:
             raise ValueError('Recorded early departures disagree with the original holding ledger')
-        result['stop_audit'][role] = dict(summary, id=name, stops_sha256=source_case['stops_sha256'])
+        failures = Counter()
+        for row in rows:
+            if row['on_time']:
+                continue
+            if row['visit'] in ('pass', 'unobserved'):
+                reason = 'no_stop'
+            elif row['arrival_delta_seconds'] is not None and row['arrival_delta_seconds'] < -TARGET:
+                reason = 'early_arrival'
+            elif row['arrival_delta_seconds'] is not None and row['arrival_delta_seconds'] > TARGET:
+                reason = 'late_arrival'
+            else:
+                reason = 'departure'
+            failures[reason] += 1
+        result['stop_audit'][role] = dict(summary, id=name, failures=failures, stops_sha256=source_case['stops_sha256'])
         audit_rows.extend(rows)
     spacing = spacing_screen(base.buses, schedule)
     result['spacing'] = {direction: {'total': sum(row['direction'] == direction for row in spacing),

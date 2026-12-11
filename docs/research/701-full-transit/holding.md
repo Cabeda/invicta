@@ -48,7 +48,7 @@ The [machine-readable comparison](early-holds.json) includes the 701 and corrido
 
 ## Public report figures
 
-The article compares the `old-floor-traffic-s17` timing-point-only case, the `all-floor-traffic-s17` all-stop case and the `all-floor-shared-feira-traffic-s17` waiting-space test. Its map plots the 701 timetable misses at their recorded stops and one-minute waits summed by GTFS stop code. The street context comes from major roads in the frozen OSM-based SUMO network. The downloadable CSV contains one row per timetable check and case, with seconds measured from the start of the Lisbon service day. Intermediate stops that lack a designated timetable check can still appear in the waiting layer.
+The main map compares the `all-floor-traffic-s17` all-stop case and the `all-floor-shared-feira-traffic-s17` waiting-space test. Its map plots the 701 timetable misses at their recorded stops and one-minute waits summed by GTFS stop code. The street context comes from major roads in the frozen OSM-based SUMO network. The downloadable CSV contains one row per timetable check and case, with seconds measured from the start of the Lisbon service day. Intermediate stops that lack a designated timetable check can still appear in the waiting layer.
 
 To regenerate the article data, use the archived native run folders, their matching seed-17 base and a Python environment with `pyproj`. The generator checks the downloaded run and stop hashes against the published ledger and reconciles the checkpoint totals before writing chart data and CSV.
 
@@ -62,13 +62,29 @@ To regenerate the article data, use the archived native run folders, their match
 
 ## Every scheduled stop, severity and bunching
 
-The public article keeps the 714 designated checkpoints for comparison with the earlier study and adds a separate audit of all 6,024 scheduled 701 visits in each of three traffic runs. The dated GTFS supplies arrival and departure seconds, with non-timepoints marked approximate. A call passes when the bus makes the stop available, arrives within 60 seconds of the schedule in either direction and departs between zero and 60 seconds after schedule. Departure alone applies at origins and arrival alone at terminals. An early pass-through is kept separate from a premature departure after a stop. A timed request-stop wait with recorded occupation counts as a stop opportunity. The binary outcome does not establish that the bus opened its doors or that the real operation provided a boarding opportunity.
+The public article keeps the 714 designated checkpoints for comparison with the earlier study and adds a separate audit of all 6,024 scheduled 701 visits in each of the nine seed-17 traffic runs listed above. The dated GTFS supplies arrival and departure seconds, with non-timepoints marked approximate. A call passes when the bus makes the stop available, arrives within 60 seconds of the schedule in either direction and departs between zero and 60 seconds after schedule. Departure alone applies at origins and arrival alone at terminals. An early pass-through is kept separate from a premature departure after a stop. A timed request-stop wait with recorded occupation counts as a stop opportunity. The binary outcome does not establish that the bus opened its doors or that the real operation provided a boarding opportunity.
 
 | Simulated rule | On-time visits | Early departures | Early passes | Late arrivals over 1–3 min | Over 3 and under 15 min | At least 15 min late |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Holding at designated points | 554 | 2,941 | 1,055 | 208 | 465 | 88 |
 | Holding at every scheduled stop | 4,968 | 0 | 0 | 311 | 297 | 4 |
 | Holding at every scheduled stop with Feira waiting space | 5,011 | 0 | 0 | 273 | 277 | 4 |
+
+The public scorecard uses the same denominator for all nine runs. Each count below is the number of visits passing both the availability and applicable timing tests. Gains for sites are relative to the all-stop rule with no added space. Rush hours are a subset of the day.
+
+| Rule or waiting space | Day (of 6,024) | Rush (of 2,121) | Gain, day / rush | Day misses |
+| --- | ---: | ---: | ---: | ---: |
+| Selected timing points | 554 | 135 | — | 5,470 |
+| Wait at every stop | 4,968 | 1,631 | +4,414 / +1,496 | 1,056 |
+| Shared Feira | 5,011 | 1,669 | +43 / +38 | 1,013 |
+| Shared Mercado | 4,960 | 1,637 | −8 / +6 | 1,064 |
+| Shared Marquês | 4,950 | 1,620 | −18 / −11 | 1,074 |
+| Shared Feira and Marquês | 5,012 | 1,634 | +44 / +3 | 1,012 |
+| Marquês, selected waits | 4,977 | 1,632 | +9 / +1 | 1,047 |
+| Mercado and Marquês, selected waits | 5,001 | 1,653 | +33 / +22 | 1,023 |
+| Ermesinde Estação, Coriscos and Pícua, selected waits | 5,017 | 1,665 | +49 / +34 | 1,007 |
+
+The 1,013 failed visits in the shared Feira case include 198 pass-throughs, 219 arrivals over a minute early, 554 arrivals over a minute late and 42 failures confined to departure. For mutually exclusive counts the audit assigns availability first, then arrival, then departure. A physical or timed stop remains a proxy for the opportunity to board. No tested combination meets the target. Installed costs and operating costs have not been estimated.
 
 The delay bands cover observed native arrivals at intermediate and final stops and exclude pass-throughs. Counts are visits. A trip can appear in the distribution more than once. Same-direction headways use scheduled-adjacent trips at each stop with two recorded arrivals. A headway is bunched when it is less than half the scheduled gap and near-simultaneous when it is also at most 60 seconds. In the timing-point-only run, a Marquês pair due at 13:31 and 13:51 arrived at 13:52:17 and 13:52:37. The older case also contains an extreme simulated dispatch delay at Ermesinde. These simulated extremes are unsuitable as estimates of field frequency.
 

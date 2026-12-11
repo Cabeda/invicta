@@ -4,8 +4,8 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/701-proposal/?lang=en');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('The 701 timetable should work at every stop');
-  await expect(page.locator('.lede')).toContainText('within a minute');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('What would it take to make Porto’s 701 run on time?');
+  await expect(page.locator('.lede')).toContainText('83.3%');
   await expect(page.locator('[data-stop-text]')).toContainText('33 of 63');
   await page.getByRole('button', {name: 'All-stop rule + Feira', exact: true}).click();
   await expect(page.locator('[data-stop-text]')).toContainText('28 of 63');
@@ -23,8 +23,13 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
   expect(rows.filter(row => row.startsWith('baseline,') && row.endsWith(',1'))).toHaveLength(103);
   const audit = await page.request.get('/701-proposal/stop-audit.csv');
   expect(audit.ok()).toBe(true);
-  expect((await audit.text()).trim().split('\n')).toHaveLength(18073);
-  await expect(page.getByRole('heading', {name: 'On time is yes or no'})).toBeVisible();
+  expect((await audit.text()).trim().split('\n')).toHaveLength(54217);
+  await expect(page.getByRole('heading', {name: 'What should the passenger be able to count on?'})).toBeVisible();
+  await expect(page.locator('.scores tr').last()).toContainText('+43 / +38');
+  await page.getByText('Compare the six other waiting-space arrangements').click();
+  await expect(page.getByRole('row', {name: /Ermesinde Estação, Coriscos and Pícua/})).toContainText('1,007');
+  await expect(page.locator('#verdict + p')).toContainText('None of the nine runs passed every visit');
+  await page.getByText('How late were the buses, and how often did two arrive together?').click();
   await expect(page.getByRole('heading', {name: 'Two buses arrived 20 seconds apart'})).toBeVisible();
   await expect(page.locator('#options')).toContainText('31 of 53');
   await page.getByText('Compare the waiting-space tests', {exact: true}).click();
@@ -41,7 +46,7 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
 test('Portuguese mobile layout shows the story and keeps the earlier simulator in evidence', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/701-proposal/?lang=pt');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('A linha 701 deve cumprir o horário em cada paragem');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('O que falta para a 701 chegar a horas a todas as paragens?');
   await expect(page.getByRole('img', {name: /Mapa da linha 701/})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('iframe')).toHaveCount(0);
