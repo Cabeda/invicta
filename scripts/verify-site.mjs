@@ -54,7 +54,7 @@ for(const selected of Object.values(articleData.cases)){
 }
 if(!(await readFile('web/urbanist-report.mjs')).equals(await readFile(proposal+'/urbanist-report.mjs')))throw Error('Urbanist renderer differs');
 if(!(await readFile('web/traffic-data.mjs')).equals(await readFile(proposal+'/traffic-data.mjs')))throw Error('Traffic input panel differs');
-for(const name of ['report.md','sources.md','results.json','bus-only.json','pedido-dados.pt.md','traffic-sites-single.json','traffic-sites-single-turn-sensitivity.json'])if(!(await readFile('docs/research/701-areosa-verification/'+name)).equals(await readFile(proposal+'/traffic/areosa/'+name)))throw Error('Areosa verification source differs: '+name);
+for(const name of ['report.md','sources.md','results.json','bus-only.json','pedido-dados.pt.md','traffic-sites-single.json','traffic-sites-single-turn-sensitivity.json','porto-traffic-baseline.md','porto-pmus-cordon-counts.csv','peak-traffic-sources.md'])if(!(await readFile('docs/research/701-areosa-verification/'+name)).equals(await readFile(proposal+'/traffic/areosa/'+name)))throw Error('Areosa verification source differs: '+name);
 for(const name of ['report.md','results.json','berths.json','holding.md','early-holds.json'])if(!(await readFile('docs/research/701-full-transit/'+name)).equals(await readFile(proposal+'/traffic/full-transit/'+name)))throw Error('Full-transit study differs: '+name);
 const reportBytes=await readFile(proposal+'/report.json'),reportIndex=JSON.parse(await readFile(proposal+'/report-index.json','utf8'));
 if(createHash('sha256').update(reportBytes).digest('hex')!==reportIndex.report_sha256)throw Error('Urbanist report hash mismatch');

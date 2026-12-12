@@ -165,7 +165,8 @@ def build():
         areosa=public_traffic/'areosa'
         areosa.mkdir(exist_ok=True)
         for name in ('report.md','sources.md','results.json','bus-only.json','pedido-dados.pt.md',
-                     'traffic-sites-single.json','traffic-sites-single-turn-sensitivity.json'):
+                     'traffic-sites-single.json','traffic-sites-single-turn-sensitivity.json',
+                     'porto-traffic-baseline.md','porto-pmus-cordon-counts.csv','peak-traffic-sources.md'):
             shutil.copy2(traffic.parent/'701-areosa-verification'/name,areosa/name)
         corridor=public_traffic/'full-transit'
         corridor.mkdir(exist_ok=True)

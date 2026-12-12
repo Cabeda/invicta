@@ -1,3 +1,4 @@
+import {openingScene, publicTrial, enableSharing} from './mandate.mjs';
 import {mountCorridor} from '../network/corridor.mjs';
 import {streetFigure, failureFigure, repeatsFigure} from './evidence-figures.mjs';
 import {storyCopy} from './story-copy.mjs';
@@ -65,6 +66,35 @@ function bars(title, unit, rows, series, limit) {
         <span class="value"><span class="sr-only">${series[i]} </span>${num.format(value)}</span></div>`).join('')}</div>
     </div>`).join('')}</div>
   </figure>`;
+}
+
+function trafficSection(baseline, busOnlyLate) {
+  const copy = text.traffic;
+  const observed = baseline.observations.filter(row => row.direction === 'into-porto');
+  return `<section class="story-section" id="peak-traffic" aria-labelledby="peak-traffic-title">
+    <div class="prose"><h2 id="peak-traffic-title">${copy.title}</h2>
+      <p>${copy.impact}</p>
+      <p class="source-note"><a href="https://www.cm-maia.pt/cmmaia/uploads/writer_file/document/12580/fase_iii_rev2_compressed.pdf#page=43">${copy.maiaSource}</a> ·
+        <a href="https://jf-pedroucos.pt/wp-content/uploads/2022/05/documentos-anexos.pdf#page=11">${copy.parishSource}</a></p>
+      <p>${copy.context} <a class="source-note" href="https://www.cm-gondomar.pt/wp-content/uploads/2026/08/2026.08.04-Edital-Rua-Dom-Afonso-Henriques-e-envolventes-Rio-Tinto.pdf#page=3">${copy.contextSource}</a></p>
+      <p>${copy.comparison(num.format(busOnlyLate), num.format(baseline.late), num.format(baseline.checks))}
+        <a class="source-note" href="${evidenceRoot}holding.md#timetable-and-corridor-effects">${copy.comparisonSource}</a></p>
+    </div>
+    ${bars(text.countTitle, text.countLegend,
+      observed.map(row => [`${row.start}–${row.end}`, row.count, Math.round(row.simulated_count)]),
+      [text.observed, text.modeled], Math.max(...observed.map(row => row.count)))}
+    <div class="prose after-figure">
+      <p>${copy.counts} <a class="source-note" href="https://mobilidade.cm-porto.pt/files/uploads/cms/PMUS%20Diagnostico.pdf#page=135">${copy.countSource}</a></p>
+      <p class="source-note"><a href="traffic/areosa/porto-pmus-cordon-counts.csv" download>${copy.countsDownload}</a> ·
+        <a href="traffic/areosa/porto-traffic-baseline.md">${copy.baselineSource}</a></p>
+      <h3>${copy.measuresTitle}</h3>
+    </div>
+    <dl class="toolbox">${copy.measures.map(([name, measure]) =>
+      `<div><dt>${name}</dt><dd><p>${measure}</p></dd></div>`).join('')}</dl>
+    <div class="prose after-figure"><h3>${copy.assessmentTitle}</h3>
+      <p>${copy.assessment}</p>
+      <p class="source-note"><a href="https://mobilidade.cm-porto.pt/destaque/pmus-discussao-publica">${copy.planningSource}</a></p></div>
+  </section>`;
 }
 
 function table(baseline, options) {
@@ -220,11 +250,10 @@ function article(data) {
   const date = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-PT' : 'en-GB',
     {dateStyle: 'full', timeZone: 'Europe/Lisbon'}).format(new Date(data.date + 'T12:00:00Z'));
   const top = ['MPL4','0BLRB','ARSM2'].reduce((sum, id) => sum + baseline.checks_by_stop[id].late, 0);
-  const observed = baseline.observations.filter(row => row.direction === 'into-porto');
 
   return `<article id="traffic-data">
     <header class="opening"><p class="route-label">${text.route}</p>
-      <h1>${story.title}</h1><p class="lede">${story.lede(rate(start), rate(held), rate(bays))}</p>
+      ${openingScene(lang)}<p class="lede">${story.lede(rate(start), rate(held), rate(bays))}</p>
       <p class="edition">${text.meta(date)}</p></header>
     <section class="story-section" id="problem" aria-labelledby="practice-title">
       <div class="prose"><h2 id="practice-title">${policy.practiceTitle}</h2><p>${story.opening}</p>
@@ -234,6 +263,7 @@ function article(data) {
       ${streetFigure(data, lang)}
       <div class="prose after-figure"><h3>${story.ruleTitle}</h3><p>${story.rule}</p><p>${story.design(num.format(start.calls), num.format(start.peak_calls))}</p></div>
     </section>
+    ${trafficSection(baseline, data.bus_only_late[0])}
     <section class="story-section proposal" id="proposal" aria-labelledby="proposal-title">
       <div class="prose"><h2 id="proposal-title">${story.measure1}</h2>
         <p>${story.hold(num.format(held.on_time - start.on_time), num.format(held.peak_on_time - start.peak_on_time),
@@ -259,16 +289,12 @@ function article(data) {
       <div class="prose"><h2 id="map-title">${story.map}</h2><p>${story.mapIntro(baseline.late, top)}</p></div>
       ${mapArticle()}
       <details><summary>${story.severity}</summary><div class="detail-body">${delayEvidence(data)}</div></details>
-      <details><summary>${story.countDetails}</summary><div class="detail-body"><p>${text.evidenceText(data.bus_only_late.join('–'))}</p>
-        ${bars(text.countTitle, text.countLegend,
-          observed.map(row => [`${row.start}–${row.end}`, row.count, Math.round(row.simulated_count)]),
-          [text.observed, text.modeled], Math.max(...observed.map(row => row.count)))}
-        <p class="source-note"><a href="traffic/areosa/sources.md#turning-counts">${text.countSource}</a></p></div></details>
       <details><summary>${story.researchDetails}</summary>${europeanResearch()}</details>
     </section>
     <section class="story-section" id="corridor"></section>
     ${toolbox(data.spacing)}
     ${review(baseline, data.options)}
+    ${publicTrial(lang)}
   </article>`;
 }
 
@@ -281,7 +307,7 @@ async function start() {
   document.title = `${story.title} | Invicta`;
   $('masthead').innerHTML = `<div class="masthead-inner"><a class="wordmark" href="../">Invicta</a>
     <nav aria-label="${lang === 'pt' ? 'Navegação' : 'Navigation'}">
-      ${['problem', 'proposal', 'evidence'].map((id, i) => `<a href="#${id}">${text.contents[i]}</a>`).join('')}
+      ${['problem', 'peak-traffic', 'proposal', 'evidence'].map((id, i) => `<a href="#${id}">${text.contents[i]}</a>`).join('')}
       <a href="../network/">${text.network}</a>
       <a href="?lang=${lang === 'en' ? 'pt' : 'en'}${location.hash}" lang="${lang === 'en' ? 'pt' : 'en'}">${text.language}</a>
     </nav></div>`;
@@ -292,6 +318,7 @@ async function start() {
     const data = await response.json();
     if (data.schema !== 'invicta.701-public-report.v1') throw new Error('Unsupported article data');
     $('report').innerHTML = article(data);
+  enableSharing(lang);
     const map = document.querySelector('figure.map');
     mountMap(map, data, text);
     $('feira-map').addEventListener('click', () => {

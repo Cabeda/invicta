@@ -4,8 +4,20 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/701-proposal/?lang=en');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('What would it take to make Porto’s 701 run on time?');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('You arrive at 08:29. Have you missed the 08:30 bus?');
   await expect(page.locator('.lede')).toContainText('83.3%');
+  await page.getByRole('link', {name: 'Rush-hour traffic'}).click();
+  const traffic = page.locator('#peak-traffic');
+  await expect(page).toHaveURL(/#peak-traffic$/);
+  await expect(traffic.getByRole('heading', {name: 'Rua Dom Afonso Henriques at rush hour'})).toBeVisible();
+  await expect(traffic).toContainText('32 late checks with buses alone to 103');
+  await expect(traffic.getByRole('figure')).toContainText('520');
+  await expect(traffic).toContainText('all-day bus lanes');
+  await expect(traffic).toContainText('peak-only lane');
+  await expect(traffic).toContainText('Reduce the incentive to drive alone');
+  const cordon = await page.request.get('/701-proposal/traffic/areosa/porto-pmus-cordon-counts.csv');
+  expect(cordon.ok()).toBe(true);
+  expect((await cordon.text()).trim().split('\n')).toHaveLength(85);
   await expect(page.locator('[data-stop-text]')).toContainText('33 of 63');
   await page.getByRole('button', {name: 'All-stop rule + Feira', exact: true}).click();
   await expect(page.locator('[data-stop-text]')).toContainText('28 of 63');
@@ -56,8 +68,10 @@ test('public 701 report tells the baseline, waiting space and evidence story', a
 test('Portuguese mobile layout shows the story and keeps the earlier simulator in evidence', async ({page}) => {
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/701-proposal/?lang=pt');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('O que falta para a 701 chegar a horas a todas as paragens?');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Chegou à paragem às 08h29. Já perdeu o 701 das 08h30?');
   await expect(page.getByRole('img', {name: /Mapa da linha 701/})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Rua Dom Afonso Henriques nas horas de ponta'})).toBeVisible();
+  await expect(page.locator('#peak-traffic')).toContainText('Reduzir o incentivo a ir sozinho de carro');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('iframe')).toHaveCount(0);
   await page.getByText('Explorar o replay do estudo anterior', {exact: true}).click();
@@ -66,4 +80,13 @@ test('Portuguese mobile layout shows the story and keeps the earlier simulator i
   await page.goto('/701-proposal/?lang=pt&dimension=2d#replay');
   await expect(page).toHaveURL(/technical\.html.*#replay$/);
   await expect(page.locator('#replayStatus')).toContainText('Replay verificado');
+});
+
+test('the civic question and report link can be copied from the 701 report', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-write', 'clipboard-read']);
+  await page.goto('/701-proposal/?lang=pt#public-trial');
+  await page.getByRole('button', { name: 'Copiar pergunta', exact: true }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('via BUS todo o dia');
+  await page.getByRole('button', { name: 'Copiar ligação para o relatório', exact: true }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('701-proposal/');
 });

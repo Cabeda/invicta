@@ -41,6 +41,8 @@ Prepare the 702 from the pinned GTFS and the corrected 701 network using `gtfs_l
   --change areosa-protected-turn-25s
 ```
 
+The [Porto traffic baseline audit](../research/701-areosa-verification/porto-traffic-baseline.md) links the 22-site peak count CSV and explains which inputs are needed to reproduce queues before comparing bus lanes or measures to reduce car trips.
+
 The full master will need one pinned regional network, reviewed physical signal/lane/berth mappings, one shared demand definition per traffic case and exact dated supply for all active lines. Use a full native day for morning and evening peaks, early and late trips, and overnight service. Grade each line and the network on the same run. Require zero missing, early or more-than-60-seconds-late checks, complete service and zero collisions. Review delay on other lines and approaches and shared vehicle availability before comparing measured intervention and operating costs.
 
 ## Compare the active shared proposals

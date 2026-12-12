@@ -1,0 +1,4 @@
+# Search authored sources first. Pass the file explicitly to inspect a built asset.
+/prototypes/costa-cabral/proposal/
+/prototypes/line-701/full/results.json
+/docs/research/**/objects/

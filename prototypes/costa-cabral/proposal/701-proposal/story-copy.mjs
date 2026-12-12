@@ -1,7 +1,7 @@
 export const storyCopy = {
   en: {
     title: 'What would it take to make Porto’s 701 run on time?',
-    lede: (start, held, best) => `Asking early buses to wait at each stop lifted punctuality from ${start} to ${held} in a simulation of one weekday. The highest score in that comparison was ${best}. Repeating the test confirmed the gain from waiting. The case for building a waiting space was less certain.`,
+    lede: (start, held, best) => `Asking early buses to wait at each stop lifted punctuality from ${start} to ${held} in a simulation of one weekday. The highest score in that comparison was ${best}. Repeating the test confirmed the gain from waiting. The case for building a waiting space was less certain. At rush hour, reducing the queues on Rua Dom Afonso Henriques needs its own test.`,
     opening: 'Imagine arriving at a stop at 21:59 for the 22:00 bus. If it passed at 21:58, you missed it even though you were there in time. Passengers describe this happening at night on the 701, the STCP bus linking Codiceira and Bolhão via Ermesinde and Areosa. Leaving the terminus on time does little for the passenger left waiting further along the route.',
     source: 'STCP asks passengers to signal when they want to board or leave and publishes estimated times along the route. Passenger accounts describe the early passes. Their frequency is still unknown.',
     ruleTitle: 'What should the passenger be able to count on?',
@@ -27,12 +27,11 @@ export const storyCopy = {
     map: 'Where to look for the delays',
     mapIntro: (late, top) => `To locate the bottlenecks, the map follows a smaller set of 714 checks at stops where STCP fixes a time, including the ends of the route. With the waiting rule alone, ${top} of the ${late} late checks occurred at Marquês, Areosa (Mercado) and Bolhão. Select a stop to see the effect of the Feira space or where buses waited in the traffic lane.`,
     severity: 'How late were the buses, and how often did two arrive together?',
-    countDetails: 'How much traffic did the Areosa model reproduce?',
     researchDetails: 'What other European operators and researchers have found',
   },
   pt: {
     title: 'O que falta para a 701 chegar a horas a todas as paragens?',
-    lede: (start, held, best) => `Mandar os autocarros adiantados esperar em cada paragem fez a pontualidade subir de ${start} para ${held} na simulação de um dia útil. O melhor resultado nessa comparação foi ${best}. Repetir a experiência confirmou o ganho da regra de espera. A vantagem de construir um espaço de espera revelou-se menos certa.`,
+    lede: (start, held, best) => `Mandar os autocarros adiantados esperar em cada paragem fez a pontualidade subir de ${start} para ${held} na simulação de um dia útil. O melhor resultado nessa comparação foi ${best}. Repetir a experiência confirmou o ganho da regra de espera. A vantagem de construir um espaço de espera revelou-se menos certa. Nas horas de ponta, reduzir as filas na Rua Dom Afonso Henriques exige um teste próprio.`,
     opening: 'Imagine que chega à paragem às 21h59 para apanhar o autocarro das 22h00. Se passou às 21h58, perdeu-o mesmo tendo chegado a tempo. Há passageiros que relatam esta situação à noite na 701, a linha da STCP que liga a Codiceira ao Bolhão por Ermesinde e pela Areosa. Sair do término a horas de pouco serve ao passageiro que fica à espera a meio do percurso.',
     source: 'A STCP pede aos passageiros que façam sinal para entrar ou sair e publica horas estimadas ao longo do percurso. As passagens antecipadas são relatadas por passageiros. Falta medir a sua frequência.',
     ruleTitle: 'Com o que deve poder contar quem espera na paragem?',
@@ -58,7 +57,6 @@ export const storyCopy = {
     map: 'Onde procurar as causas dos atrasos',
     mapIntro: (late, top) => `Para localizar os atrasos, o mapa acompanha um conjunto mais restrito de 714 verificações em paragens com hora fixada pela STCP, incluindo os términos. Só com a regra de espera, ${top} dos ${late} atrasos ocorreram no Marquês, na Areosa (Mercado) e no Bolhão. Selecione uma paragem para ver o efeito do espaço na Feira ou os locais onde os autocarros esperaram na via.`,
     severity: 'De quanto foram os atrasos e quantas vezes chegaram dois autocarros juntos?',
-    countDetails: 'Quanto tráfego reproduziu o modelo da Areosa?',
     researchDetails: 'O que mostram operadores e estudos de outros países europeus',
   },
 };

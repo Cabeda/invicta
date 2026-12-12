@@ -251,3 +251,38 @@ table.scorecard { width: 100%; min-width: 0; margin: .85rem 0; font-variant-nume
 .evidence-figure table { margin-top: .9rem; }
 
 #corridor .scorecard th small { display: block; font-size: .75rem; font-weight: 400; }
+
+/* A timetable, with its published minute as the point of reference. */
+.departure-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 46rem;
+  margin: 1.8rem 0 0;
+  background: var(--wash);
+  border-block: 1px solid var(--muted);
+  color: var(--ink);
+  font: 550 clamp(.78rem, 1.6vw, 1rem)/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.departure-strip > div { padding: 1.1rem .25rem 1.3rem; }
+.departure-strip > div:nth-child(2) { color: white; background: var(--ink); }
+.departure-strip time { display: block; font-size: clamp(1.4rem, 5vw, 2.8rem); font-weight: 720; letter-spacing: -.04em; }
+.opening .scene-caption { margin: .55rem 0 1.25rem; font: .85rem/1.5 system-ui, sans-serif; }
+.scene-story { max-width: 42rem; }
+.reader-links, .trial-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.reader-links { margin-block: 1.6rem; font: 650 .95rem/1.5 system-ui, sans-serif; }
+.reader-links a { text-underline-offset: .3em; }
+.public-trial { margin-top: 4rem; border-top: 5px solid var(--teal); padding-top: 1.5rem; }
+.public-trial blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid var(--teal); font-size: clamp(1.25rem, 2.4vw, 1.65rem); line-height: 1.45; }
+.trial-actions { margin-top: 1.5rem; gap: .65rem; }
+.trial-actions button { padding: .8rem 1rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 650 .95rem/1.4 system-ui, sans-serif; cursor: pointer; }
+.trial-actions button:first-child { background: var(--ink); color: white; }
+.trial-actions button:hover { background: var(--teal); color: white; }
+.public-trial textarea { width: 100%; min-height: 9rem; font: 1rem/1.5 system-ui, sans-serif; }
+.copy-status { font: .95rem/1.5 system-ui, sans-serif; }
+@media print {
+  .reader-links, .trial-actions, .copy-status, .public-trial textarea { display: none; }
+  .departure-strip { break-inside: avoid; }
+  .departure-strip > div:nth-child(2) { color: black; border: 2px solid; }
+}
